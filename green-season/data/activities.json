@@ -1,0 +1,113 @@
+{
+  "_meta": {
+    "version": "2026-11-29",
+    "note": "Season windows are month-day ranges. 'confirmed' = 2026 dates announced by the operator; 'typical' = usual window, check the official site. Scoring profile: rain/wind/view are 0-1 sensitivities, heat +1 = better on hot days, -1 = worse; indoor = good rainy-day pick. point = which forecast point to use (alpine ~2,060 m Happo-ike, valley ~700 m Hakuba village, lake ~825 m Lake Aoki).",
+    "sources": [
+      "https://prtimes.jp/main/html/rd/p/000000049.000034214.html",
+      "https://resemom.jp/release/prtimes/20260601/186808.html",
+      "https://prtimes.jp/main/html/rd/p/000000203.000031800.html",
+      "https://db.go-nagano.net/en/topics_detail6/id=16557",
+      "https://www.japan.travel/en/sports/adventure/activities/canyoning-tour-in-hakuba/",
+      "https://www.pref.nagano.lg.jp/sports-ka/sport/taikai/hakubajump.html",
+      "https://www.asoview.com/item/activity/pln3000017980/",
+      "https://www.asoview.com/item/activity/pln3000012286/"
+    ]
+  },
+  "categories": [
+    { "id": "hike", "label": "Hiking & Views", "icon": "🥾" },
+    { "id": "water", "label": "Water & Adventure", "icon": "🛶" },
+    { "id": "family", "label": "Family & Rainy Day", "icon": "♨️" }
+  ],
+  "activities": [
+    {
+      "id": "happo-ike", "cat": "hike", "point": "alpine", "icon": "🏔️",
+      "name": "Happo-ike Pond Trek", "nameJa": "八方池トレッキング",
+      "blurb": "Ride the Happo gondola and chairlifts up to about 1,830 m, then hike to Happo-ike, a pond that mirrors the Hakuba Sanzan peaks on a still morning.",
+      "facts": ["About 2.5–3 h return from the top lift", "Rocky alpine trail: wear hiking shoes", "Go early: clouds often build after midday"],
+      "season": { "from": "06-06", "to": "10-25", "kind": "typical", "note": "Snow can linger on the trail into July" },
+      "profile": { "rain": 1.0, "wind": 0.9, "view": 1.0, "heat": 0, "indoor": false, "thunder": true },
+      "official": "https://www.happo-one.jp/", "book": "KLOOK_HAKUBA", "bookLabel": "Guided hikes & tickets"
+    },
+    {
+      "id": "tsugaike-nature-park", "cat": "hike", "point": "alpine", "icon": "🌼",
+      "name": "Tsugaike Nature Park", "nameJa": "栂池自然園",
+      "blurb": "A high-altitude marsh at about 1,900 m, reached by gondola and ropeway. Boardwalk loops past skunk cabbage in June and alpine flowers through summer, with autumn colour in October.",
+      "facts": ["Boardwalk loops from about 1 h to a half day", "Skunk cabbage usually peaks mid-June", "2026 season: Jun 6 – Oct 25"],
+      "season": { "from": "06-06", "to": "10-25", "kind": "confirmed" },
+      "profile": { "rain": 0.8, "wind": 0.6, "view": 0.8, "heat": 0, "indoor": false, "thunder": true },
+      "official": "https://www.tsugaike.gr.jp/", "book": "KLOOK_HAKUBA", "bookLabel": "Tours & tickets"
+    },
+    {
+      "id": "iwatake-harbor", "cat": "hike", "point": "valley", "icon": "☕",
+      "name": "Hakuba Mountain Harbor (Iwatake)", "nameJa": "白馬岩岳 HAKUBA MOUNTAIN HARBOR",
+      "blurb": "A gondola ride to a cliff-edge terrace at 1,289 m facing the Northern Alps, with a bakery café, a big view swing and easy forest walks. Dogs are welcome on the gondola.",
+      "facts": ["Easy: no hiking needed", "Great with kids and grandparents", "2026 season: Apr 23 – Nov 15"],
+      "season": { "from": "04-23", "to": "11-15", "kind": "confirmed" },
+      "profile": { "rain": 0.6, "wind": 0.4, "view": 1.0, "heat": 0, "indoor": false },
+      "official": "https://iwatake-mountain-resort.com/", "book": "KLOOK_HAKUBA", "bookLabel": "Things to do in Hakuba"
+    },
+    {
+      "id": "iwatake-mtb", "cat": "water", "point": "valley", "icon": "🚵",
+      "name": "Iwatake MTB Park & e-bike", "nameJa": "白馬岩岳MTBパーク",
+      "blurb": "Lift-served mountain-bike trails from beginner flow lines to steeper descents, plus e-MTB rentals and guided rides through the village and rice fields.",
+      "facts": ["Rentals and protective gear on site", "Trails get slick after heavy rain", "e-MTB tours suit non-riders"],
+      "season": { "from": "05-01", "to": "11-15", "kind": "typical" },
+      "profile": { "rain": 0.9, "wind": 0.2, "view": 0.3, "heat": 0, "indoor": false },
+      "official": "https://iwatake-mountain-resort.com/", "book": "KLOOK_HAKUBA", "bookLabel": "Bike tours & rentals"
+    },
+    {
+      "id": "aoki-sup", "cat": "water", "point": "lake", "icon": "🏄",
+      "name": "Lake Aoki SUP & Canoe", "nameJa": "青木湖 SUP・カヌー",
+      "blurb": "Lake Aoki is known as one of the clearest lakes in Nagano. Rent a SUP or join a canoe tour with the Northern Alps reflected in the water — the best cool-down on a hot day.",
+      "facts": ["About 25 min drive south of Happo", "Calm mornings are best: wind picks up in the afternoon", "Rentals usually late May – mid Oct"],
+      "season": { "from": "05-25", "to": "10-15", "kind": "typical" },
+      "profile": { "rain": 0.7, "wind": 1.0, "view": 0.5, "heat": 1, "indoor": false, "water": true },
+      "official": "https://www.go-nagano.net/en/", "book": "KLOOK_HAKUBA", "bookLabel": "SUP & canoe tours"
+    },
+    {
+      "id": "aoki-fireflies", "cat": "family", "point": "lake", "icon": "✨",
+      "name": "Firefly Canoe Cruise", "nameJa": "青木湖ホタル観賞クルーズ",
+      "blurb": "After dark, a guided canoe glides to the firefly spots along Lake Aoki's shore. A quiet, magical summer night for families — no paddling experience needed.",
+      "facts": ["Departures from about 7 pm", "Mid-July to August", "No flash photography"],
+      "season": { "from": "07-11", "to": "08-31", "kind": "typical" },
+      "profile": { "rain": 0.9, "wind": 0.7, "view": 0, "heat": 0, "indoor": false, "night": true },
+      "official": "https://www.go-nagano.net/en/", "book": "KLOOK_HAKUBA", "bookLabel": "Evening tours"
+    },
+    {
+      "id": "rafting", "cat": "water", "point": "valley", "icon": "🌊",
+      "name": "River Rafting (Himekawa / Saigawa)", "nameJa": "ラフティング（姫川・犀川）",
+      "blurb": "Guided rafting on the snow-melt rivers around Hakuba. Spring brings the biggest water; summer trips are gentler and family-friendly.",
+      "facts": ["Half-day trips, gear included", "Bring a swimsuit and towel", "Cancelled when the river is too high"],
+      "season": { "from": "04-15", "to": "10-31", "kind": "typical" },
+      "profile": { "rain": 0.4, "wind": 0.2, "view": 0.1, "heat": 0.6, "indoor": false, "water": true, "flood": true },
+      "official": "https://hakuba.lion-adventure.com/", "book": "KLOOK_HAKUBA", "bookLabel": "Rafting tours"
+    },
+    {
+      "id": "canyoning", "cat": "water", "point": "valley", "icon": "🧗",
+      "name": "Canyoning", "nameJa": "キャニオニング",
+      "blurb": "Slide, jump and abseil down a mountain gorge with a guide and wetsuit. Hakuba's hottest-day adventure.",
+      "facts": ["Full and half-day tours", "Minimum age and height apply", "Cancelled after heavy rain (rising water)"],
+      "season": { "from": "07-01", "to": "09-30", "kind": "typical" },
+      "profile": { "rain": 0.6, "wind": 0.1, "view": 0, "heat": 1, "indoor": false, "water": true, "flood": true },
+      "official": "https://www.evergreen-hakuba.com/", "book": "KLOOK_HAKUBA", "bookLabel": "Canyoning tours"
+    },
+    {
+      "id": "ski-jump", "cat": "family", "point": "valley", "icon": "🎿",
+      "name": "Hakuba Ski Jump Stadium", "nameJa": "白馬ジャンプ競技場",
+      "blurb": "The 1998 Nagano Olympic jumps. Take the chairlift and lift up to the start tower, look down the large hill, and visit the small Olympic gallery. Summer jumpers train on the plastic matting.",
+      "facts": ["Lift ¥370 adults, ¥220 children (2026)", "1–1.5 h visit", "Partly indoors: OK in light rain"],
+      "season": { "from": "04-15", "to": "11-30", "kind": "typical", "note": "Lift closed for inspection in early April and early December" },
+      "profile": { "rain": 0.3, "wind": 0.5, "view": 0.6, "heat": 0, "indoor": true },
+      "official": "https://www.pref.nagano.lg.jp/sports-ka/sport/taikai/hakubajump.html", "book": null
+    },
+    {
+      "id": "onsen-soba", "cat": "family", "point": "valley", "icon": "♨️",
+      "name": "Onsen & Soba-making", "nameJa": "日帰り温泉・そば打ち体験",
+      "blurb": "The classic rainy-day plan: make your own buckwheat noodles with a local instructor, then soak in one of the valley's day-use hot springs.",
+      "facts": ["Soba classes: book ahead", "Tattoo policies vary by onsen", "Great after a hike, rain or shine"],
+      "season": { "from": "01-01", "to": "12-31", "kind": "typical" },
+      "profile": { "rain": 0, "wind": 0, "view": 0, "heat": -0.5, "indoor": true },
+      "official": "https://www.hakubavalley.com/en/", "book": "KLOOK_HAKUBA", "bookLabel": "Cooking classes & onsen", "crossPromo": "INKED_ONSEN"
+    }
+  ]
+}

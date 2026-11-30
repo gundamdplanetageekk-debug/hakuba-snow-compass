@@ -2,7 +2,7 @@
   "_meta": {
     "version": "2026-11-27",
     "note": "Static terrain profile for the scoring algorithm. Elevations from resort/agency listings (Happo 1831/760, Goryu 1676/750, Hakuba47 1614/820, Cortina 1402 top/530 vert, Norikura 1300 top/600 vert). Coordinates are approximate (grid models are 2-11 km) and only need to land in the right model cell. Top/base elevations for all 10 resorts match the Hakuba Valley official resort info page (checked 2026-11-28). confidence:'approx' now refers to coordinates only.",
-    "season": "Planned opening/closing dates for 2026-27 (status opened = confirmed running). Before open or after close a resort is listed as not open instead of being ranked, unless live lift data shows lifts running. Checked 2026-11-28.",
+    "season": "Planned opening/closing dates for 2026-27 (status opened = confirmed running). Before open or after close a resort is listed as not open instead of being ranked, unless live lift data shows lifts running. Checked 2026-11-30.",
     "scoring_fields": {
       "snowBias": "Orographic multiplier on model snowfall. North end (Otari) catches more Sea-of-Japan snow; south end (Omachi) gets less but drier snow.",
       "treeLevel": "0-3. In-bounds tree terrain that keeps visibility and shelter in storms.",

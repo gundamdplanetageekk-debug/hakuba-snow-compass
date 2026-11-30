@@ -1,0 +1,185 @@
+#!/usr/bin/env python3
+"""Build guides/hakuba-opening-dates.html from data/resorts.json.
+
+The table is written into the HTML so search engines and no-JS readers see it.
+A small script on the page re-reads resorts.json and the live lift feed so the
+"Status" column flips to "Open now" on opening day without a rebuild.
+Run again whenever data/resorts.json season dates change.
+"""
+import datetime as dt
+import html
+import json
+import pathlib
+import urllib.parse
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SITE = "https://hakuba-snow-compass.pages.dev"
+SLUG = "guides/hakuba-opening-dates.html"
+AID = "https://affiliate.klook.com/redirect?aid=145406&aff_adid={}&k_site={}"
+
+
+def klook(adid, url):
+    return AID.format(adid, urllib.parse.quote(url, safe=""))
+
+
+def go(slug, url):
+    return f"/go/{slug}.html?u={urllib.parse.quote(url, safe='')}"
+
+
+OFFERS = [
+    ("lift-goryu", klook(1601219, "https://www.klook.com/activity/82217-able-hakuba-goryu-hakuba47-ski-nagano"),
+     "Goryu &amp; Hakuba47 lift ticket →", "Both open from late November. Skip the ticket window queue"),
+    ("gear", klook(1599735, "https://www.klook.com/activity/103260-spicy-ski-set-snowboard-set-rental-nagano-hakuba/"),
+     "Ski &amp; board rental in Hakuba →", "Reserve gear before the Christmas and New Year rush"),
+    ("stays", klook(1601220, "https://www.klook.com/destination/p50304245-hakuba"),
+     "Hotels and lodges in Hakuba →", "Early-season rooms are cheaper than peak weeks"),
+]
+GUIDE = go("guide", "https://hakubasnow.gumroad.com/l/hakuba-guide")
+
+
+def fmt(d):
+    if not d:
+        return "TBA"
+    x = dt.date.fromisoformat(d)
+    return x.strftime("%a %-d %b %Y")
+
+
+def status(season, today):
+    o, c = season.get("open"), season.get("close")
+    if c and today > c:
+        return "Season ended", "end"
+    if o and today >= o:
+        return "Open", "open"
+    if o:
+        days = (dt.date.fromisoformat(o) - dt.date.fromisoformat(today)).days
+        return f"Opens in {days} day{'s' if days != 1 else ''}", "soon"
+    return "TBA", "soon"
+
+
+def main():
+    data = json.loads((ROOT / "data/resorts.json").read_text(encoding="utf-8"))
+    resorts = data["resorts"]
+    checked = data["_meta"]["season"].split("Checked ")[-1].strip(". ")
+    today = dt.date.today().isoformat()
+    rows = sorted(resorts, key=lambda r: (r["season"].get("open") or "9999", r["name"]))
+    body = []
+    for r in rows:
+        s = r["season"]
+        label, cls = status(s, today)
+        name = html.escape(r["name"])
+        if r.get("officialUrl"):
+            name = f'<a href="{html.escape(r["officialUrl"])}" rel="noopener">{name}</a>'
+        note = "" if s.get("status") == "opened" else " <small>(planned)</small>"
+        body.append(
+            f'<tr data-id="{r["id"]}"><td>{name}' + (f'<br><small lang="ja">{html.escape(r["nameJa"])}</small>' if r["nameJa"] != r["name"].split()[0] else '') + '</td>'
+            f'<td>{fmt(s.get("open"))}{note}</td><td>{fmt(s.get("close"))}</td>'
+            f'<td class="st {cls}">{label}</td></tr>'
+        )
+    title = "When Do Hakuba Ski Resorts Open? 2026-27 Opening Dates"
+    desc = ("Opening and closing dates for all 10 Hakuba Valley ski resorts in the 2026-27 season, "
+            "with which resorts are open now and where to ski in early season.")
+    ld = {
+        "@context": "https://schema.org", "@type": "Article", "headline": title, "description": desc,
+        "dateModified": checked, "author": {"@type": "Person", "name": "Kota Kubota"},
+        "publisher": {"@type": "Organization", "name": "Hakuba Snow Compass"},
+        "mainEntityOfPage": f"{SITE}/{SLUG}",
+    }
+    faq = {
+        "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": "When does the Hakuba ski season start in 2026-27?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Happo-one, Hakuba Goryu and Hakuba47 opened on 21 November 2026. Tsugaike plans to open on 1 December, and most other resorts plan to open between 11 and 18 December, snow permitting."}},
+            {"@type": "Question", "name": "Which Hakuba resorts stay open the longest?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Happo-one, Goryu, Hakuba47 and Tsugaike plan to run until early May 2027 (Golden Week). Smaller resorts usually close in late March or early April."}},
+        ]}
+    offers = "\n".join(
+        f'<a class="cta" href="{html.escape(go(s, u))}" rel="sponsored"><b>{t}</b><span>{sub}</span></a>'
+        for s, u, t, sub in OFFERS)
+    page = f"""<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title} · Hakuba Snow Compass</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{SITE}/{SLUG}">
+<meta property="og:type" content="article"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{SITE}/{SLUG}"><meta property="og:image" content="{SITE}/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<script type="application/ld+json">{json.dumps(ld)}</script>
+<script type="application/ld+json">{json.dumps(faq)}</script>
+<style>
+:root{{--bg:#0b1622;--panel:#122233;--line:#24425f;--ink:#f1f7fc;--ink2:#a9c1d6;--ice:#7dd3fc}}
+html,body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}}
+.wrap{{max-width:720px;margin:0 auto;padding:20px 16px 48px}}
+a{{color:var(--ice)}} header a{{text-decoration:none;font-weight:700;color:var(--ink)}}
+h1{{font-size:28px;line-height:1.2;margin:20px 0 8px}} h2{{font-size:20px;margin:28px 0 8px}}
+p.lead{{color:var(--ink2)}} small{{color:var(--ink2)}}
+table{{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0 8px}}
+th{{background:var(--panel);text-align:left;padding:8px;border-bottom:1px solid var(--line)}} td{{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}}
+td.st{{font-weight:700;white-space:nowrap}} .st.open{{color:#4ade80}} .st.soon{{color:#fbbf24}} .st.end{{color:#94a3b8}}
+.cta{{display:block;background:linear-gradient(135deg,#1b3a57,#122233);border:1px solid #38bdf8;border-radius:14px;padding:16px;margin:16px 0;text-decoration:none;color:var(--ink)}}
+.cta b{{display:block;font-size:17px}} .cta span{{color:var(--ink2);font-size:14px}}
+.note{{color:var(--ink2);font-size:13px}}
+footer{{color:#6f8ca5;font-size:13px;margin-top:40px;border-top:1px solid var(--line);padding-top:16px}}
+@media (max-width:520px){{table{{font-size:13px}} td,th{{padding:6px 4px}}}}
+</style></head><body><div class="wrap">
+<header><a href="/">❄ Hakuba Snow Compass</a></header>
+<h1>When do Hakuba ski resorts open? 2026-27 dates</h1>
+<p class="lead">Three resorts are already running: Happo-one, Hakuba Goryu and Hakuba47 opened on 21 November 2026. Tsugaike follows on 1 December, and the rest of the valley plans to open between 11 and 18 December, snow permitting. The table below updates itself on opening day.</p>
+<a class="cta" href="/"><b>Which open resort is best today? →</b><span>The free Hakuba Snow Compass app ranks only the resorts that are running, every hour, on fresh snow, wind and lift status.</span></a>
+<h2>Opening and closing dates, all 10 resorts</h2>
+<table id="dates"><thead><tr><th>Resort</th><th>Opens</th><th>Closes</th><th>Status</th></tr></thead>
+<tbody>
+{chr(10).join(body)}
+</tbody></table>
+<p class="note">Dates are each resort's published plan for 2026-27, last checked <span id="checked">{checked}</span>. "Planned" dates depend on snow and can move. Early in the season only part of the mountain may be running, often just the upper slopes. Check the <a href="https://www.hakubavalley.com/en/weather_en/" rel="noopener">official Hakuba Valley lift status</a> on the day.</p>
+
+<h2>Where to ski in early season</h2>
+<ul>
+<li><strong>Late November:</strong> Happo-one, Goryu and Hakuba47 open first because they reach the highest. Expect a limited number of runs, mostly up high. On some days you may need to ride the gondola back down.</li>
+<li><strong>From 1 December:</strong> Tsugaike adds the valley's widest beginner slopes, a good pick for early-season lessons.</li>
+<li><strong>Mid-December:</strong> Jiigatake, Cortina, Norikura and Kashimayari, then Iwatake and Sanosaka, open as the low slopes fill in. By Christmas most of the valley is usually running.</li>
+<li><strong>Spring:</strong> Happo-one, Goryu, Hakuba47 and Tsugaike plan to run into Golden Week (early May), so they are the safe bet for an April trip.</li>
+</ul>
+<p>Early season is quieter and cheaper than peak weeks, but snow cover is thin off the groomed runs. Stay on open trails and treat rocks and bushes under new snow as a real risk.</p>
+{offers}
+
+<h2>Hakuba Valley pass and opening day</h2>
+<p>The Hakuba Valley ticket covers all 10 resorts, but a resort that has not opened yet adds nothing to it. Before mid-December a single-resort ticket for Happo-one, or the joint Goryu &amp; Hakuba47 ticket, is usually the better buy. Check each resort's official page for current ticket prices.</p>
+<a class="cta" href="{html.escape(GUIDE)}" rel="sponsored"><b>Get the full Hakuba Valley Ski Trip Guide 2026-27 · $12 →</b><span>40-page offline PDF: all 10 resorts, passes, getting there, stays, onsen, safety and phrase cards.</span></a>
+
+<h2>Sources</h2>
+<ul class="note">
+<li><a href="https://www.hakubavalley.com/en/weather_en/" rel="noopener">Hakuba Valley: lift and weather status</a></li>
+<li><a href="https://www.hakubaescal.com/winter-en/" rel="noopener">Hakuba Goryu</a> · <a href="https://iwatake-mountain-resort.com/" rel="noopener">Iwatake</a> · <a href="https://www.hakunori.com/" rel="noopener">Hakuba Norikura</a> · <a href="https://www.hgp.co.jp/cortina/ski/index.html" rel="noopener">Hakuba Cortina</a> official sites</li>
+</ul>
+
+<footer><p>More guides: <a href="/guides/best-hakuba-resort-by-conditions.html">Best resort by conditions</a> · <a href="/guides/tokyo-to-hakuba.html">Tokyo to Hakuba</a> · <a href="/guides/hakuba-shuttle-bus.html">Shuttle buses</a> · <a href="/guides/hakuba-rest-day.html">Rest day</a></p>
+<p>Some links are affiliate links: we may earn a small commission at no extra cost to you. Hakuba Snow Compass is independent and not affiliated with Hakuba Valley or the resorts. <a href="/about.html">About</a> · <a href="/privacy.html">Privacy</a> · <a href="/contact.html">Contact</a></p></footer>
+</div>
+<script>
+(function () {{
+  // Keep the Status column right without a rebuild: today's date in Japan + the live lift feed.
+  var LIFTS = 'https://raw.githubusercontent.com/gundamdplanetageekk-debug/hakuba-snow-compass/data/lifts.json';
+  var today = new Date().toLocaleDateString('sv', {{ timeZone: 'Asia/Tokyo' }});
+  function j(u) {{ return fetch(u, {{ cache: 'no-cache' }}).then(function (r) {{ if (!r.ok) throw 0; return r.json(); }}); }}
+  Promise.all([j('/data/resorts.json'), j(LIFTS).catch(function () {{ return null; }})]).then(function (a) {{
+    var lifts = a[1] && (Date.now() - new Date(a[1].fetched_at)) < 6 * 36e5 ? a[1].resorts : null;
+    a[0].resorts.forEach(function (r) {{
+      var td = document.querySelector('tr[data-id="' + r.id + '"] td.st'); if (!td) return;
+      var s = r.season || {{}}, t, c, live = lifts && lifts[r.id];
+      if (s.close && today > s.close) {{ t = 'Season ended'; c = 'end'; }}
+      else if ((s.open && today >= s.open) || (live && live.open > 0)) {{ t = live && live.open > 0 ? 'Open · ' + live.open + '/' + live.total + ' lifts' : 'Open'; c = 'open'; }}
+      else if (s.open) {{ var d = Math.round((new Date(s.open + 'T00:00:00+09:00') - new Date(today + 'T00:00:00+09:00')) / 864e5); t = 'Opens in ' + d + (d === 1 ? ' day' : ' days'); c = 'soon'; }}
+      else {{ t = 'TBA'; c = 'soon'; }}
+      td.textContent = t; td.className = 'st ' + c;
+    }});
+  }}).catch(function () {{}});
+}})();
+</script>
+</body></html>
+"""
+    (ROOT / SLUG).write_text(page, encoding="utf-8")
+    print("wrote", SLUG)
+
+
+if __name__ == "__main__":
+    main()

@@ -477,6 +477,7 @@ function renderPicks(ranked, closed) {
         ${r.linkedWith ? `<span class="chip">Linked: ${esc(byId(r.linkedWith).name.replace('Hakuba ', '').replace('Able ', ''))}</span>` : ''}
       </div>
       ${r.seasonNote ? `<p style="grid-column:1/-1;margin:10px 0 0;font-size:12px;color:var(--ink-3)">${esc(r.seasonNote)}</p>` : ''}
+      ${r.lunch ? `<p style="grid-column:1/-1;margin:10px 0 0;font-size:13px;color:var(--ink-2)">🍜 <b>Lunch:</b> ${esc(r.lunch.text)} <a href="${esc(r.lunch.url)}" target="_blank" rel="noopener" style="color:var(--ice)">Info →</a></p>` : ''}
     </article>`;
   }).join('');
   $('#rest').innerHTML = rest.length ? `<div class="card rest">${rest.map((x, i) => `

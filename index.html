@@ -246,6 +246,7 @@
     <div id="rest"><div class="skeleton" style="height:384px"></div></div>
 
     <div id="resortCtas"></div>
+    <div id="summerSoft" style="margin-top:10px"></div>
 
     <h2>Getting there <span>· shuttle buses</span></h2>
     <div id="shuttle"></div>
@@ -422,6 +423,9 @@ function renderSummerPromo(day, offSeason) {
   const md = (day && day.date ? day.date : new Date().toISOString().slice(0, 10)).slice(5);
   const show = offSeason || (md >= '03-15' && md <= '11-30');
   const el = document.getElementById('summerPromo'); if (!el) return;
+  const soft = document.getElementById('summerSoft');
+  // Off-peak for summer: a small card below the ranking (helps the new site get found), never above the picks.
+  if (soft) soft.innerHTML = show ? '' : `<a class="card cta" style="min-height:52px" href="https://hakuba-green-season.japan-travel-lab.workers.dev/?src=winter-soft" target="_blank" rel="noopener"><div class="ic" aria-hidden="true">☀️</div><div><b>Hakuba in summer</b><span>Hiking, SUP &amp; rafting ranked by the weather</span></div><div class="go">Take a look →</div></a>`;
   el.innerHTML = show ? `<a class="card cta" style="margin-top:12px;border:1px solid #2f7a55;background:linear-gradient(135deg,#123d2c,#13344a)" href="https://hakuba-green-season.japan-travel-lab.workers.dev/?src=winter-banner" target="_blank" rel="noopener"><div class="ic" aria-hidden="true">☀️</div><div><b>${offSeason ? 'The lifts are closed until winter' : 'Ski season is winding down'}</b><span>See what to do in Hakuba today: hiking, SUP, rafting</span></div><div class="go" style="color:#7fe0a8">Green season →</div></a>` : '';
 }
 function renderStatus(day) {

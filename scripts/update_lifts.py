@@ -24,7 +24,7 @@ SLUG_MAP = {
     "kashimayari": "kashimayari", "jigatake": "jigatake", "jiigatake": "jigatake", "sanosaka": "sanosaka",
 }
 OPEN_WORDS = ("open", "operating", "運行中", "営業中")
-CLOSED_WORDS = ("closed", "suspended", "stop", "hold", "運休", "停止", "準備中")
+CLOSED_WORDS = ("closed", "suspended", "stop", "hold", "stand by", "standby", "運休", "停止", "準備中")
 
 
 class TableParser(HTMLParser):
@@ -55,6 +55,19 @@ def classify(status):
     return "unknown"
 
 
+def num(v):
+    m = re.search(r"-?\d+(?:\.\d+)?", v or "")
+    return float(m.group()) if m else None
+
+
+def parse_snow(head, row):
+    """Official weather row: area | weather | temp | snow depth | today's snowfall | total snowfall | condition."""
+    col = lambda *keys: next((row[i] for i, h in enumerate(head) if i < len(row) and any(k in h for k in keys)), "")
+    depth = num(col("snow depth", "積雪"))
+    return {"area": row[0], "weather": col("weather", "天気"), "temp": num(col("temp", "気温")),
+            "depth_cm": depth, "new_cm": num(col("today", "本日", "新雪")), "condition": col("condition", "雪質")} if depth is not None or col("weather", "天気") else None
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--out", default="data/lifts.json"); a = ap.parse_args()
     html = get(INDEX)
@@ -68,22 +81,36 @@ def main():
         if not rid: print(f"skip unknown slug {slug}", file=sys.stderr); continue
         url = href if href.startswith("http") else "https://www.hakubavalley.com" + href
         try:
-            p = TableParser(); p.feed(get(url))
+            page = get(url); p = TableParser(); p.feed(page)
         except Exception as exc:
             print(f"{rid}: {exc}", file=sys.stderr); continue
-        lifts = []
+        lifts, snow, mode, head = [], None, "lift", []
         for row in p.rows:
-            if len(row) < 2 or row[0].lower() in ("lift name", "リフト名"): continue
+            first = row[0].lower() if row else ""
+            if first in ("area / item", "エリア / 項目", "エリア/項目"):
+                mode, head = "weather", [h.lower() for h in row]; continue
+            if first in ("lift name", "リフト名"):
+                mode = "lift"; continue
+            if len(row) < 2 or "warning:" in first: continue
+            if mode == "weather":
+                if snow is None: snow = parse_snow(head, row)
+                continue
             lifts.append({"name": row[0], "status": classify(row[1]), "raw": row[1], "remarks": row[2] if len(row) > 2 else ""})
-        if lifts:
-            prev = out["resorts"].get(rid, {"lifts": []})["lifts"]
-            all_lifts = prev + lifts
+        if snow is not None:
+            m = re.search(r"(\d{4}/\d{2}/\d{2} \d{2}:\d{2})\s*Update", page)
+            if m: snow["updated"] = m.group(1)
+        if lifts or snow:
+            prev = out["resorts"].get(rid, {"lifts": []})
+            all_lifts = prev["lifts"] + lifts
             out["resorts"][rid] = {
                 "url": url, "lifts": all_lifts,
                 "open": sum(1 for l in all_lifts if l["status"] == "open"),
+                "hold": sum(1 for l in all_lifts if l["raw"].lower() in ("hold", "stand by", "standby")),
                 "total": sum(1 for l in all_lifts if l["status"] != "unknown"),
+                "snow": snow or prev.get("snow"),
             }
-            print(f"{rid}: {out['resorts'][rid]['open']}/{out['resorts'][rid]['total']} open")
+            r = out["resorts"][rid]
+            print(f"{rid}: {r['open']}/{r['total']} open, snow {r['snow']}")
 
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
     json.dump(out, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

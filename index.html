@@ -241,9 +241,10 @@
 
   <!-- RESORT MODE -->
   <section id="resortView">
-    <h2 id="picksTitle">Today's Best Picks</h2>
+    <h2 id="picksTitle">Today's Best Picks <a href="#snowReport" style="float:right;font-size:13px;font-weight:500;text-transform:none;letter-spacing:0">Snow report ↓</a></h2>
     <div id="picks"><div class="skeleton" style="height:258px"></div><div class="skeleton" style="height:258px"></div><div class="skeleton" style="height:258px"></div></div>
     <div id="rest"><div class="skeleton" style="height:384px"></div></div>
+    <div id="snowReport"></div>
 
     <div id="resortCtas"></div>
     <div id="summerSoft" style="margin-top:10px"></div>
@@ -431,7 +432,7 @@ function renderSummerPromo(day, offSeason) {
 function renderStatus(day) {
   $('#statusDay').innerHTML = `Forecast for <b>${day.isTomorrow ? 'tomorrow' : 'today'}, ${fmt.date(day.date)}</b>`;
   $('#statusUpdated').textContent = state.fetchedAt ? (state.source === 'stale' ? 'Delayed · last update ' : 'Updated ') + fmt.time(state.fetchedAt) : '';
-  $('#picksTitle').textContent = day.isTomorrow ? "Tomorrow's Best Picks" : "Today's Best Picks";
+  $('#picksTitle').firstChild.textContent = (day.isTomorrow ? "Tomorrow's Best Picks" : "Today's Best Picks") + ' ';
 }
 function renderStrip(ranked) {
   const ref = ranked.find(x => x.id === 'happo') || ranked[0];
@@ -454,6 +455,42 @@ const cta = (href, icon, title, sub, go, cls) => `<a class="card cta ${cls || ''
 
 /* ---------- Render: Resort Mode ---------- */
 const fmtDay = d => new Date(d + 'T12:00:00+09:00').toLocaleDateString('en', { month: 'short', day: 'numeric', timeZone: 'Asia/Tokyo' });
+// Official report (hakubavalley.com): 4-level lift status + base depth / today's snow / condition, and live cam links.
+function liftStatus(rid) {
+  const L = state.lifts && state.lifts[rid];
+  if (!L || !L.total) return null;
+  const jstH = new Date(Date.now() + 9 * 3600e3).getUTCHours();
+  if (!L.open && (jstH < 8 || jstH >= 17)) return { k: 'idle', t: jstH < 8 ? 'Lifts start ~8:00' : 'Lifts closed for the day' };
+  const r = L.open / L.total;
+  if (r >= 0.6) return { k: 'full', t: 'Open · ' + L.open + '/' + L.total + ' lifts' };
+  if (r >= 0.25) return { k: 'part', t: 'Partly open · ' + L.open + '/' + L.total };
+  if (L.open > 0) return { k: 'low', t: 'Limited · ' + L.open + '/' + L.total };
+  return L.hold ? { k: 'hold', t: 'Lifts on hold' } : { k: 'off', t: 'Not running' };
+}
+const STATUS_DOT = { full: '#3ddc84', part: '#a3d65c', low: '#f5b301', hold: '#f5b301', off: '#ff6b6b', idle: '#8aa0b4', season: '#8aa0b4' };
+const badge = st => st ? `<span class="chip" style="display:inline-flex;align-items:center;gap:6px"><i style="width:8px;height:8px;border-radius:50%;background:${STATUS_DOT[st.k]};display:inline-block"></i>${esc(st.t)}</span>` : '';
+const snowOf = rid => state.report && state.report[rid] && state.report[rid].snow;
+function snowLine(r) {
+  const sn = snowOf(r.id), st = liftStatus(r.id);
+  if (!sn && !st && !r.livecam) return '';
+  const bits = [];
+  if (sn && sn.depth_cm != null) bits.push(`<b>${fmt.cm(sn.depth_cm)}</b> base`);
+  if (sn && sn.new_cm) bits.push(`+${fmt.cm(sn.new_cm)} today`);
+  if (sn && sn.condition) bits.push(esc(sn.condition));
+  return `<div style="grid-column:1/-1;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--ink-2)">${badge(st)}${bits.length ? `<span>❄️ ${bits.join(' · ')}</span>` : ''}${r.livecam ? `<a href="${esc(r.livecam)}" target="_blank" rel="noopener" style="color:var(--ice)">📷 Live cam</a>` : ''}</div>`;
+}
+function renderReport(ranked, closed) {
+  const el = document.getElementById('snowReport'); if (!el) return;
+  const all = state.resorts.slice();
+  const seasonOf = id => { const c = (closed || []).find(x => x.resort.id === id); return c ? { k: 'season', t: c.season.state === 'closed' ? 'Season over' : 'Opens ' + fmtDay(c.season.date) } : null; };
+  const upd = all.map(r => snowOf(r.id)).filter(Boolean).map(s => s.updated).filter(Boolean).sort().pop();
+  el.innerHTML = `<h2 style="margin-top:22px">Official snow report <span>${upd ? '· updated ' + esc(upd.slice(5).replace('/', '-')) + ' JST' : ''}</span></h2>
+  <div class="card rest">${all.map(r => { const sn = snowOf(r.id), st = seasonOf(r.id) || liftStatus(r.id);
+    return `<div class="rest-row" style="grid-template-columns:1fr auto"><div><div class="nm">${esc(r.name)}${r.livecam ? ` <a href="${esc(r.livecam)}" target="_blank" rel="noopener" aria-label="Live camera" style="text-decoration:none">📷</a>` : ''}</div>
+      <div class="why" style="display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center">${badge(st)}${sn && sn.condition ? '<span>' + esc(sn.condition) + '</span>' : ''}</div></div>
+      <div class="s" style="text-align:right;font-size:15px">${sn && sn.depth_cm != null ? fmt.cm(sn.depth_cm) : '—'}<div style="font-size:11px;color:var(--ink-3);font-weight:500">${sn && sn.new_cm ? '+' + fmt.cm(sn.new_cm) + ' new' : 'base'}</div></div></div>`; }).join('')}</div>
+  <p style="margin:6px 2px 0;font-size:12px;color:var(--ink-3)">Reported by each resort via <a href="https://www.hakubavalley.com/en/weather_en/" target="_blank" rel="noopener" style="color:var(--ink-2)">Hakuba Valley</a>. Base depth is measured at one point on the mountain.</p>`;
+}
 function renderPicks(ranked, closed) {
   const top = ranked.slice(0, 3), rest = ranked.slice(3);
   $('#picks').innerHTML = top.map((x, i) => {
@@ -476,6 +513,7 @@ function renderPicks(ranked, closed) {
         ${r.tags.slice(0, 2).map(t => `<span class="chip">${esc(t)}</span>`).join('')}
         ${r.linkedWith ? `<span class="chip">Linked: ${esc(byId(r.linkedWith).name.replace('Hakuba ', '').replace('Able ', ''))}</span>` : ''}
       </div>
+      ${snowLine(r)}
       ${r.seasonNote ? `<p style="grid-column:1/-1;margin:10px 0 0;font-size:12px;color:var(--ink-3)">${esc(r.seasonNote)}</p>` : ''}
       ${r.lunch ? `<p style="grid-column:1/-1;margin:10px 0 0;font-size:13px;color:var(--ink-2)">🍜 <b>Lunch:</b> ${esc(r.lunch.text)} <a href="${esc(r.lunch.url)}" target="_blank" rel="noopener" style="color:var(--ice)">Info →</a></p>` : ''}
     </article>`;
@@ -606,7 +644,7 @@ async function boot() {
     ]);
     state.resorts = resorts.resorts; state.safety = safety; state.shuttle = shuttle;
     try { state.sponsors = (await getJSON(CONFIG.LOCAL_DATA_URL + 'sponsors.json')).sponsors || []; } catch (e) { state.sponsors = []; }
-    try { const l = await getData('lifts.json'); if ((Date.now() - new Date(l.fetched_at)) / 60000 < 90) state.lifts = l.resorts; } catch (e) {}
+    try { const l = await getData('lifts.json'); const age = (Date.now() - new Date(l.fetched_at)) / 60000; if (age < 90) state.lifts = l.resorts; if (age < 24 * 60) state.report = l.resorts; } catch (e) {}
     renderResortCtas(); renderShuttle(); renderSOS('#sosResort');
 
     const wx = await loadWeather();
@@ -614,7 +652,7 @@ async function boot() {
     const { day, ranked, closed, offSeason } = Engine.rankResorts(state.norm, state.resorts, state.lifts);
     if (!ranked.length) throw new Error('No forecast hours for the ski window.');
     state.best = ranked[0].score; renderResortCtas();
-    renderStatus(day); renderStrip(ranked.concat(closed || [])); renderPicks(ranked, closed || []);
+    renderStatus(day); renderStrip(ranked.concat(closed || [])); renderPicks(ranked, closed || []); renderReport(ranked, closed || []);
     renderSummerPromo(day, offSeason);
     if (store.get().mode === 'bc' && store.get().bcAccepted === safety.disclaimerVersion) setMode('bc');
   } catch (err) {

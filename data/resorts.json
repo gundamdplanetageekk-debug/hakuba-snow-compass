@@ -2,6 +2,7 @@
   "_meta": {
     "version": "2026-11-27",
     "note": "Static terrain profile for the scoring algorithm. Elevations from resort/agency listings (Happo 1831/760, Goryu 1676/750, Hakuba47 1614/820, Cortina 1402 top/530 vert, Norikura 1300 top/600 vert). Coordinates are approximate (grid models are 2-11 km) and only need to land in the right model cell. Top/base elevations for all 10 resorts match the Hakuba Valley official resort info page (checked 2026-11-28). confidence:'approx' now refers to coordinates only.",
+    "livecam": "Official live camera page (resort's own site). Add only after confirming the page on the resort's official site.",
     "lunch": "Where to eat on the mountain: one line + official/booking link, only for resorts where an official or operator source confirmed it. Re-check monthly (dining changes each season); remove an entry rather than guess.",
     "season": "Planned opening/closing dates for 2026-27 (status opened = confirmed running). Before open or after close a resort is listed as not open instead of being ranked, unless live lift data shows lifts running. Checked 2026-11-30.",
     "scoring_fields": {
@@ -15,6 +16,7 @@
   "resorts": [
     {
       "id": "happo", "name": "Hakuba Happo-one", "nameJa": "白馬八方尾根", "area": "central",
+      "livecam": "https://www.happo-one.jp/en/gelande/livecamera",
       "lunch": { "text": "Restaurant Pilar at Kurobishi (1,680 m) serves Italian with a big view; book ahead. Usagidaira Terrace and Adam Plaza take cards.", "url": "https://www.tablecheck.com/en/restaurant-pilar/reserve", "checked": "2026-12-01" },
       "season": { "open": "2026-11-21", "close": "2027-05-05", "status": "opened" },
       "top": 1831, "base": 760, "fallbackTop": 1400,
@@ -28,6 +30,7 @@
     },
     {
       "id": "goryu", "name": "Able Hakuba Goryu", "nameJa": "エイブル白馬五竜", "area": "central",
+      "livecam": "https://www.hakubagoryu.jp/en/live-camera/",
       "lunch": { "text": "Alps360 at the top of the Goryu gondola for the view; Escal Plaza at the base has the most choice.", "url": "https://www.hakubaescal.com/winter/", "checked": "2026-12-01" },
       "season": { "open": "2026-11-21", "close": "2027-05-05", "status": "opened" },
       "top": 1676, "base": 750, "fallbackTop": 1000,
@@ -67,6 +70,7 @@
     },
     {
       "id": "tsugaike", "name": "Tsugaike Mountain Resort", "nameJa": "栂池高原", "area": "north",
+      "livecam": "https://www.tsugaike.gr.jp/livecamera",
       "lunch": { "text": "Tsugaike Yokocho by the gondola base: a street of food stalls and bars with a free foot bath for après-ski.", "url": "https://www.tsugaike.gr.jp/snow", "checked": "2026-12-01" },
       "season": { "open": "2026-12-01", "close": "2027-05-05", "status": "planned" },
       "top": 1704, "base": 800, "fallbackTop": 1200,

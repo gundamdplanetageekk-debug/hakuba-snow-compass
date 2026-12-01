@@ -474,7 +474,7 @@ function snowLine(r) {
   const sn = snowOf(r.id), st = liftStatus(r.id);
   if (!sn && !st && !r.livecam) return '';
   const bits = [];
-  if (sn && sn.depth_cm != null) bits.push(`<b>${fmt.cm(sn.depth_cm)}</b> base`);
+  if (sn && sn.depth_cm) bits.push(`<b>${fmt.cm(sn.depth_cm)}</b> base`);
   if (sn && sn.new_cm) bits.push(`+${fmt.cm(sn.new_cm)} today`);
   if (sn && sn.condition) bits.push(esc(sn.condition));
   return `<div style="grid-column:1/-1;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--ink-2)">${badge(st)}${bits.length ? `<span>❄️ ${bits.join(' · ')}</span>` : ''}${r.livecam ? `<a href="${esc(r.livecam)}" target="_blank" rel="noopener" style="color:var(--ice)">📷 Live cam</a>` : ''}</div>`;
@@ -488,7 +488,7 @@ function renderReport(ranked, closed) {
   <div class="card rest">${all.map(r => { const sn = snowOf(r.id), st = seasonOf(r.id) || liftStatus(r.id);
     return `<div class="rest-row" style="grid-template-columns:1fr auto"><div><div class="nm">${esc(r.name)}${r.livecam ? ` <a href="${esc(r.livecam)}" target="_blank" rel="noopener" aria-label="Live camera" style="text-decoration:none">📷</a>` : ''}</div>
       <div class="why" style="display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center">${badge(st)}${sn && sn.condition ? '<span>' + esc(sn.condition) + '</span>' : ''}</div></div>
-      <div class="s" style="text-align:right;font-size:15px">${sn && sn.depth_cm != null ? fmt.cm(sn.depth_cm) : '—'}<div style="font-size:11px;color:var(--ink-3);font-weight:500">${sn && sn.new_cm ? '+' + fmt.cm(sn.new_cm) + ' new' : 'base'}</div></div></div>`; }).join('')}</div>
+      <div class="s" style="text-align:right;font-size:15px">${sn && sn.depth_cm ? fmt.cm(sn.depth_cm) : '—'}<div style="font-size:11px;color:var(--ink-3);font-weight:500">${sn && sn.new_cm ? '+' + fmt.cm(sn.new_cm) + ' new' : 'base'}</div></div></div>`; }).join('')}</div>
   <p style="margin:6px 2px 0;font-size:12px;color:var(--ink-3)">Reported by each resort via <a href="https://www.hakubavalley.com/en/weather_en/" target="_blank" rel="noopener" style="color:var(--ink-2)">Hakuba Valley</a>. Base depth is measured at one point on the mountain.</p>`;
 }
 function renderPicks(ranked, closed) {

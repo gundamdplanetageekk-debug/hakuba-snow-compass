@@ -10,7 +10,7 @@ parses every table row and counts OPEN vs total. Unknown layouts are skipped, ne
 
 Usage: python scripts/update_lifts.py --out _data/lifts.json
 """
-import argparse, json, os, re, sys, urllib.request
+import argparse, json, os, re, sys, time, urllib.request
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 
@@ -43,9 +43,14 @@ class TableParser(HTMLParser):
         if self._in: self._cell.append(data)
 
 
-def get(url):
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
-        return r.read().decode("utf-8", "replace")
+def get(url, tries=3):
+    for i in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40) as r:
+                return r.read().decode("utf-8", "replace")
+        except Exception:
+            if i == tries - 1: raise
+            time.sleep(5 * (i + 1))
 
 
 def classify(status):
@@ -112,6 +117,16 @@ def main():
             r = out["resorts"][rid]
             print(f"{rid}: {r['open']}/{r['total']} open, snow {r['snow']}")
 
+    # A resort page that timed out keeps its previous reading for up to 3 h (marked stale) instead of vanishing.
+    try:
+        old = json.load(open(a.out, encoding="utf-8"))
+        age_h = (datetime.now(timezone.utc) - datetime.fromisoformat(old["fetched_at"])).total_seconds() / 3600
+        for rid, r in old.get("resorts", {}).items():
+            if rid not in out["resorts"] and age_h + r.get("stale_h", 0) <= 3:
+                out["resorts"][rid] = dict(r, stale_h=round(age_h + r.get("stale_h", 0), 2))
+                print(f"{rid}: kept previous reading", file=sys.stderr)
+    except (OSError, ValueError, KeyError):
+        pass
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
     json.dump(out, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 

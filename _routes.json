@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "include": ["/", "/index.html", "/about.html", "/privacy.html", "/contact.html", "/advertise.html", "/guides/*", "/summer", "/summer/*"],
+  "exclude": ["/summer/data/*", "/summer/go/*"]
+}

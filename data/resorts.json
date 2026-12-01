@@ -72,7 +72,7 @@
       "id": "tsugaike", "name": "Tsugaike Mountain Resort", "nameJa": "栂池高原", "area": "north",
       "livecam": "https://www.tsugaike.gr.jp/livecamera",
       "lunch": { "text": "Tsugaike Yokocho by the gondola base: a street of food stalls and bars with a free foot bath for après-ski.", "url": "https://www.tsugaike.gr.jp/snow", "checked": "2026-12-01" },
-      "season": { "open": "2026-12-01", "close": "2027-05-05", "status": "planned" },
+      "season": { "open": "2026-12-01", "close": "2027-05-05", "status": "opened" },
       "top": 1704, "base": 800, "fallbackTop": 1200,
       "coords": { "top": [36.7700, 137.8100], "base": [36.7660, 137.8350] },
       "aspect": "E", "treeLevel": 2, "windExposure": 4, "upperHoldGust": 60, "fullHoldGust": 85, "snowBias": 1.15,

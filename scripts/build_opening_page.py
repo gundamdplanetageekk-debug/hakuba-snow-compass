@@ -13,7 +13,7 @@ import pathlib
 import urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SITE = "https://hakuba-snow-compass.pages.dev"
+SITE = "https://hakubacompass.com"
 SLUG = "guides/hakuba-opening-dates.html"
 AID = "https://affiliate.klook.com/redirect?aid=145406&aff_adid={}&k_site={}"
 

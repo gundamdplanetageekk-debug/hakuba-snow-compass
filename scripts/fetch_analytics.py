@@ -14,7 +14,7 @@ Standard library only. Exits 0 without writing when the secrets are missing.
 import argparse, datetime as dt, json, os, sys, time, urllib.request
 
 API = "https://api.cloudflare.com/client/v4/graphql"
-HOST = "hakuba-snow-compass.pages.dev"
+HOST = "hakubacompass.com"
 
 QUERY = """
 query($acct: String!, $start: Time!, $end: Time!, $site: String!) {
@@ -71,7 +71,7 @@ def find_site_tag(token, acct):
     sites = data.get("result") or []
     print("web analytics sites:", [(x.get("host"), x.get("site_tag")) for x in sites])
     for x in sites:
-        if (x.get("host") or "").lower() in (HOST, "hakuba-snow-compass.pages.dev"):
+        if (x.get("host") or "").lower() in (HOST, "hakubacompass.com"):
             return x.get("site_tag")
     return sites[0].get("site_tag") if len(sites) == 1 else None
 

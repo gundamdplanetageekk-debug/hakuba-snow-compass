@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://hakuba-snow-compass.pages.dev/</loc><lastmod>2026-11-27</lastmod><changefreq>hourly</changefreq></url>
-  <url><loc>https://hakuba-snow-compass.pages.dev/about.html</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq></url>
-  <url><loc>https://hakuba-snow-compass.pages.dev/privacy.html</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq></url>
-  <url><loc>https://hakuba-snow-compass.pages.dev/contact.html</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq></url>
-  <url><loc>https://hakuba-snow-compass.pages.dev/advertise.html</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq></url>
-  <url><loc>https://hakuba-snow-compass.pages.dev/guides/best-hakuba-resort-by-conditions.html</loc><lastmod>2026-11-28</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://hakuba-snow-compass.pages.dev/guides/tokyo-to-hakuba.html</loc><lastmod>2026-11-28</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://hakuba-snow-compass.pages.dev/guides/hakuba-shuttle-bus.html</loc><lastmod>2026-11-28</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://hakuba-snow-compass.pages.dev/guides/hakuba-rest-day.html</loc><lastmod>2026-11-28</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://hakuba-snow-compass.pages.dev/guides/hakuba-opening-dates.html</loc><lastmod>2026-11-30</lastmod><changefreq>daily</changefreq></url>
+  <url><loc>https://hakubacompass.com/</loc><lastmod>2026-11-27</lastmod><changefreq>hourly</changefreq></url>
+  <url><loc>https://hakubacompass.com/about.html</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq></url>
+  <url><loc>https://hakubacompass.com/privacy.html</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq></url>
+  <url><loc>https://hakubacompass.com/contact.html</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq></url>
+  <url><loc>https://hakubacompass.com/advertise.html</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq></url>
+  <url><loc>https://hakubacompass.com/guides/best-hakuba-resort-by-conditions.html</loc><lastmod>2026-11-28</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://hakubacompass.com/guides/tokyo-to-hakuba.html</loc><lastmod>2026-11-28</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://hakubacompass.com/guides/hakuba-shuttle-bus.html</loc><lastmod>2026-11-28</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://hakubacompass.com/guides/hakuba-rest-day.html</loc><lastmod>2026-11-28</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://hakubacompass.com/guides/hakuba-opening-dates.html</loc><lastmod>2026-11-30</lastmod><changefreq>daily</changefreq></url>
+  <url><loc>https://hakubacompass.com/summer/</loc><lastmod>2026-12-01</lastmod><changefreq>daily</changefreq></url>
 </urlset>

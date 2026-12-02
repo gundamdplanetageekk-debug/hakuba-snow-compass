@@ -91,6 +91,8 @@
 
   .cta { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); min-height: 64px; }
   .cta .ic { width: 42px; height: 42px; border-radius: 12px; background: var(--panel-2); display: grid; place-items: center; flex: none; }
+  .cta .ic.photo { width: 64px; height: 64px; border-radius: 14px; overflow: hidden; padding: 0; }
+  .cta .ic.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .cta b { display: block; font-size: 15px; }
   .cta span { font-size: 13px; color: var(--ink-2); }
   .cta .go { margin-left: auto; color: var(--ice); font-weight: 700; white-space: nowrap; }
@@ -562,12 +564,17 @@ const isFood = s => s.type ? s.type === 'food' : FOOD_RE.test(s.category || '');
 // Preview mode: open /?preview=listings to see what listings look like. Shows 3 clearly labelled SAMPLE cards
 // (not real businesses, no outbound links). Normal visitors never see these.
 const PREVIEW_SAMPLES = [
-  { name: 'Sample Soba House', icon: '🍜', category: 'Soba', blurb: 'SAMPLE · Hand-cut buckwheat noodles after a day on the hill.' },
-  { name: 'Sample Izakaya', icon: '🍶', category: 'Izakaya', blurb: 'SAMPLE · Local sake, grilled skewers and a warm room.' },
-  { name: 'Sample Café', icon: '☕', category: 'Café', blurb: 'SAMPLE · Coffee, cake and a seat by the window.' }
+  { name: 'Sample Soba House', icon: '🍜', image: '/img/sample/soba.svg', category: 'Soba', blurb: 'SAMPLE · Hand-cut buckwheat noodles after a day on the hill.' },
+  { name: 'Sample 麻婆豆腐', icon: '🌶️', image: '/img/sample/mapo.svg', category: 'Chinese', blurb: 'SAMPLE · Spicy tofu over rice to warm you up after skiing.' },
+  { name: 'Sample Café', icon: '☕', image: '/img/sample/cafe.svg', category: 'Café', blurb: 'SAMPLE · Coffee, cake and a seat by the window.' }
 ];
+// Optional photo: only a file under /img/partners/ (a photo the business supplied) or /img/sample/, never a hot-linked URL.
+const SAFE_IMG = /^\/img\/(partners|sample)\/[a-z0-9._-]{1,60}\.(jpe?g|png|webp|svg)$/i;
+const iconHtml = s => SAFE_IMG.test(s.image || '')
+  ? `<div class="ic photo" aria-hidden="true"><img src="${esc(s.image)}" alt="" width="64" height="64" loading="lazy" decoding="async"></div>`
+  : `<div class="ic" aria-hidden="true">${esc(s.icon || '📍')}</div>`;
 function renderSponsorPreview() {
-  const card = s => `<a class="card cta" href="advertise.html"><div class="ic" aria-hidden="true">${esc(s.icon)}</div><div><b>${esc(s.name)}</b><span>${esc(s.category)} · ${esc(s.blurb)}</span></div><div class="go">Visit →</div></a>`;
+  const card = s => `<a class="card cta" href="advertise.html">${iconHtml(s)}<div><b>${esc(s.name)}</b><span>${esc(s.category)} · ${esc(s.blurb)}</span></div><div class="go">Visit →</div></a>`;
   return `<div class="notice" style="margin-top:14px"><b>Preview.</b> These are sample cards, not real businesses. This is how a free listing looks.</div>` +
     `<div class="sponsor" style="margin-top:14px">Where to eat · local partners · free listings</div>` + PREVIEW_SAMPLES.map(card).join('') +
     `<p style="margin:8px 2px 0;font-size:12px;color:var(--ink-3)"><a href="advertise.html" style="color:var(--ink-2)">How to get listed (free)</a></p>`;
@@ -576,7 +583,7 @@ function renderSponsors() {
   if (new URLSearchParams(location.search).get('preview') === 'listings') return renderSponsorPreview();
   const today = new Date().toISOString().slice(0, 10);
   const ok = (state.sponsors || []).filter(s => /^[a-z0-9-]{1,40}$/.test(s.slug || '') && /^https:\/\//.test(s.url || '') && (!s.until || s.until >= today)).sort(() => Math.random() - .5);
-  const card = s => `<a class="card cta" href="/go/sponsor.html?s=${encodeURIComponent(s.slug)}" target="_blank" rel="sponsored noopener"><div class="ic" aria-hidden="true">${esc(s.icon || '📍')}</div><div><b>${esc(s.name)}</b><span>${esc(s.category ? s.category + ' · ' : '')}${esc(s.blurb)}</span></div><div class="go">Visit →</div></a>`;
+  const card = s => `<a class="card cta" href="/go/sponsor.html?s=${encodeURIComponent(s.slug)}" target="_blank" rel="sponsored noopener">${iconHtml(s)}<div><b>${esc(s.name)}</b><span>${esc(s.category ? s.category + ' · ' : '')}${esc(s.blurb)}</span></div><div class="go">Visit →</div></a>`;
   const group = (title, list) => list.length ? `<div class="sponsor" style="margin-top:14px">${title} · free listings</div>` + list.slice(0, 3).map(card).join('') : '';
   return group('Local partners', ok.filter(s => !isFood(s))) + group('Where to eat · local partners', ok.filter(isFood)) +
     `<p style="margin:8px 2px 0;font-size:12px;color:var(--ink-3)">Run a business in Hakuba? <a href="advertise.html" style="color:var(--ink-2)">Get listed free</a><br><span lang="ja">白馬のお店・宿の方へ：<a href="advertise.html#ja" style="color:var(--ink-2)">このサイトに無料で掲載できます</a></span></p>`;

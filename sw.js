@@ -1,5 +1,5 @@
 // Offline support: network first, last good copy when there is no signal (e.g. on the mountain).
-const CACHE = 'hsc-v2';
+const CACHE = 'hsc-v3';
 const SHELL = ['/', '/index.html', '/engine.js', '/data/resorts.json', '/data/safety.json', '/data/shuttle.json', '/icon-192.png'];
 const DATA_HOST = 'raw.githubusercontent.com';
 

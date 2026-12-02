@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Illustration of a cup of coffee and a slice of cake">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe4ea"/><stop offset="1" stop-color="#7fa6b5"/></linearGradient></defs>
+  <rect width="128" height="128" fill="url(#bg)"/>
+  <rect x="0" y="92" width="128" height="36" fill="#a8774a"/><rect x="0" y="92" width="128" height="4" fill="#8b5f38"/>
+  <g fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="4" stroke-linecap="round"><path d="M40 46c-6-8 6-12 0-20"/><path d="M54 44c-6-8 6-12 0-20"/></g>
+  <ellipse cx="50" cy="100" rx="34" ry="8" fill="#f4efe6"/>
+  <path d="M26 64h48c0 22-8 34-24 34S26 86 26 64z" fill="#fbf8f1"/>
+  <ellipse cx="50" cy="64" rx="24" ry="6" fill="#6b3f22"/>
+  <path d="M50 66c-6-5-8-8-5-10c2-1 4 0 5 2c1-2 3-3 5-2c3 2 1 5-5 10z" fill="#f0d6b8"/>
+  <path d="M74 70c9-1 15 2 13 9s-9 10-15 6" fill="none" stroke="#fbf8f1" stroke-width="5" stroke-linecap="round"/>
+  <!-- cake -->
+  <ellipse cx="98" cy="102" rx="22" ry="6" fill="#f4efe6"/>
+  <path d="M80 98l34-6v-16l-34 8z" fill="#f6d6c4"/><path d="M80 82l34-8" stroke="#e7a0a0" stroke-width="5"/>
+  <path d="M80 90l34-8" stroke="#fbf1de" stroke-width="3"/>
+  <path d="M80 74l34-8l-4-3-34 8z" fill="#fff6ea"/><circle cx="96" cy="68" r="5" fill="#c0344a"/><path d="M96 63c0-3 2-4 4-4" stroke="#4d7a3c" stroke-width="2" fill="none" stroke-linecap="round"/>
+</svg>

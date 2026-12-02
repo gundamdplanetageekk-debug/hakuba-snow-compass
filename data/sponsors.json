@@ -1,7 +1,7 @@
 {
   "_meta": {
     "note": "Free local listings shown in Resort Mode under 'Local partners · free listings' (no money changes hands; a link back or our QR poster is welcome but optional and never checked). Listings never change resort scores or rankings. Add an entry once the business has sent its details. 'until' is inclusive (YYYY-MM-DD); expired entries are hidden automatically.",
-    "fields": "slug (a-z0-9-), name, type (food | other; food = restaurants, cafes, bars, shown in their own group of up to 3), category, blurb (<=80 chars), url (https only), icon (one emoji), until"
+    "fields": "slug (a-z0-9-), name, type (food | other; food = restaurants, cafes, bars, shown in their own group of up to 3), category, blurb (<=80 chars), url (https only), icon (one emoji), until, image (optional; a photo the business supplied and allows us to use, saved in /img/partners/<slug>.jpg|webp|png, about 400x400 px and under 150 KB; the card falls back to the emoji icon)"
   },
   "sponsors": []
 }

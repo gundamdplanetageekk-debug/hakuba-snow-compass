@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Illustration of a cup of coffee and a slice of cake">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-45 0 218 128" role="img" aria-label="Illustration of a cup of coffee and a slice of cake">
   <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe4ea"/><stop offset="1" stop-color="#7fa6b5"/></linearGradient></defs>
-  <rect width="128" height="128" fill="url(#bg)"/>
-  <rect x="0" y="92" width="128" height="36" fill="#a8774a"/><rect x="0" y="92" width="128" height="4" fill="#8b5f38"/>
+  <rect x="-80" width="288" height="128" fill="url(#bg)"/>
+  <rect x="-80" y="92" width="288" height="36" fill="#a8774a"/><rect x="-80" y="92" width="288" height="4" fill="#8b5f38"/>
   <g fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="4" stroke-linecap="round"><path d="M40 46c-6-8 6-12 0-20"/><path d="M54 44c-6-8 6-12 0-20"/></g>
   <ellipse cx="50" cy="100" rx="34" ry="8" fill="#f4efe6"/>
   <path d="M26 64h48c0 22-8 34-24 34S26 86 26 64z" fill="#fbf8f1"/>

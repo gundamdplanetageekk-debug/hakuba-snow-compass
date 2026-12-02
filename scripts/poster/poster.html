@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Hakuba Snow Compass poster</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{width:210mm;height:297mm;font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:#0b1622;background:#f4f8fb;position:relative;overflow:hidden}
+.top{background:#0b1622;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:9mm 14mm}
+.brand{display:flex;align-items:center;gap:4mm;font-weight:700;font-size:17pt}
+.logo{width:11mm;height:11mm;border-radius:2.5mm;background:#1e4f7a;display:grid;place-items:center}
+.top .tag{font-size:10pt;color:#cfe3f3;font-weight:600}
+main{padding:12mm 14mm 0}
+h1{font-size:50pt;line-height:1.02;margin:0 0 5mm;letter-spacing:-1.5pt;font-weight:800}
+.lead{font-size:14.5pt;line-height:1.45;margin:0 0 9mm;color:#2a3a4a}
+.qrbox{background:#fff;border:1px solid #d5e1ea;border-radius:6mm;padding:9mm 10mm;display:flex;gap:10mm;align-items:center}
+.qr{width:66mm;height:66mm;flex:none}
+.qr svg{width:100%;height:100%;display:block}
+.pill{display:inline-block;background:#7dd3fc;color:#0b1622;border-radius:10mm;padding:1.6mm 4.5mm;font-weight:700;font-size:10.5pt;margin-bottom:4mm}
+.qrtext h2{font-size:19pt;line-height:1.25;margin:0 0 4mm;font-weight:800}
+.url{font-weight:700;font-size:13pt;color:#1e4f7a}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:7mm;margin-top:10mm}
+.feat b{display:block;font-size:13pt;margin:2mm 0 1.5mm}
+.feat p{margin:0;font-size:10.5pt;line-height:1.45;color:#2a3a4a}
+.feat .i{font-size:16pt}
+.rec{margin-top:10mm;text-align:center;font-size:15pt;font-weight:800;color:#0b1622}
+.rec span{display:block;font-size:10pt;font-weight:600;color:#4a5d70;margin-top:1.5mm}
+.mtn{position:absolute;left:0;right:0;bottom:0;height:34mm}
+.foot{position:absolute;left:14mm;right:14mm;bottom:7mm;display:flex;justify-content:space-between;align-items:flex-end;font-size:9pt;color:#2a3a4a}
+.foot .summer{font-weight:700;font-size:10pt;color:#0b1622}
+</style></head><body>
+<div class="top">
+  <div class="brand"><div class="logo"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M2 20 L9 8 L13 14 L16 10 L22 20 Z" fill="#fff"/></svg></div>Hakuba Snow Compass</div>
+  <div class="tag">Free · No download · No sign-up</div>
+</div>
+<main>
+  <h1>Where should<br>we ski today?</h1>
+  <p class="lead">All 10 Hakuba Valley resorts, ranked every morning from live wind, snow and freezing level, with the official snow report and lift status.</p>
+  <div class="qrbox">
+    <div class="qr">{{QR}}</div>
+    <div class="qrtext">
+      <div class="pill">Scan with your camera</div>
+      <h2>Open it before breakfast. Pick your mountain in 10&nbsp;seconds.</h2>
+      <div class="url">hakubacompass.com</div>
+    </div>
+  </div>
+  <div class="feat">
+    <div><div class="i">💨</div><b>Windy day?</b><p>See which lifts may stop and which resorts have sheltered tree runs.</p></div>
+    <div><div class="i">❄️</div><b>Fresh snow?</b><p>Find where the overnight snow landed across the valley.</p></div>
+    <div><div class="i">🚌</div><b>Getting there?</b><p>Shuttle buses, where to eat, and safety links in one place.</p></div>
+  </div>
+  <div class="rec">Recommended by local businesses<span>English guide for skiers and snowboarders visiting Hakuba</span></div>
+</main>
+<svg class="mtn" viewBox="0 0 210 34" preserveAspectRatio="none"><path d="M0 34 L0 20 L30 8 L52 18 L80 4 L110 17 L135 9 L165 19 L190 7 L210 15 L210 34 Z" fill="#dbe7f0"/></svg>
+<div class="foot">
+  <div class="summer">Back in summer? hakubacompass.com/summer</div>
+  <div>Not affiliated with Hakuba Valley or the resorts</div>
+</div>
+</body></html>

@@ -1,3 +1,4 @@
 __pycache__/
 *.pyc
 _data/
+scripts/poster/_poster_built.html

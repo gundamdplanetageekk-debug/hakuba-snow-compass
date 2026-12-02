@@ -568,9 +568,9 @@ const isFood = s => s.type ? s.type === 'food' : FOOD_RE.test(s.category || '');
 // Preview mode: open /?preview=listings to see what listings look like. Shows 3 clearly labelled SAMPLE cards
 // (not real businesses, no outbound links). Normal visitors never see these.
 const PREVIEW_SAMPLES = [
-  { name: 'Sample Soba House', icon: '🍜', image: '/img/sample/soba.svg', category: 'Soba', blurb: 'SAMPLE · Hand-cut buckwheat noodles after a day on the hill.' },
+  { name: 'Sample Soba House', icon: '🍜', category: 'Soba', blurb: 'SAMPLE · Hand-cut buckwheat noodles after a day on the hill.' },
   { name: 'Sample 麻婆豆腐', icon: '🌶️', image: '/img/sample/mapo.svg', category: 'Chinese', blurb: 'SAMPLE · Spicy tofu over rice to warm you up after skiing.' },
-  { name: 'Sample Café', icon: '☕', image: '/img/sample/cafe.svg', category: 'Café', blurb: 'SAMPLE · Coffee, cake and a seat by the window.' }
+  { name: 'Sample Café', icon: '☕', category: 'Café', blurb: 'SAMPLE · Coffee, cake and a seat by the window.' }
 ];
 // Optional photo: only a file under /img/partners/ (a photo the business supplied) or /img/sample/, never a hot-linked URL.
 const SAFE_IMG = /^\/img\/(partners|sample)\/[a-z0-9._-]{1,60}\.(jpe?g|png|webp|svg)$/i;

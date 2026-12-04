@@ -96,6 +96,8 @@ def main():
         for s, u, t, sub in OFFERS)
     page = f"""<!doctype html>
 <html lang="en"><head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5430601809748856"
+     crossorigin="anonymous"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} · Hakuba Snow Compass</title>
 <meta name="description" content="{desc}">
@@ -152,8 +154,8 @@ footer{{color:#6f8ca5;font-size:13px;margin-top:40px;border-top:1px solid var(--
 <li><a href="https://www.hakubaescal.com/winter-en/" rel="noopener">Hakuba Goryu</a> · <a href="https://iwatake-mountain-resort.com/" rel="noopener">Iwatake</a> · <a href="https://www.hakunori.com/" rel="noopener">Hakuba Norikura</a> · <a href="https://www.hgp.co.jp/cortina/ski/index.html" rel="noopener">Hakuba Cortina</a> official sites</li>
 </ul>
 
-<footer><p>More guides: <a href="/guides/hakuba-lift-pass-prices.html">Lift pass prices 2026-27</a> · <a href="/guides/best-hakuba-resort-by-conditions.html">Best resort by conditions</a> · <a href="/guides/tokyo-to-hakuba.html">Tokyo to Hakuba</a> · <a href="/guides/hakuba-shuttle-bus.html">Shuttle buses</a> · <a href="/guides/hakuba-rest-day.html">Rest day</a></p>
-<p>Some links are affiliate links: we may earn a small commission at no extra cost to you. Hakuba Snow Compass is independent and not affiliated with Hakuba Valley or the resorts. <a href="/about.html">About</a> · <a href="/privacy.html">Privacy</a> · <a href="/contact.html">Contact</a></p></footer>
+<footer><p>More guides: <a href="/guides/hakuba-lift-pass-prices">Lift pass prices 2026-27</a> · <a href="/guides/best-hakuba-resort-by-conditions">Best resort by conditions</a> · <a href="/guides/tokyo-to-hakuba">Tokyo to Hakuba</a> · <a href="/guides/hakuba-shuttle-bus">Shuttle buses</a> · <a href="/guides/hakuba-rest-day">Rest day</a></p>
+<p>Some links are affiliate links: we may earn a small commission at no extra cost to you. Hakuba Snow Compass is independent and not affiliated with Hakuba Valley or the resorts. <a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/contact">Contact</a></p></footer>
 </div>
 <script>
 (function () {{

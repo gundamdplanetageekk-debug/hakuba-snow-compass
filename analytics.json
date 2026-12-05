@@ -1,0 +1,329 @@
+{
+ "fetched_at": "2026-12-05T20:14:14+00:00",
+ "source": "cloudflare-web-analytics",
+ "host": "hakubacompass.com",
+ "window_days": 7,
+ "totals": {
+  "views": 212,
+  "visits": 170,
+  "offer_clicks": 4
+ },
+ "by_day": [
+  {
+   "key": "2026-11-28",
+   "views": 2,
+   "visits": 2
+  },
+  {
+   "key": "2026-11-29",
+   "views": 22,
+   "visits": 17
+  },
+  {
+   "key": "2026-11-30",
+   "views": 24,
+   "visits": 17
+  },
+  {
+   "key": "2026-12-01",
+   "views": 35,
+   "visits": 34
+  },
+  {
+   "key": "2026-12-02",
+   "views": 79,
+   "visits": 59
+  },
+  {
+   "key": "2026-12-03",
+   "views": 18,
+   "visits": 14
+  },
+  {
+   "key": "2026-12-04",
+   "views": 18,
+   "visits": 15
+  },
+  {
+   "key": "2026-12-05",
+   "views": 14,
+   "visits": 12
+  }
+ ],
+ "top_paths": [
+  {
+   "key": "/",
+   "views": 157,
+   "visits": 149
+  },
+  {
+   "key": "/advertise",
+   "views": 22,
+   "visits": 6
+  },
+  {
+   "key": "/guides/hakuba-in-december",
+   "views": 5,
+   "visits": 5
+  },
+  {
+   "key": "/guides/hakuba-opening-dates",
+   "views": 4,
+   "visits": 1
+  },
+  {
+   "key": "/contact",
+   "views": 4,
+   "visits": 2
+  },
+  {
+   "key": "/about",
+   "views": 3,
+   "visits": 1
+  },
+  {
+   "key": "/summer/",
+   "views": 2,
+   "visits": 0
+  },
+  {
+   "key": "/privacy",
+   "views": 2,
+   "visits": 0
+  },
+  {
+   "key": "/guides/best-hakuba-resort-by-conditions",
+   "views": 1,
+   "visits": 0
+  },
+  {
+   "key": "/guides/hakuba-shuttle-bus",
+   "views": 1,
+   "visits": 1
+  },
+  {
+   "key": "/summer/go/klook",
+   "views": 1,
+   "visits": 0
+  },
+  {
+   "key": "/guides/hakuba-lift-pass-prices",
+   "views": 1,
+   "visits": 0
+  },
+  {
+   "key": "/favicon.ico",
+   "views": 1,
+   "visits": 1
+  },
+  {
+   "key": "/guides/where-to-eat-in-hakuba",
+   "views": 1,
+   "visits": 1
+  },
+  {
+   "key": "/guides/hakuba-in-december.html",
+   "views": 1,
+   "visits": 1
+  },
+  {
+   "key": "/guides/hakuba-rest-day",
+   "views": 1,
+   "visits": 1
+  },
+  {
+   "key": "/contact-us",
+   "views": 1,
+   "visits": 1
+  }
+ ],
+ "top_referrers": [
+  {
+   "key": "(none)",
+   "views": 125,
+   "visits": 125
+  },
+  {
+   "key": "hakubacompass.com",
+   "views": 30,
+   "visits": 0
+  },
+  {
+   "key": "hakuba-snow-compass.pages.dev",
+   "views": 12,
+   "visits": 0
+  },
+  {
+   "key": "l.instagram.com",
+   "views": 12,
+   "visits": 12
+  },
+  {
+   "key": "www.google.com",
+   "views": 10,
+   "visits": 10
+  },
+  {
+   "key": "www.facebook.com",
+   "views": 6,
+   "visits": 6
+  },
+  {
+   "key": "hakuba-green-season.japan-travel-lab.workers.dev",
+   "views": 5,
+   "visits": 5
+  },
+  {
+   "key": "l.threads.com",
+   "views": 4,
+   "visits": 4
+  },
+  {
+   "key": "t.co",
+   "views": 4,
+   "visits": 4
+  },
+  {
+   "key": "keep.google.com",
+   "views": 1,
+   "visits": 1
+  },
+  {
+   "key": "bing.com",
+   "views": 1,
+   "visits": 1
+  },
+  {
+   "key": "stays.japantravellabs.com",
+   "views": 1,
+   "visits": 1
+  },
+  {
+   "key": "members.cj.com",
+   "views": 1,
+   "visits": 1
+  }
+ ],
+ "top_countries": [
+  {
+   "key": "JP",
+   "views": 113,
+   "visits": 74
+  },
+  {
+   "key": "US",
+   "views": 45,
+   "visits": 44
+  },
+  {
+   "key": "CA",
+   "views": 8,
+   "visits": 8
+  },
+  {
+   "key": "NL",
+   "views": 6,
+   "visits": 6
+  },
+  {
+   "key": "DE",
+   "views": 6,
+   "visits": 6
+  },
+  {
+   "key": "FR",
+   "views": 5,
+   "visits": 5
+  },
+  {
+   "key": "SG",
+   "views": 5,
+   "visits": 4
+  },
+  {
+   "key": "TW",
+   "views": 4,
+   "visits": 4
+  },
+  {
+   "key": "PL",
+   "views": 4,
+   "visits": 4
+  },
+  {
+   "key": "AU",
+   "views": 4,
+   "visits": 3
+  },
+  {
+   "key": "GB",
+   "views": 4,
+   "visits": 4
+  },
+  {
+   "key": "KR",
+   "views": 2,
+   "visits": 2
+  },
+  {
+   "key": "IN",
+   "views": 2,
+   "visits": 2
+  },
+  {
+   "key": "BR",
+   "views": 2,
+   "visits": 2
+  },
+  {
+   "key": "CR",
+   "views": 1,
+   "visits": 1
+  },
+  {
+   "key": "TH",
+   "views": 1,
+   "visits": 1
+  }
+ ],
+ "devices": [
+  {
+   "key": "desktop",
+   "views": 116,
+   "visits": 107
+  },
+  {
+   "key": "mobile",
+   "views": 96,
+   "visits": 63
+  }
+ ],
+ "offer_clicks": {
+  "lesson": 1,
+  "gear": 1,
+  "stays": 1,
+  "transfer": 1
+ },
+ "offer_clicks_by_day": [
+  {
+   "date": "2026-12-02",
+   "offer": "lesson",
+   "clicks": 1
+  },
+  {
+   "date": "2026-12-03",
+   "offer": "gear",
+   "clicks": 1
+  },
+  {
+   "date": "2026-12-03",
+   "offer": "stays",
+   "clicks": 1
+  },
+  {
+   "date": "2026-12-03",
+   "offer": "transfer",
+   "clicks": 1
+  }
+ ]
+}

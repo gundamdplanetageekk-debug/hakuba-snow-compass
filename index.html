@@ -36,6 +36,13 @@
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
   body { padding-bottom: env(safe-area-inset-bottom); }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  #where-to-eat { scroll-margin-top: 120px; }  /* sticky header is ~112px tall on phones */
+  .qlinks { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 0 0 8px; }
+  .qlinks a { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--ink-2); font-size: 13px; font-weight: 650; text-decoration: none; }
+  .qlinks a[hidden] { display: none; }
+  .qlinks a:hover, .qlinks a:focus-visible { color: var(--ink); border-color: var(--ice); }
   a { color: var(--ice); }
   button { font: inherit; color: inherit; }
   .wrap { max-width: 560px; margin: 0 auto; padding: 0 16px 48px; }
@@ -278,6 +285,7 @@
 
   <!-- RESORT MODE -->
   <section id="resortView">
+    <nav class="qlinks" aria-label="Quick links"><a href="#where-to-eat" id="qlEat">🍜 Where to eat <span aria-hidden="true">↓</span></a></nav>
     <h2 id="picksTitle">Today's Best Picks <a href="#snowReport" style="float:right;font-size:13px;font-weight:500;text-transform:none;letter-spacing:0">Snow report ↓</a></h2>
     <div id="picks"><div class="skeleton" style="height:258px"></div><div class="skeleton" style="height:258px"></div><div class="skeleton" style="height:258px"></div></div>
     <div id="rest"><div class="skeleton" style="height:384px"></div></div>
@@ -591,6 +599,8 @@ function renderResortCtas() {
     (CONFIG.SHOW_GUMROAD ? cta(CONFIG.LINKS.GUMROAD_GUIDE, '📘', CONFIG.GUIDE_PRODUCT.title + ' · ' + CONFIG.GUIDE_PRODUCT.price, CONFIG.GUIDE_PRODUCT.blurb, 'Get it', 'compact') : '') +
     (stormy ? '' : restDay) +
     renderSponsors();
+  // The "Where to eat" quick link only shows when there is a food listing to jump to.
+  const ql = document.getElementById('qlEat'); if (ql) ql.hidden = !document.getElementById('where-to-eat');
 }
 // Free local listings from data/sponsors.json. Two groups (food / everything else), up to 3 each, random order on every load.
 // Labelled "Local partners · free listings"; never affects scores or ranking.
@@ -618,7 +628,7 @@ const sponsorCard = (s, attrs) => {
 function renderSponsorPreview() {
   const card = s => sponsorCard(s, 'href="advertise"');
   return `<div class="notice" style="margin-top:14px"><b>Preview.</b> These are sample cards, not real businesses. This is how a free listing looks.</div>` +
-    `<div class="sponsor" style="margin-top:14px">Where to eat · local partners · free listings</div>` + PREVIEW_SAMPLES.map(card).join('') +
+    `<div id="where-to-eat"><div class="sponsor" style="margin-top:14px">Where to eat · local partners · free listings</div>` + PREVIEW_SAMPLES.map(card).join('') + `</div>` +
     `<p style="margin:8px 2px 0;font-size:12px;color:var(--ink-3)"><a href="advertise" style="color:var(--ink-2)">How to get listed (free)</a></p>`;
 }
 function renderSponsors() {
@@ -626,8 +636,8 @@ function renderSponsors() {
   const today = new Date().toISOString().slice(0, 10);
   const ok = (state.sponsors || []).filter(s => /^[a-z0-9-]{1,40}$/.test(s.slug || '') && /^https:\/\//.test(s.url || '') && (!s.until || s.until >= today)).sort(() => Math.random() - .5);
   const card = s => sponsorCard(s, `href="/go/sponsor.html?s=${encodeURIComponent(s.slug)}" target="_blank" rel="sponsored noopener"`);
-  const group = (title, list) => list.length ? `<div class="sponsor" style="margin-top:14px">${title} · free listings</div>` + list.slice(0, 3).map(card).join('') : '';
-  return group('Local partners', ok.filter(s => !isFood(s))) + group('Where to eat · local partners', ok.filter(isFood)) +
+  const group = (title, list, id) => list.length ? `<div${id ? ` id="${id}"` : ''}><div class="sponsor" style="margin-top:14px">${title} · free listings</div>` + list.slice(0, 3).map(card).join('') + '</div>' : '';
+  return group('Local partners', ok.filter(s => !isFood(s))) + group('Where to eat · local partners', ok.filter(isFood), 'where-to-eat') +
     `<p style="margin:8px 2px 0;font-size:12px;color:var(--ink-3)">Run a business in Hakuba? <a href="advertise" style="color:var(--ink-2)">Get listed free</a><br><span lang="ja">白馬のお店・宿の方へ：<a href="advertise#ja" style="color:var(--ink-2)">このサイトに無料で掲載できます</a></span></p>`;
 }
 function renderShuttle() {
@@ -693,7 +703,7 @@ function setMode(mode) {
   $('#bcView').classList.toggle('hidden', mode !== 'bc');
   store.set({ mode });
   if (mode === 'bc' && state.norm) renderBC();
-  window.scrollTo({ top: 0 });
+  window.scrollTo({ top: 0, behavior: 'instant' });
 }
 function requestBC() {
   const accepted = store.get().bcAccepted === state.safety.disclaimerVersion;

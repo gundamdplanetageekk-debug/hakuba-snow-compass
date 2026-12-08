@@ -71,6 +71,13 @@ jobs:
           OPEN_METEO_API_KEY: ${{ secrets.OPEN_METEO_API_KEY }}
         run: python scripts/fetch_weather.py --resorts data/resorts.json --out _data/weather.json
 
+      - name: 7-day outlook (Open-Meteo, refreshed about every 3 hours)
+        if: steps.t.outputs.weather == 'true'
+        continue-on-error: true   # keeps the previous forecast7.json; the site hides the section if it is missing or stale
+        env:
+          OPEN_METEO_API_KEY: ${{ secrets.OPEN_METEO_API_KEY }}
+        run: python scripts/fetch_forecast7.py --resorts data/resorts.json --out _data/forecast7.json
+
       - name: Lift status (hakubavalley.com)
         if: steps.t.outputs.lifts == 'true'
         continue-on-error: true   # a site layout change must never block weather updates

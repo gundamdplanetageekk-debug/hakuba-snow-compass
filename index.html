@@ -41,6 +41,21 @@
   #where-to-eat { scroll-margin-top: 120px; }  /* sticky header is ~112px tall on phones */
   .tags { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 6px; }
   .tags i { font-style: normal; font-size: 11px; font-weight: 600; line-height: 1.5; padding: 1px 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel-2); color: var(--ink-2); white-space: nowrap; }
+  details.outlook { padding: 0; }
+  details.outlook > summary { list-style: none; cursor: pointer; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: var(--tap); }
+  details.outlook > summary::-webkit-details-marker { display: none; }
+  details.outlook > summary b { font-size: 15px; display: block; }
+  details.outlook > summary small { color: var(--ink-3); font-size: 12px; font-weight: 500; }
+  details.outlook > summary::after { content: "+"; color: var(--ice); font-size: 22px; line-height: 1; }
+  details.outlook[open] > summary::after { content: "–"; }
+  .olwrap { padding: 0 10px 10px; overflow-x: auto; }
+  table.ol { width: 100%; border-collapse: separate; border-spacing: 2px; font-size: 12px; font-variant-numeric: tabular-nums; }
+  table.ol th { color: var(--ink-3); font-weight: 600; font-size: 11px; padding: 2px 0; text-align: center; }
+  table.ol th:first-child, table.ol td:first-child { text-align: left; padding-left: 4px; white-space: nowrap; }
+  table.ol td { text-align: center; padding: 6px 0; border-radius: 6px; color: var(--ink); min-width: 30px; }
+  table.ol td:first-child { color: var(--ink-2); font-weight: 600; background: none; }
+  table.ol td.z { color: var(--ink-3); }
+  table.ol th.today { color: var(--ice); }
   .qlinks { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 0 0 8px; }
   .qlinks a { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--ink-2); font-size: 13px; font-weight: 650; text-decoration: none; }
   .qlinks a[hidden] { display: none; }
@@ -292,6 +307,7 @@
     <div id="picks"><div class="skeleton" style="height:258px"></div><div class="skeleton" style="height:258px"></div><div class="skeleton" style="height:258px"></div></div>
     <div id="rest"><div class="skeleton" style="height:384px"></div></div>
     <div id="snowReport"></div>
+    <div id="outlook"></div>
 
     <div id="resortCtas"></div>
     <div id="summerSoft" style="margin-top:10px"></div>
@@ -549,6 +565,30 @@ function renderReport(ranked, closed) {
   })()}</div>
   <p style="margin:6px 2px 0;font-size:12px;color:var(--ink-3)">Reported by each resort via <a href="https://www.hakubavalley.com/en/weather_en/" target="_blank" rel="noopener" style="color:var(--ink-2)">Hakuba Valley</a>. Base depth is measured at one point on the mountain.</p>`;
 }
+const shortName = r => r.name.replace(/^(Able )?Hakuba /, '').replace(/^Able /, '').replace(/ (Mountain Resort|Ski Resort|Snow Resort|Winter Sports Park)$/, '');
+// 7-day snowfall outlook (daily totals at each summit; forecast, not a promise). Hidden when forecast7.json is missing or stale.
+function renderOutlook() {
+  const el = document.getElementById('outlook'); if (!el) return;
+  const f = state.forecast7;
+  if (!f) { el.innerHTML = ''; return; }
+  const rows = state.resorts.map(r => {
+    const d = f.resorts[r.id]; if (!d || !Array.isArray(d.snow) || d.snow.length < f.days.length) return null;
+    const snow = d.snow.map(v => v == null ? null : v * (r.snowBias || 1));
+    return { r, snow, total: snow.reduce((a, v) => a + (v || 0), 0) };
+  }).filter(Boolean).sort((a, b) => b.total - a.total);
+  if (!rows.length) { el.innerHTML = ''; return; }
+  const top = rows[0];
+  const head = top.total >= 5 ? `Most snow: ${esc(shortName(top.r))} · about ${fmt.cm(top.total)}` : 'Not much new snow in the forecast';
+  const lbl = d => new Date(d + 'T12:00:00+09:00').toLocaleDateString('en-GB', { weekday: 'short', timeZone: 'Asia/Tokyo' });
+  const cell = v => { if (v == null) return '<td class="z">–</td>'; const n = US_UNITS ? Math.round(v / 2.54) : Math.round(v);
+    if (n <= 0) return '<td class="z">·</td>';
+    const a = Math.min(.1 + v / 30 * .6, .7); return `<td style="background:rgba(125,211,252,${a.toFixed(2)})">${n}</td>`; };
+  el.innerHTML = `<h2 style="margin-top:22px">7-day snow outlook</h2>
+  <details class="card outlook"><summary><div><b>${head}</b><small>Forecast snowfall at the summits, ${US_UNITS ? 'inches' : 'cm'} per day</small></div></summary>
+    <div class="olwrap"><table class="ol"><thead><tr><th></th>${f.days.map((d, i) => `<th class="${i === 0 ? 'today' : ''}">${i === 0 ? 'Today' : esc(lbl(d))}</th>`).join('')}</tr></thead>
+    <tbody>${rows.map(x => `<tr><td>${esc(shortName(x.r))}</td>${x.snow.map(cell).join('')}</tr>`).join('')}</tbody></table>
+    <p style="margin:8px 4px 0;font-size:12px;color:var(--ink-3)">A model forecast, not a guarantee: totals beyond 3–4 days change a lot. Sorted by the week's total. Always check the official lift status before you go.</p></div></details>`;
+}
 function renderPicks(ranked, closed) {
   const top = ranked.slice(0, 3), rest = ranked.slice(3);
   $('#picks').innerHTML = top.map((x, i) => {
@@ -738,6 +778,7 @@ async function boot() {
     state.resorts = resorts.resorts; state.safety = safety; state.shuttle = shuttle;
     try { state.sponsors = (await getJSON(CONFIG.LOCAL_DATA_URL + 'sponsors.json')).sponsors || []; } catch (e) { state.sponsors = []; }
     try { const l = await getData('lifts.json'); const age = (Date.now() - new Date(l.fetched_at)) / 60000; if (age < 90) state.lifts = l.resorts; if (age < 24 * 60) state.report = l.resorts; } catch (e) {}
+    try { const f = await getData('forecast7.json'); const age = (Date.now() - new Date(f.fetched_at)) / 60000; if (age < 36 * 60 && Array.isArray(f.days) && f.resorts) state.forecast7 = f; } catch (e) { /* section stays hidden */ }
     renderResortCtas(); renderShuttle(); renderSOS('#sosResort');
 
     const wx = await loadWeather();
@@ -745,7 +786,7 @@ async function boot() {
     const { day, ranked, closed, offSeason } = Engine.rankResorts(state.norm, state.resorts, state.lifts);
     if (!ranked.length) throw new Error('No forecast hours for the ski window.');
     state.best = ranked[0].score; renderResortCtas();
-    renderStatus(day); renderStrip(ranked.concat(closed || [])); renderPicks(ranked, closed || []); renderReport(ranked, closed || []);
+    renderStatus(day); renderStrip(ranked.concat(closed || [])); renderPicks(ranked, closed || []); renderReport(ranked, closed || []); renderOutlook();
     renderSummerPromo(day, offSeason);
     if (store.get().mode === 'bc' && store.get().bcAccepted === safety.disclaimerVersion) setMode('bc');
   } catch (err) {

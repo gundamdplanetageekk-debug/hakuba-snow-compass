@@ -13,7 +13,11 @@
       "url": "https://www.instagram.com/kei_shokujidokoro",
       "icon": "🌶️",
       "until": "2027-12-31",
-      "image": "/img/partners/kei-shokujidokoro.jpg"
+      "image": "/img/partners/kei-shokujidokoro.jpg",
+      "tags": [
+        "Cards accepted",
+        "Walk-ins OK"
+      ]
     }
   ]
 }

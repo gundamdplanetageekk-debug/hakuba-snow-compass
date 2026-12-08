@@ -377,6 +377,7 @@ const CONFIG = {
     SKI_LESSON:      'https://affiliate.klook.com/redirect?aid=145406&aff_adid=1601218&k_site=https%3A%2F%2Fwww.klook.com%2Factivity%2F115848-nbs-private-ski-snowboard-lessons-in-hakuba',  // Klook · English lessons · hsc-lesson
     LIFT_GORYU47:    'https://affiliate.klook.com/redirect?aid=145406&aff_adid=1601219&k_site=https%3A%2F%2Fwww.klook.com%2Factivity%2F82217-able-hakuba-goryu-hakuba47-ski-nagano',  // Klook · Goryu & Hakuba47 lift ticket · hsc-liftgoryu
     HAKUBA_STAYS:    'https://affiliate.klook.com/redirect?aid=145406&aff_adid=1601220&k_site=https%3A%2F%2Fwww.klook.com%2Fdestination%2Fp50304245-hakuba',  // Klook · Hakuba hotels & things to do · hsc-hakuba
+    AGODA_HOTELS:    'https://www.dpbolvw.net/click-101944765-17374359?url=https%3A%2F%2Fwww.agoda.com%2Fcity%2Fhakuba-jp.html',  // Agoda APAC via CJ · hotel deep link to Hakuba city page (owner, 2026-12-08). Link ID 17374359, property 101944765
     AGODA_HAKUBA:    'https://www.kqzyfj.com/click-101944765-17374359',  // Agoda APAC via CJ · link ID 17374359 = 'Landing Page - Activities' (owner, 2026-12-03). Hotel-search deep link not issued yet — see docs/AFFILIATE_STATUS.md
   },
   GUIDE_PRODUCT: { title: 'Hakuba Valley Ski Trip Guide 2026-27', price: '$12', blurb: 'All 10 resorts, shuttles, food, onsen and etiquette — offline PDF for your phone.' },
@@ -480,7 +481,7 @@ function renderSOS(sel) {
   $(sel).innerHTML = state.safety.emergency.map(e => `<a href="tel:${e.number.replace(/[^0-9+]/g, '')}"><span>${esc(e.label)}</span><b>${esc(e.number)}</b></a>`).join('');
 }
 // Outbound links go through /go/<name>.html so Cloudflare Web Analytics can count clicks per offer.
-const GO_SLUG = { GEAR_RENTAL: 'gear', AIRPORT_TRANSFER: 'transfer', BC_TOUR_VIATOR: 'bc-viator', BC_TOUR_GYG: 'bc-gyg', GUMROAD_GUIDE: 'guide', SNOW_MONKEY: 'snowmonkey', SKI_LESSON: 'lesson', LIFT_GORYU47: 'lift-goryu', HAKUBA_STAYS: 'stays', AGODA_HAKUBA: 'agoda' };
+const GO_SLUG = { GEAR_RENTAL: 'gear', AIRPORT_TRANSFER: 'transfer', BC_TOUR_VIATOR: 'bc-viator', BC_TOUR_GYG: 'bc-gyg', GUMROAD_GUIDE: 'guide', SNOW_MONKEY: 'snowmonkey', SKI_LESSON: 'lesson', LIFT_GORYU47: 'lift-goryu', HAKUBA_STAYS: 'stays', AGODA_HAKUBA: 'agoda', AGODA_HOTELS: 'agoda-hotels' };
 const goHref = (href) => { const k = Object.keys(CONFIG.LINKS).find(n => CONFIG.LINKS[n] === href); return k && GO_SLUG[k] ? `/go/${GO_SLUG[k]}.html?u=${encodeURIComponent(href)}` : href; };
 const cta = (href, icon, title, sub, go, cls) => `<a class="card cta ${cls || ''}" href="${esc(goHref(href))}" target="_blank" rel="sponsored noopener"><div class="ic" aria-hidden="true">${icon}</div><div><b>${esc(title)}</b><span>${esc(sub)}</span></div><div class="go">${esc(go)} →</div></a>`;
 
@@ -568,6 +569,7 @@ function renderResortCtas() {
     cta(CONFIG.LINKS.AIRPORT_TRANSFER, '🚌', 'Airport ⇄ Hakuba shuttle', 'Direct bus from Narita · Haneda · Tokyo', 'Book') +
     cta(CONFIG.LINKS.SKI_LESSON, '🧑‍🏫', 'English ski & snowboard lessons', 'Private lessons · beginners welcome', 'Book') +
     cta(CONFIG.LINKS.HAKUBA_STAYS, '🏨', 'Find a place to stay', 'Hotels, lodges and things to do in Hakuba', 'Browse') +
+    cta(CONFIG.LINKS.AGODA_HOTELS, '🛏️', 'Compare hotel prices on Agoda', 'Hakuba stays, with prices side by side', 'Browse') +
     cta(CONFIG.LINKS.AGODA_HAKUBA, '🎟️', 'Tours & activities on Agoda', 'More things to do in and around Hakuba', 'Browse') +
     (CONFIG.SHOW_GUMROAD ? cta(CONFIG.LINKS.GUMROAD_GUIDE, '📘', CONFIG.GUIDE_PRODUCT.title + ' · ' + CONFIG.GUIDE_PRODUCT.price, CONFIG.GUIDE_PRODUCT.blurb, 'Get it') : '') +
     (stormy ? '' : restDay) +

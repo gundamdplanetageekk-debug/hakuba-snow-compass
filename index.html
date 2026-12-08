@@ -39,6 +39,8 @@
   html { scroll-behavior: smooth; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   #where-to-eat { scroll-margin-top: 120px; }  /* sticky header is ~112px tall on phones */
+  .tags { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 6px; }
+  .tags i { font-style: normal; font-size: 11px; font-weight: 600; line-height: 1.5; padding: 1px 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel-2); color: var(--ink-2); white-space: nowrap; }
   .qlinks { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 0 0 8px; }
   .qlinks a { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--ink-2); font-size: 13px; font-weight: 650; text-decoration: none; }
   .qlinks a[hidden] { display: none; }
@@ -609,7 +611,7 @@ const isFood = s => s.type ? s.type === 'food' : FOOD_RE.test(s.category || '');
 // Preview mode: open /?preview=listings to see what listings look like. Shows 3 clearly labelled SAMPLE cards
 // (not real businesses, no outbound links). Normal visitors never see these.
 const PREVIEW_SAMPLES = [
-  { name: 'Sample Soba House', icon: '🍜', category: 'Soba', blurb: 'SAMPLE · Hand-cut buckwheat noodles after a day on the hill.' },
+  { name: 'Sample Soba House', icon: '🍜', category: 'Soba', blurb: 'SAMPLE · Hand-cut buckwheat noodles after a day on the hill.', tags: ['Walk-ins OK', 'English Menu'] },
   { name: 'Sample 麻婆豆腐', icon: '🌶️', image: '/img/sample/mapo.svg', category: 'Chinese', blurb: 'SAMPLE · Spicy tofu over rice to warm you up after skiing.' },
   { name: 'Sample Café', icon: '☕', category: 'Café', blurb: 'SAMPLE · Coffee, cake and a seat by the window.' }
 ];
@@ -619,8 +621,11 @@ const iconHtml = s => SAFE_IMG.test(s.image || '')
   ? `<div class="ic photo" aria-hidden="true"><img src="${esc(s.image)}" alt="" width="64" height="64" loading="lazy" decoding="async"></div>`
   : `<div class="ic" aria-hidden="true">${esc(s.icon || '📍')}</div>`;
 // With a photo: wide 16:9 photo on top, text below. Without: compact emoji row.
+// Optional tags (e.g. "Walk-ins OK", "Cash Only", "English Menu"): strings only, up to 4, each trimmed to 28 chars. Missing or empty = nothing is drawn.
+const sponsorTags = s => Array.isArray(s.tags) ? s.tags.filter(t => typeof t === 'string' && t.trim()).slice(0, 4).map(t => t.trim().slice(0, 28)) : [];
 const sponsorCard = (s, attrs) => {
-  const txt = `<div><b>${esc(s.name)}</b><span>${esc(s.category ? s.category + ' · ' : '')}${esc(s.blurb)}</span></div><div class="go">Visit →</div>`;
+  const tg = sponsorTags(s);
+  const txt = `<div><b>${esc(s.name)}</b><span>${esc(s.category ? s.category + ' · ' : '')}${esc(s.blurb)}</span>${tg.length ? `<div class="tags">${tg.map(t => `<i>${esc(t)}</i>`).join('')}</div>` : ''}</div><div class="go">Visit →</div>`;
   return SAFE_IMG.test(s.image || '')
     ? `<a class="card cta photo-card" ${attrs}><div class="ph"><img src="${esc(s.image)}" alt="" width="640" height="360" loading="lazy" decoding="async"></div><div class="pb">${txt}</div></a>`
     : `<a class="card cta" ${attrs}>${iconHtml(s)}${txt}</a>`;

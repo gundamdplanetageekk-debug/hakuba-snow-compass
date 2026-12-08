@@ -102,6 +102,15 @@
   .cta .ic.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .cta b { display: block; font-size: 15px; }
   .cta span { font-size: 13px; color: var(--ink-2); }
+  .cta.compact { min-height: 52px; padding: 9px 12px; gap: 10px; }
+  .cta.compact .ic { width: 34px; height: 34px; border-radius: 10px; font-size: 17px; }
+  .cta.compact span { display: none; }
+  details.more-rows > summary { list-style: none; cursor: pointer; text-align: center; padding: 10px 0 8px; border-top: 1px solid var(--line); color: var(--ice); font-size: 13px; font-weight: 700; }
+  details.more-rows > summary::-webkit-details-marker { display: none; }
+  details.more-rows[open] > summary::after { content: ' ▴'; }
+  details.more-rows:not([open]) > summary::after { content: ' ▾'; }
+  details.more-rows:not([open]) .lbl-open { display: none; }
+  details.more-rows[open] .lbl-closed { display: none; }
   .cta .go { margin-left: auto; color: var(--ice); font-weight: 700; white-space: nowrap; }
   .cta.featured { background: linear-gradient(135deg, #1b3a57, #122233); border-color: var(--ice-strong); }
   .cta.featured-bc { background: linear-gradient(135deg, #3a2c0c, #122233); border-color: var(--warn); }
@@ -517,10 +526,16 @@ function renderReport(ranked, closed) {
   const seasonOf = id => { const c = (closed || []).find(x => x.resort.id === id); return c ? { k: 'season', t: c.season.state === 'closed' ? 'Season over' : 'Opens ' + fmtDay(c.season.date) } : null; };
   const upd = all.map(r => snowOf(r.id)).filter(Boolean).map(s => s.updated).filter(Boolean).sort().pop();
   el.innerHTML = `<h2 style="margin-top:22px">Official snow report <span>${upd ? '· updated ' + esc(upd.slice(5).replace('/', '-')) + ' JST' : ''}</span></h2>
-  <div class="card rest">${all.map(r => { const sn = snowOf(r.id), st = seasonOf(r.id) || liftStatus(r.id);
+  <div class="card rest">${(() => {
+    const row = r => { const sn = snowOf(r.id), st = seasonOf(r.id) || liftStatus(r.id);
     return `<div class="rest-row" style="grid-template-columns:1fr auto"><div><div class="nm">${esc(r.name)}${r.livecam ? ` <a href="${esc(r.livecam)}" target="_blank" rel="noopener" aria-label="Live camera" style="text-decoration:none">📷</a>` : ''}</div>
       <div class="why" style="display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center">${badge(st)}${sn && sn.condition ? '<span>' + esc(sn.condition) + '</span>' : ''}</div></div>
-      <div class="s" style="text-align:right;font-size:15px">${sn && sn.depth_cm ? fmt.cm(sn.depth_cm) : '—'}<div style="font-size:11px;color:var(--ink-3);font-weight:500">${sn && sn.new_cm ? '+' + fmt.cm(sn.new_cm) + ' new' : 'base'}</div></div></div>`; }).join('')}</div>
+      <div class="s" style="text-align:right;font-size:15px">${sn && sn.depth_cm ? fmt.cm(sn.depth_cm) : '—'}<div style="font-size:11px;color:var(--ink-3);font-weight:500">${sn && sn.new_cm ? '+' + fmt.cm(sn.new_cm) + ' new' : 'base'}</div></div></div>`; };
+    // Resorts that are open (and have a base depth) come first; the rest fold behind a button to keep the page short.
+    const sorted = all.slice().sort((a, b) => (seasonOf(a.id) ? 1 : 0) - (seasonOf(b.id) ? 1 : 0) || ((snowOf(b.id) || {}).depth_cm || 0) - ((snowOf(a.id) || {}).depth_cm || 0));
+    const SHOW = 4;
+    return sorted.slice(0, SHOW).map(row).join('') + (sorted.length > SHOW ? `<details class="more-rows"><summary><span class="lbl-closed">Show all ${sorted.length} resorts</span><span class="lbl-open">Show fewer</span></summary>${sorted.slice(SHOW).map(row).join('')}</details>` : '');
+  })()}</div>
   <p style="margin:6px 2px 0;font-size:12px;color:var(--ink-3)">Reported by each resort via <a href="https://www.hakubavalley.com/en/weather_en/" target="_blank" rel="noopener" style="color:var(--ink-2)">Hakuba Valley</a>. Base depth is measured at one point on the mountain.</p>`;
 }
 function renderPicks(ranked, closed) {
@@ -550,28 +565,30 @@ function renderPicks(ranked, closed) {
       ${r.lunch ? `<p style="grid-column:1/-1;margin:10px 0 0;font-size:13px;color:var(--ink-2)">🍜 <b>Lunch:</b> ${esc(r.lunch.text)} <a href="${esc(r.lunch.url)}" target="_blank" rel="noopener" style="color:var(--ice)">Info →</a></p>` : ''}
     </article>`;
   }).join('');
-  $('#rest').innerHTML = rest.length ? `<div class="card rest">${rest.map((x, i) => `
+  const restRow = (x, i) => `
     <div class="rest-row"><div class="r">${i + 4}</div>
       <div><div class="nm">${esc(x.resort.name)}</div><div class="why">${esc(unitText((x.reasons[0] || { t: x.resort.tags[0] }).t))}</div></div>
-      <div class="s">${x.score}</div></div>`).join('')}</div>` : '';
+      <div class="s">${x.score}</div></div>`;
+  const REST_SHOW = 3;  // keep the page short: ranks 4-6 visible, the rest behind a button
+  $('#rest').innerHTML = rest.length ? `<div class="card rest">${rest.slice(0, REST_SHOW).map(restRow).join('')}${rest.length > REST_SHOW ? `<details class="more-rows"><summary><span class="lbl-closed">Show ${rest.length - REST_SHOW} more</span><span class="lbl-open">Show fewer</span></summary>${rest.slice(REST_SHOW).map((x, i) => restRow(x, i + REST_SHOW)).join('')}</details>` : ''}</div>` : '';
   // Resorts outside their season are listed, never ranked (a closed resort can't be "today's best").
-  if (closed && closed.length) $('#rest').innerHTML += `<h2 style="margin:18px 2px 8px;font-size:14px;color:var(--ink-2)">Not open yet <a href="guides/hakuba-opening-dates" style="font-weight:400;font-size:13px;margin-left:6px">All opening dates →</a></h2><div class="card rest">${closed.map(x => `
+  if (closed && closed.length) $('#rest').innerHTML += `<h2 style="margin:18px 2px 8px;font-size:14px;color:var(--ink-2)">Not open yet <a href="guides/hakuba-opening-dates" style="font-weight:400;font-size:13px;margin-left:6px">All opening dates →</a></h2><div class="card rest">${closed.slice().sort((a, b) => String(a.season.date).localeCompare(String(b.season.date))).slice(0, 3).map(x => `
     <div class="rest-row"><div class="r">–</div>
       <div><div class="nm">${esc(x.resort.name)}</div><div class="why">${x.season.state === 'closed' ? 'Season ended ' + fmtDay(x.season.date) : 'Opens ' + fmtDay(x.season.date) + (x.season.planned ? ' (planned, snow permitting)' : '')}</div></div>
-      <div class="s" style="color:var(--ink-3)">—</div></div>`).join('')}</div>`;
+      <div class="s" style="color:var(--ink-3)">—</div></div>`).join('') + (closed.length > 3 ? `<a href="guides/hakuba-opening-dates" style="display:block;text-align:center;padding:10px 0 8px;border-top:1px solid var(--line);font-size:13px;font-weight:700;text-decoration:none">+${closed.length - 3} more · See all opening dates →</a>` : '')}</div>`;
 }
 function renderResortCtas() {
   // Rough-weather days (low best score): lead with a rest-day trip instead of gear.
   const stormy = state.best != null && state.best < 35;
-  const restDay = `<a class="card cta" href="/guides/hakuba-rest-day"><div class="ic" aria-hidden="true">🐒</div><div><b>${stormy ? 'Rough day on the hill? Take a rest day' : 'Rest day ideas'}</b><span>Snow monkeys, onsen, Matsumoto Castle and more</span></div><div class="go">See ideas →</div></a>`;
+  const restDay = `<a class="card cta compact" href="/guides/hakuba-rest-day"><div class="ic" aria-hidden="true">🐒</div><div><b>${stormy ? 'Rough day on the hill? Take a rest day' : 'Rest day ideas'}</b><span>Snow monkeys, onsen, Matsumoto Castle and more</span></div><div class="go">See ideas →</div></a>`;
   $('#resortCtas').innerHTML = `<h2>Sort your day</h2><div class="sponsor">Partner links</div>` + (stormy ? restDay : '') +
     cta(CONFIG.LINKS.GEAR_RENTAL, '🎿', 'Rent skis or a board', '5 shops across the valley · swap gear any day', 'Book', 'featured') +
-    cta(CONFIG.LINKS.AIRPORT_TRANSFER, '🚌', 'Airport ⇄ Hakuba shuttle', 'Direct bus from Narita · Haneda · Tokyo', 'Book') +
-    cta(CONFIG.LINKS.SKI_LESSON, '🧑‍🏫', 'English ski & snowboard lessons', 'Private lessons · beginners welcome', 'Book') +
-    cta(CONFIG.LINKS.HAKUBA_STAYS, '🏨', 'Find a place to stay', 'Hotels, lodges and things to do in Hakuba', 'Browse') +
-    cta(CONFIG.LINKS.AGODA_HOTELS, '🛏️', 'Compare hotel prices on Agoda', 'Hakuba stays, with prices side by side', 'Browse') +
-    cta(CONFIG.LINKS.AGODA_HAKUBA, '🎟️', 'Tours & activities on Agoda', 'More things to do in and around Hakuba', 'Browse') +
-    (CONFIG.SHOW_GUMROAD ? cta(CONFIG.LINKS.GUMROAD_GUIDE, '📘', CONFIG.GUIDE_PRODUCT.title + ' · ' + CONFIG.GUIDE_PRODUCT.price, CONFIG.GUIDE_PRODUCT.blurb, 'Get it') : '') +
+    cta(CONFIG.LINKS.AIRPORT_TRANSFER, '🚌', 'Airport ⇄ Hakuba shuttle', 'Direct bus from Narita · Haneda · Tokyo', 'Book', 'compact') +
+    cta(CONFIG.LINKS.SKI_LESSON, '🧑‍🏫', 'English ski & snowboard lessons', 'Private lessons · beginners welcome', 'Book', 'compact') +
+    cta(CONFIG.LINKS.HAKUBA_STAYS, '🏨', 'Find a place to stay', 'Hotels, lodges and things to do in Hakuba', 'Browse', 'compact') +
+    cta(CONFIG.LINKS.AGODA_HOTELS, '🛏️', 'Compare hotel prices on Agoda', 'Hakuba stays, with prices side by side', 'Browse', 'compact') +
+    cta(CONFIG.LINKS.AGODA_HAKUBA, '🎟️', 'Tours & activities on Agoda', 'More things to do in and around Hakuba', 'Browse', 'compact') +
+    (CONFIG.SHOW_GUMROAD ? cta(CONFIG.LINKS.GUMROAD_GUIDE, '📘', CONFIG.GUIDE_PRODUCT.title + ' · ' + CONFIG.GUIDE_PRODUCT.price, CONFIG.GUIDE_PRODUCT.blurb, 'Get it', 'compact') : '') +
     (stormy ? '' : restDay) +
     renderSponsors();
 }

@@ -19,6 +19,22 @@
         "Walk-ins OK",
         "English menu"
       ]
+    },
+    {
+      "slug": "yoshino-shokudo",
+      "name": "Yoshino Shokudo よし乃食堂",
+      "type": "food",
+      "category": "Japanese",
+      "blurb": "Omachi diner serving katsudon and loin cutlet sets made with Hakubano Buta, a local Hakuba-brand pork.",
+      "url": "https://www.instagram.com/yoshino_shokudo",
+      "icon": "🍚",
+      "until": "2027-12-31",
+      "image": "/img/partners/yoshino-shokudo.jpg",
+      "tags": [
+        "Walk-ins OK",
+        "Cash only",
+        "Japanese menu only"
+      ]
     }
   ]
 }

@@ -4,7 +4,7 @@
     "note": "Static terrain profile for the scoring algorithm. Elevations from resort/agency listings (Happo 1831/760, Goryu 1676/750, Hakuba47 1614/820, Cortina 1402 top/530 vert, Norikura 1300 top/600 vert). Coordinates are approximate (grid models are 2-11 km) and only need to land in the right model cell. Top/base elevations for all 10 resorts match the Hakuba Valley official resort info page (checked 2026-11-28). confidence:'approx' now refers to coordinates only.",
     "livecam": "Official live camera page (resort's own site). Add only after confirming the page on the resort's official site.",
     "lunch": "Where to eat on the mountain: one line + official/booking link, only for resorts where an official or operator source confirmed it. Re-check monthly (dining changes each season); remove an entry rather than guess.",
-    "season": "Planned opening/closing dates for 2026-27 (status opened = confirmed running). Before open or after close a resort is listed as not open instead of being ranked, unless live lift data shows lifts running. Checked 2026-11-30.",
+    "season": "Planned opening/closing dates for 2026-27 (status opened = confirmed running). Before open or after close a resort is listed as not open instead of being ranked, unless live lift data shows lifts running. Checked 2026-12-09.",
     "scoring_fields": {
       "snowBias": "Orographic multiplier on model snowfall. North end (Otari) catches more Sea-of-Japan snow; south end (Omachi) gets less but drier snow.",
       "treeLevel": "0-3. In-bounds tree terrain that keeps visibility and shelter in storms.",
@@ -110,7 +110,10 @@
     },
     {
       "id": "kashimayari", "name": "Kashimayari Snow Resort", "nameJa": "鹿島槍", "area": "south",
-      "season": { "open": "2026-12-12", "close": null, "status": "planned" },
+      "livecam": "https://www.kashimayari.net/snow/fields/#cams",
+      "lunch": { "text": "Central Plaza 1130 at the base has the Red Cedar restaurant (2F) and a food court (1F).", "url": "https://www.kashimayari.net/snow/facility/", "checked": "2026-12-09" },
+      "season": { "open": "2026-12-19", "close": null, "status": "planned" },
+      "seasonNote": "Opening moved from 12 to 19 December (announced 8 December after rain and warm weather).",
       "top": 1320, "base": 830, "fallbackTop": 1200,
       "coords": { "top": [36.5730, 137.8150], "base": [36.5800, 137.8300] },
       "aspect": "E", "treeLevel": 1, "windExposure": 3, "upperHoldGust": 60, "fullHoldGust": 85, "snowBias": 0.85,
@@ -118,7 +121,7 @@
       "tags": ["Family friendly", "Drier inland snow", "Quiet"],
       "goodFor": ["beginner", "intermediate", "family"],
       "windNote": "South end: less snow volume but lighter, drier snow.",
-      "liftStatusKey": "kashimayari", "officialUrl": null, "confidence": "approx"
+      "liftStatusKey": "kashimayari", "officialUrl": "https://www.kashimayari.net/snow/", "confidence": "approx"
     },
     {
       "id": "jigatake", "name": "Jiigatake Ski Resort", "nameJa": "爺ガ岳", "area": "south",
@@ -134,6 +137,7 @@
     },
     {
       "id": "sanosaka", "name": "Hakuba Sanosaka", "nameJa": "白馬さのさか", "area": "south",
+      "lunch": { "text": "Restaurant on the 2nd floor of Castor Plaza, plus Cafe Capella at Shirayuki-daira.", "url": "https://sanosaka.jp/restaurant/", "checked": "2026-12-09" },
       "season": { "open": "2026-12-18", "close": "2027-03-22", "status": "planned" },
       "top": 1200, "base": 740, "fallbackTop": 1200,
       "coords": { "top": [36.6320, 137.8380], "base": [36.6360, 137.8500] },
@@ -142,7 +146,7 @@
       "tags": ["Small & relaxed", "Snow play", "Good value"],
       "goodFor": ["beginner", "family"],
       "windNote": "Small hill; check opening dates early and late season.",
-      "liftStatusKey": "sanosaka", "officialUrl": null, "confidence": "approx"
+      "liftStatusKey": "sanosaka", "officialUrl": "https://sanosaka.jp/", "confidence": "approx"
     }
   ]
 }

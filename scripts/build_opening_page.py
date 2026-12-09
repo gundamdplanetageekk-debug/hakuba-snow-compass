@@ -87,7 +87,7 @@ def main():
     faq = {
         "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": "When does the Hakuba ski season start in 2026-27?",
-             "acceptedAnswer": {"@type": "Answer", "text": "Happo-one, Hakuba Goryu and Hakuba47 opened on 21 November 2026. Tsugaike plans to open on 1 December, and most other resorts plan to open between 11 and 18 December, snow permitting."}},
+             "acceptedAnswer": {"@type": "Answer", "text": "Happo-one, Hakuba Goryu and Hakuba47 opened on 21 November 2026. Tsugaike has been running since early December, and the other six resorts plan to open between 11 and 19 December, snow permitting."}},
             {"@type": "Question", "name": "Which Hakuba resorts stay open the longest?",
              "acceptedAnswer": {"@type": "Answer", "text": "Happo-one, Goryu, Hakuba47 and Tsugaike plan to run until early May 2027 (Golden Week). Smaller resorts usually close in late March or early April."}},
         ]}
@@ -96,6 +96,7 @@ def main():
         for s, u, t, sub in OFFERS)
     page = f"""<!doctype html>
 <html lang="en"><head>
+<meta name="p:domain_verify" content="0b0e863b06a58cd6ec56631e818a3e24"/>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5430601809748856"
      crossorigin="anonymous"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -125,20 +126,20 @@ footer{{color:#6f8ca5;font-size:13px;margin-top:40px;border-top:1px solid var(--
 </style></head><body><div class="wrap">
 <header><a href="/">❄ Hakuba Snow Compass</a></header>
 <h1>When do Hakuba ski resorts open? 2026-27 dates</h1>
-<p class="lead">Three resorts are already running: Happo-one, Hakuba Goryu and Hakuba47 opened on 21 November 2026. Tsugaike follows on 1 December, and the rest of the valley plans to open between 11 and 18 December, snow permitting. The table below updates itself on opening day.</p>
+<p class="lead">Four resorts are already running: Happo-one, Hakuba Goryu and Hakuba47 opened on 21 November 2026, and Tsugaike in early December. The rest of the valley plans to open between 11 and 19 December, snow permitting. Latest change: after rain and warm weather, Kashimayari moved its opening from 12 to 19 December (announced 8 December).</p>
 <a class="cta" href="/"><b>Which open resort is best today? →</b><span>The free Hakuba Snow Compass app ranks only the resorts that are running, every hour, on fresh snow, wind and lift status.</span></a>
 <h2>Opening and closing dates, all 10 resorts</h2>
 <table id="dates"><thead><tr><th>Resort</th><th>Opens</th><th>Closes</th><th>Status</th></tr></thead>
 <tbody>
 {chr(10).join(body)}
 </tbody></table>
-<p class="note">Dates are each resort's published plan for 2026-27, last checked <span id="checked">{checked}</span>. "Planned" dates depend on snow and can move. Early in the season only part of the mountain may be running, often just the upper slopes. Check the <a href="https://www.hakubavalley.com/en/weather_en/" rel="noopener">official Hakuba Valley lift status</a> on the day.</p>
+<p class="note">Dates are each resort's published plan for 2026-27, last updated <span id="checked">{checked}</span>. "Planned" dates depend on snow and can move. Early in the season only part of the mountain may be running, often just the upper slopes. Check the <a href="https://www.hakubavalley.com/en/weather_en/" rel="noopener">official Hakuba Valley lift status</a> on the day.</p>
 
 <h2>Where to ski in early season</h2>
 <ul>
 <li><strong>Late November:</strong> Happo-one, Goryu and Hakuba47 open first because they reach the highest. Expect a limited number of runs, mostly up high. On some days you may need to ride the gondola back down.</li>
 <li><strong>From 1 December:</strong> Tsugaike adds the valley's widest beginner slopes, a good pick for early-season lessons.</li>
-<li><strong>Mid-December:</strong> Jiigatake, Cortina, Norikura and Kashimayari, then Iwatake and Sanosaka, open as the low slopes fill in. By Christmas most of the valley is usually running.</li>
+<li><strong>Mid-December:</strong> Jiigatake, Cortina and Norikura, then Iwatake, Sanosaka and Kashimayari, plan to open as the low slopes fill in. By Christmas most of the valley is usually running.</li>
 <li><strong>Spring:</strong> Happo-one, Goryu, Hakuba47 and Tsugaike plan to run into Golden Week (early May), so they are the safe bet for an April trip.</li>
 </ul>
 <p>Early season is quieter and cheaper than peak weeks, but snow cover is thin off the groomed runs. Stay on open trails and treat rocks and bushes under new snow as a real risk.</p>
@@ -151,10 +152,10 @@ footer{{color:#6f8ca5;font-size:13px;margin-top:40px;border-top:1px solid var(--
 <h2>Sources</h2>
 <ul class="note">
 <li><a href="https://www.hakubavalley.com/en/weather_en/" rel="noopener">Hakuba Valley: lift and weather status</a></li>
-<li><a href="https://www.hakubaescal.com/winter-en/" rel="noopener">Hakuba Goryu</a> · <a href="https://iwatake-mountain-resort.com/" rel="noopener">Iwatake</a> · <a href="https://www.hakunori.com/" rel="noopener">Hakuba Norikura</a> · <a href="https://www.hgp.co.jp/cortina/ski/index.html" rel="noopener">Hakuba Cortina</a> official sites</li>
+<li><a href="https://www.hakubaescal.com/winter-en/" rel="noopener">Hakuba Goryu</a> · <a href="https://iwatake-mountain-resort.com/" rel="noopener">Iwatake</a> · <a href="https://www.hakunori.com/" rel="noopener">Hakuba Norikura</a> · <a href="https://www.hgp.co.jp/cortina/ski/index.html" rel="noopener">Hakuba Cortina</a> · <a href="https://www.kashimayari.net/snow/" rel="noopener">Kashimayari</a> official sites</li>
 </ul>
 
-<footer><p>More guides: <a href="/guides/hakuba-lift-pass-prices">Lift pass prices 2026-27</a> · <a href="/guides/best-hakuba-resort-by-conditions">Best resort by conditions</a> · <a href="/guides/tokyo-to-hakuba">Tokyo to Hakuba</a> · <a href="/guides/hakuba-shuttle-bus">Shuttle buses</a> · <a href="/guides/hakuba-rest-day">Rest day</a></p>
+<footer><p>More guides: <a href="/guides/snow-monkey-day-trip-from-hakuba">Snow monkey day trip</a> · <a href="/guides/hakuba-lift-pass-prices">Lift pass prices 2026-27</a> · <a href="/guides/best-hakuba-resort-by-conditions">Best resort by conditions</a> · <a href="/guides/tokyo-to-hakuba">Tokyo to Hakuba</a> · <a href="/guides/hakuba-shuttle-bus">Shuttle buses</a> · <a href="/guides/hakuba-rest-day">Rest day</a></p>
 <p>Some links are affiliate links: we may earn a small commission at no extra cost to you. Hakuba Snow Compass is independent and not affiliated with Hakuba Valley or the resorts. <a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/contact">Contact</a></p></footer>
 </div>
 <script>

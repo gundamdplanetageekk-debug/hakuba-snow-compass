@@ -12,16 +12,16 @@
     {
       "id": "hv-shuttle", "name": "Hakuba Valley Shuttle", "kind": "inter-resort",
       "connects": ["cortina", "norikura", "tsugaike", "iwatake", "happo", "hakuba47", "goryu", "sanosaka", "kashimayari", "jigatake"],
-      "fare": "¥800 adult / ¥400 child · online ticket only, no cash", "freeWithPass": true,
-      "lastSeasonPeriod": "2025-26: mid-Dec to late Mar (timetable changes in Dec and mid-Mar)",
+      "fare": "¥1,000 adult / ¥500 child · pay online or tap, no cash", "freeWithPass": true,
+      "lastSeasonPeriod": "2026-27: operating dates differ by line, from mid or late Dec to Mar",
       "tips": ["Buses fill up on powder days — once full they skip stops.", "Mornings mostly run toward the resorts, afternoons back from them."],
       "url": "https://www.hakubavalley.com/en/access_en/shuttlebus_en/"
     },
     {
-      "id": "night-bus", "name": "Hakuba Night Bus", "kind": "evening",
-      "connects": [], "fare": "See official page", "freeWithPass": false,
-      "lastSeasonPeriod": "Peak season only; the loop ended in early March in 2024-25",
-      "tips": ["Links accommodation areas with restaurants and bars after skiing."],
+      "id": "night-bus", "name": "Evening shuttles (Après-ski & Night Bus)", "kind": "evening",
+      "connects": [], "fare": "¥500 adult", "freeWithPass": false,
+      "lastSeasonPeriod": "2026-27: Après-ski Shuttle 18 Dec – 28 Feb, 16:00–23:00 (scheduled)",
+      "tips": ["The Après-ski Shuttle links Hakuba Happo and Echoland.", "A separate Night Bus links Otari and Happo (19 Dec – 21 Feb)."],
       "url": "https://www.hakubavalley.com/en/access_en/shuttlebus_en/"
     },
     {

@@ -35,6 +35,16 @@ def pdf_links(page_url):
     return sorted({urllib.parse.urljoin(page_url, h) for h in hrefs})
 
 
+def is_old(url, season):
+    """True if the PDF file name says it belongs to an earlier season (e.g. 2025-2026 or 25-26)."""
+    end = int(season.split("-")[-1]) % 100  # "2026-27" -> 27
+    name = url.rsplit("/", 1)[-1]
+    for a, b in re.findall(r"(?<!\d)(?:20)?(\d\d)[-_](?:20)?(\d\d)(?!\d)", name):
+        if int(b) == int(a) + 1 and int(b) < end:
+            return True
+    return False
+
+
 def extract_rows(pdf_bytes):
     """Return [(stop, [HH:MM, ...])] from a timetable PDF. Heuristic: a row = text label + >=2 times."""
     import pdfplumber  # installed in the workflow
@@ -60,9 +70,24 @@ def extract_rows(pdf_bytes):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--shuttle", default="data/shuttle.json")
+    ap.add_argument("--seed", default="data/shuttle.json", help="repo copy with the hand-checked route and fare info")
     a = ap.parse_args()
 
     doc = json.load(open(a.shuttle, encoding="utf-8"))
+    dirty = False
+    # Route names and fares are maintained by hand in the repo; copy them onto the data branch file.
+    seed = json.load(open(a.seed, encoding="utf-8"))
+    for key in ("systems", "passNote"):
+        if doc.get(key) != seed.get(key):
+            doc[key] = seed[key]
+            dirty = True
+    # Never mix last season's departures with this season's.
+    season = doc["_meta"].get("season") or seed["_meta"]["season"]
+    for items, field in ((doc["_meta"].get("sources", []), "url"), (doc.get("timetable", []), "source")):
+        keep = [x for x in items if not is_old(x.get(field, ""), season)]
+        if len(keep) != len(items):
+            items[:] = keep
+            dirty = True
     known = {s["url"]: s["sha256"] for s in doc["_meta"].get("sources", [])}
     sources, timetable, changed = [], [], []
 
@@ -72,6 +97,8 @@ def main():
         except Exception as exc:
             print(f"{system}: page error {exc}", file=sys.stderr); continue
         for url in links:
+            if is_old(url, season):
+                continue
             try:
                 blob = get(url, binary=True)
             except Exception as exc:
@@ -88,6 +115,9 @@ def main():
                 timetable.append({"system": system, "stop": stop, "times": times, "source": url})
 
     if not changed:
+        if dirty:
+            json.dump(doc, open(a.shuttle, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            print("Route info synced / old-season rows removed."); return
         print("No timetable changes."); return
     doc["_meta"].update({
         "sources": sources,

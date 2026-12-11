@@ -152,7 +152,11 @@ def main():
     cday = {}
     for c in out["offer_clicks_by_day"]:
         cday.setdefault(c["date"], {})[c["offer"]] = c["clicks"]
+    first_day = start.date().isoformat()  # only partly inside the window
     for r in by_day:
+        old = hist.get(r["key"])
+        if r["key"] == first_day and old and old["views"] >= r["views"]:
+            continue  # do not overwrite a full day with its last few hours
         hist[r["key"]] = {"date": r["key"], "views": r["views"], "visits": r["visits"], "offer_clicks": cday.get(r["key"], {})}
     days = sorted(hist.values(), key=lambda r: r["date"])[-400:]
     with open(hp, "w") as f:

@@ -550,7 +550,7 @@ function snowLine(r) {
 function renderReport(ranked, closed) {
   const el = document.getElementById('snowReport'); if (!el) return;
   const all = state.resorts.slice();
-  const seasonOf = id => { const c = (closed || []).find(x => x.resort.id === id); return c ? { k: 'season', t: c.season.state === 'closed' ? 'Season over' : 'Opens ' + fmtDay(c.season.date) } : null; };
+  const seasonOf = id => { const c = (closed || []).find(x => x.resort.id === id); return c ? { k: 'season', t: c.season.state === 'closed' ? 'Season over' : c.season.postponed ? 'Opening postponed' : 'Opens ' + fmtDay(c.season.date) } : null; };
   const upd = all.map(r => snowOf(r.id)).filter(Boolean).map(s => s.updated).filter(Boolean).sort().pop();
   el.innerHTML = `<h2 style="margin-top:22px">Official snow report <span>${upd ? '· updated ' + esc(upd.slice(5).replace('/', '-')) + ' JST' : ''}</span></h2>
   <div class="card rest">${(() => {
@@ -623,9 +623,9 @@ function renderPicks(ranked, closed) {
   const REST_SHOW = 3;  // keep the page short: ranks 4-6 visible, the rest behind a button
   $('#rest').innerHTML = rest.length ? `<div class="card rest">${rest.slice(0, REST_SHOW).map(restRow).join('')}${rest.length > REST_SHOW ? `<details class="more-rows"><summary><span class="lbl-closed">Show ${rest.length - REST_SHOW} more</span><span class="lbl-open">Show fewer</span></summary>${rest.slice(REST_SHOW).map((x, i) => restRow(x, i + REST_SHOW)).join('')}</details>` : ''}</div>` : '';
   // Resorts outside their season are listed, never ranked (a closed resort can't be "today's best").
-  if (closed && closed.length) $('#rest').innerHTML += `<h2 style="margin:18px 2px 8px;font-size:14px;color:var(--ink-2)">Not open yet <a href="guides/hakuba-opening-dates" style="font-weight:400;font-size:13px;margin-left:6px">All opening dates →</a></h2><div class="card rest">${closed.slice().sort((a, b) => String(a.season.date).localeCompare(String(b.season.date))).slice(0, 3).map(x => `
+  if (closed && closed.length) $('#rest').innerHTML += `<h2 style="margin:18px 2px 8px;font-size:14px;color:var(--ink-2)">Not open yet <a href="guides/hakuba-opening-dates" style="font-weight:400;font-size:13px;margin-left:6px">All opening dates →</a></h2>${(pp => pp.length ? `<p style="margin:0 2px 8px;font-size:13px;color:var(--ink-2)">⏳ Opening postponed, waiting for snow: ${pp.map(x => esc(shortName(x.resort))).join(', ')}</p>` : '')(closed.filter(x => x.season.postponed))}<div class="card rest">${closed.slice().sort((a, b) => String(a.season.date).localeCompare(String(b.season.date))).slice(0, 3).map(x => `
     <div class="rest-row"><div class="r">–</div>
-      <div><div class="nm">${esc(x.resort.name)}</div><div class="why">${x.season.state === 'closed' ? 'Season ended ' + fmtDay(x.season.date) : 'Opens ' + fmtDay(x.season.date) + (x.season.planned ? ' (planned, snow permitting)' : '')}</div></div>
+      <div><div class="nm">${esc(x.resort.name)}</div><div class="why">${x.season.state === 'closed' ? 'Season ended ' + fmtDay(x.season.date) : x.season.postponed ? 'Opening postponed, waiting for more snow' : 'Opens ' + fmtDay(x.season.date) + (x.season.planned ? ' (planned, snow permitting)' : '')}</div></div>
       <div class="s" style="color:var(--ink-3)">—</div></div>`).join('') + (closed.length > 3 ? `<a href="guides/hakuba-opening-dates" style="display:block;text-align:center;padding:10px 0 8px;border-top:1px solid var(--line);font-size:13px;font-weight:700;text-decoration:none">+${closed.length - 3} more · See all opening dates →</a>` : '')}</div>`;
 }
 function renderResortCtas() {

@@ -170,6 +170,8 @@
   function seasonState(r, date, live) {
     const s = r.season;
     if (!s || (live && live.open > 0)) return null;
+    // Opening delayed with no new date yet: keep it unranked until lifts actually run.
+    if (s.status === 'postponed' && !s.open) return { state: 'preseason', date: null, planned: true, postponed: true };
     if (s.open && date < s.open) return { state: 'preseason', date: s.open, planned: s.status !== 'opened' };
     if (s.close && date > s.close) return { state: 'closed', date: s.close };
     return null;

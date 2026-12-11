@@ -14,7 +14,7 @@ import urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://hakubacompass.com"
-SLUG = "guides/hakuba-opening-dates.html"
+SLUG = "guides/hakuba-opening-dates"
 AID = "https://affiliate.klook.com/redirect?aid=145406&aff_adid={}&k_site={}"
 
 
@@ -188,7 +188,7 @@ footer{{color:#6f8ca5;font-size:13px;margin-top:40px;border-top:1px solid var(--
 </script>
 </body></html>
 """
-    (ROOT / SLUG).write_text(page, encoding="utf-8")
+    (ROOT / (SLUG + ".html")).write_text(page, encoding="utf-8")
     print("wrote", SLUG)
 
 

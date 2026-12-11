@@ -45,6 +45,12 @@ def is_old(url, season):
     return False
 
 
+def plausible(rows):
+    """A misread PDF gives buses in the small hours or stop names with no letters. Reject the whole file then."""
+    return all(any(ch.isalpha() for ch in stop) and all("05:00" <= t <= "23:59" for t in times)
+               for stop, times in rows)
+
+
 def extract_rows(pdf_bytes):
     """Return [(stop, [HH:MM, ...])] from a timetable PDF. Heuristic: a row = text label + >=2 times."""
     import pdfplumber  # installed in the workflow
@@ -88,6 +94,15 @@ def main():
         if len(keep) != len(items):
             items[:] = keep
             dirty = True
+    by_pdf = {}
+    for r in doc.get("timetable", []):
+        by_pdf.setdefault(r.get("source"), []).append((r["stop"], r["times"]))
+    bad = {u for u, rows in by_pdf.items() if not plausible(rows)}
+    if bad:
+        doc["timetable"] = [r for r in doc["timetable"] if r.get("source") not in bad]
+        if not doc["timetable"]:
+            doc["_meta"]["status"] = "structure-only"
+        dirty = True
     known = {s["url"]: s["sha256"] for s in doc["_meta"].get("sources", [])}
     sources, timetable, changed = [], [], []
 
@@ -111,6 +126,8 @@ def main():
                 rows = extract_rows(blob)
             except Exception as exc:
                 print(f"parse failed {url}: {exc}", file=sys.stderr); rows = []
+            if not plausible(rows):
+                print(f"implausible rows, not using {url}", file=sys.stderr); rows = []
             for stop, times in rows:
                 timetable.append({"system": system, "stop": stop, "times": times, "source": url})
 
@@ -126,8 +143,7 @@ def main():
         "needsReview": True,
         "changed": changed,
     })
-    if timetable:
-        doc["timetable"] = timetable
+    doc["timetable"] = timetable  # always replaced, so rejected rows do not linger
     json.dump(doc, open(a.shuttle, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"Changed PDFs: {len(changed)}; extracted rows: {len(timetable)}")
 

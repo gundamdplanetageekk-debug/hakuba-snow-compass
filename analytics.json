@@ -1,0 +1,258 @@
+{
+ "fetched_at": "2026-12-11T20:42:18+00:00",
+ "source": "cloudflare-web-analytics",
+ "host": "hakubacompass.com",
+ "window_days": 7,
+ "totals": {
+  "views": 117,
+  "visits": 97,
+  "offer_clicks": 8
+ },
+ "by_day": [
+  {
+   "key": "2026-12-05",
+   "views": 15,
+   "visits": 13
+  },
+  {
+   "key": "2026-12-06",
+   "views": 12,
+   "visits": 12
+  },
+  {
+   "key": "2026-12-07",
+   "views": 13,
+   "visits": 11
+  },
+  {
+   "key": "2026-12-08",
+   "views": 31,
+   "visits": 23
+  },
+  {
+   "key": "2026-12-09",
+   "views": 27,
+   "visits": 23
+  },
+  {
+   "key": "2026-12-10",
+   "views": 8,
+   "visits": 7
+  },
+  {
+   "key": "2026-12-11",
+   "views": 11,
+   "visits": 8
+  }
+ ],
+ "top_paths": [
+  {
+   "key": "/",
+   "views": 82,
+   "visits": 77
+  },
+  {
+   "key": "/guides/hakuba-in-december",
+   "views": 7,
+   "visits": 7
+  },
+  {
+   "key": "/guides/hakuba-opening-dates",
+   "views": 6,
+   "visits": 4
+  },
+  {
+   "key": "/guides/where-to-eat-in-hakuba",
+   "views": 5,
+   "visits": 2
+  },
+  {
+   "key": "/guides/best-hakuba-resort-by-conditions",
+   "views": 2,
+   "visits": 1
+  },
+  {
+   "key": "/summer/",
+   "views": 2,
+   "visits": 1
+  },
+  {
+   "key": "/guides/hakuba-shuttle-bus",
+   "views": 1,
+   "visits": 1
+  },
+  {
+   "key": "/guides/where-does-hakuba-get-the-most-snow",
+   "views": 1,
+   "visits": 1
+  },
+  {
+   "key": "/contact",
+   "views": 1,
+   "visits": 1
+  },
+  {
+   "key": "/about",
+   "views": 1,
+   "visits": 1
+  },
+  {
+   "key": "/contact-us",
+   "views": 1,
+   "visits": 1
+  }
+ ],
+ "top_referrers": [
+  {
+   "key": "(none)",
+   "views": 51,
+   "visits": 51
+  },
+  {
+   "key": "www.google.com",
+   "views": 34,
+   "visits": 34
+  },
+  {
+   "key": "hakubacompass.com",
+   "views": 20,
+   "visits": 0
+  },
+  {
+   "key": "l.instagram.com",
+   "views": 6,
+   "visits": 6
+  },
+  {
+   "key": "m.facebook.com",
+   "views": 4,
+   "visits": 4
+  },
+  {
+   "key": "jp.pinterest.com",
+   "views": 2,
+   "visits": 2
+  }
+ ],
+ "top_countries": [
+  {
+   "key": "JP",
+   "views": 57,
+   "visits": 42
+  },
+  {
+   "key": "US",
+   "views": 25,
+   "visits": 25
+  },
+  {
+   "key": "AU",
+   "views": 6,
+   "visits": 3
+  },
+  {
+   "key": "FR",
+   "views": 5,
+   "visits": 5
+  },
+  {
+   "key": "CN",
+   "views": 5,
+   "visits": 5
+  },
+  {
+   "key": "ID",
+   "views": 3,
+   "visits": 3
+  },
+  {
+   "key": "TH",
+   "views": 3,
+   "visits": 2
+  },
+  {
+   "key": "CA",
+   "views": 3,
+   "visits": 3
+  },
+  {
+   "key": "SG",
+   "views": 3,
+   "visits": 2
+  },
+  {
+   "key": "NL",
+   "views": 2,
+   "visits": 2
+  },
+  {
+   "key": "HK",
+   "views": 2,
+   "visits": 2
+  },
+  {
+   "key": "TW",
+   "views": 1,
+   "visits": 1
+  },
+  {
+   "key": "KR",
+   "views": 1,
+   "visits": 1
+  },
+  {
+   "key": "DE",
+   "views": 1,
+   "visits": 1
+  }
+ ],
+ "devices": [
+  {
+   "key": "desktop",
+   "views": 64,
+   "visits": 56
+  },
+  {
+   "key": "mobile",
+   "views": 49,
+   "visits": 37
+  },
+  {
+   "key": "tablet",
+   "views": 4,
+   "visits": 4
+  }
+ ],
+ "offer_clicks": {
+  "sponsor": 5,
+  "agoda": 2,
+  "agoda-hotels": 1
+ },
+ "offer_clicks_by_day": [
+  {
+   "date": "2026-12-07",
+   "offer": "sponsor",
+   "clicks": 2
+  },
+  {
+   "date": "2026-12-08",
+   "offer": "agoda",
+   "clicks": 2
+  },
+  {
+   "date": "2026-12-08",
+   "offer": "sponsor",
+   "clicks": 1
+  },
+  {
+   "date": "2026-12-08",
+   "offer": "agoda-hotels",
+   "clicks": 1
+  },
+  {
+   "date": "2026-12-09",
+   "offer": "sponsor",
+   "clicks": 2
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "updated_at": "2026-12-11T20:42:18+00:00",
+ "days": [
+  {
+   "date": "2026-11-27",
+   "views": 4,
+   "visits": 4,
+   "offer_clicks": {}
+  },
+  {
+   "date": "2026-11-28",
+   "views": 2,
+   "visits": 2,
+   "offer_clicks": {}
+  },
+  {
+   "date": "2026-11-29",
+   "views": 1,
+   "visits": 1,
+   "offer_clicks": {}
+  },
+  {
+   "date": "2026-11-30",
+   "views": 3,
+   "visits": 3,
+   "offer_clicks": {}
+  },
+  {
+   "date": "2026-12-01",
+   "views": 3,
+   "visits": 3,
+   "offer_clicks": {}
+  },
+  {
+   "date": "2026-12-02",
+   "views": 1,
+   "visits": 1,
+   "offer_clicks": {}
+  },
+  {
+   "date": "2026-12-03",
+   "views": 18,
+   "visits": 14,
+   "offer_clicks": {
+    "gear": 1,
+    "stays": 1,
+    "transfer": 1
+   }
+  },
+  {
+   "date": "2026-12-04",
+   "views": 18,
+   "visits": 15,
+   "offer_clicks": {}
+  },
+  {
+   "date": "2026-12-05",
+   "views": 15,
+   "visits": 13,
+   "offer_clicks": {}
+  },
+  {
+   "date": "2026-12-06",
+   "views": 12,
+   "visits": 12,
+   "offer_clicks": {}
+  },
+  {
+   "date": "2026-12-07",
+   "views": 13,
+   "visits": 11,
+   "offer_clicks": {
+    "sponsor": 2
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "views": 31,
+   "visits": 23,
+   "offer_clicks": {
+    "agoda": 2,
+    "sponsor": 1,
+    "agoda-hotels": 1
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "views": 27,
+   "visits": 23,
+   "offer_clicks": {
+    "sponsor": 2
+   }
+  },
+  {
+   "date": "2026-12-10",
+   "views": 8,
+   "visits": 7,
+   "offer_clicks": {}
+  },
+  {
+   "date": "2026-12-11",
+   "views": 11,
+   "visits": 8,
+   "offer_clicks": {}
+  }
+ ]
+}

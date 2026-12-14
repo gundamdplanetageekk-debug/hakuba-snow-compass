@@ -57,6 +57,7 @@
     },
     {
       "id": "iwatake", "name": "Hakuba Iwatake Mountain Resort", "nameJa": "白馬岩岳", "area": "central",
+      "livecam": "https://iwatake.panomax.com/",
       "lunch": { "text": "Hakuba Mountain Harbor at the summit: The City Bakery bread and coffee on a terrace facing the Alps.", "url": "https://iwatake-mountain-resort.com/hmh", "checked": "2026-12-01" },
       "season": { "open": "2026-12-18", "close": "2027-03-28", "status": "planned" },
       "top": 1289, "base": 750, "fallbackTop": 1289,

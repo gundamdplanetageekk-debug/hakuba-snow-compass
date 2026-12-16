@@ -32,7 +32,9 @@ OFFERS = [
     ("gear", klook(1599735, "https://www.klook.com/activity/103260-spicy-ski-set-snowboard-set-rental-nagano-hakuba/"),
      "Ski &amp; board rental in Hakuba →", "Reserve gear before the Christmas and New Year rush"),
     ("stays", klook(1601220, "https://www.klook.com/destination/p50304245-hakuba"),
-     "Hotels and lodges in Hakuba →", "Early-season rooms are cheaper than peak weeks"),
+     "Hotels and lodges in Hakuba →", "Stays and things to do across the valley"),
+    ("agoda-hotels", "https://www.dpbolvw.net/click-101944765-17374359?url=https%3A%2F%2Fwww.agoda.com%2Fcity%2Fhakuba-jp.html",
+     "Compare Hakuba hotel prices on Agoda →", "Hakuba stays, with prices side by side"),
 ]
 GUIDE = go("guide", "https://hakubasnow.gumroad.com/l/hakuba-guide")
 
@@ -132,7 +134,7 @@ footer{{color:#6f8ca5;font-size:13px;margin-top:40px;border-top:1px solid var(--
 </style></head><body><div class="wrap">
 <header><a href="/">❄ Hakuba Snow Compass</a></header>
 <h1>When do Hakuba ski resorts open? 2026-27 dates</h1>
-<p class="lead">Four resorts are already running: Happo-one, Hakuba Goryu and Hakuba47 opened on 21 November 2026, and Tsugaike in early December. Jiigatake, Hakuba Cortina and Hakuba Norikura have <strong>postponed</strong> their 11–12 December openings and will open once there is enough snow. Iwatake and Sanosaka plan to open on 18 December, and Kashimayari on 19 December (moved from the 12th), snow permitting.</p>
+<p class="lead">Four resorts are already running: Happo-one, Hakuba Goryu and Hakuba47 opened on 21 November 2026, and Tsugaike in early December. Jiigatake, Hakuba Cortina and Hakuba Norikura have <strong>postponed</strong> their 11–12 December openings and will open once there is enough snow. Iwatake and Sanosaka plan to open on Friday 18 December, and Kashimayari on Saturday 19 December (moved from the 12th), snow permitting. Snow is still thin lower down, so check the official status on the morning you travel.</p>
 <a class="cta" href="/"><b>Which open resort is best today? →</b><span>The free Hakuba Snow Compass app ranks only the resorts that are running, every hour, on fresh snow, wind and lift status.</span></a>
 <h2>Opening and closing dates, all 10 resorts</h2>
 <table id="dates"><thead><tr><th>Resort</th><th>Opens</th><th>Closes</th><th>Status</th></tr></thead>
@@ -145,21 +147,21 @@ footer{{color:#6f8ca5;font-size:13px;margin-top:40px;border-top:1px solid var(--
 <ul>
 <li><strong>Late November:</strong> Happo-one, Goryu and Hakuba47 open first because they reach the highest. Expect a limited number of runs, mostly up high. On some days you may need to ride the gondola back down.</li>
 <li><strong>From 1 December:</strong> Tsugaike adds the valley's widest beginner slopes, a good pick for early-season lessons.</li>
-<li><strong>Mid-December:</strong> the lower resorts open as their slopes fill in. This season Jiigatake, Cortina and Norikura are waiting for more snow, so check them before you travel. Cortina has said it will post its next update on Monday 14 December at noon Japan time.</li>
+<li><strong>Mid-December:</strong> the lower resorts open as their slopes fill in. This season Jiigatake, Cortina and Norikura are waiting for more snow, so check them before you travel. Cortina has said it will post its next update on Friday 18 December at noon Japan time.</li>
 <li><strong>Spring:</strong> Happo-one, Goryu, Hakuba47 and Tsugaike plan to run into Golden Week (early May), so they are the safe bet for an April trip.</li>
 </ul>
 <p>Early season is quieter and cheaper than peak weeks, but snow cover is thin off the groomed runs. Stay on open trails and treat rocks and bushes under new snow as a real risk.</p>
 {offers}
 
 <h2>Hakuba Valley pass and opening day</h2>
-<p>The Hakuba Valley ticket covers all 10 resorts, but a resort that has not opened yet adds nothing to it. Before mid-December a single-resort ticket for Happo-one, or the joint Goryu &amp; Hakuba47 ticket, is usually the better buy. Check each resort's official page for current ticket prices.</p>
+<p>The Hakuba Valley ticket covers all 10 resorts, but a resort that has not opened yet adds nothing to it. Until more resorts are open, a single-resort ticket for Happo-one, or the joint Goryu &amp; Hakuba47 ticket, is usually the better buy. Check each resort's official page for current ticket prices.</p>
 <a class="cta" href="{html.escape(GUIDE)}" rel="sponsored"><b>Get the full Hakuba Valley Ski Trip Guide 2026-27 · $12 →</b><span>40-page offline PDF: all 10 resorts, passes, getting there, stays, onsen, safety and phrase cards.</span></a>
 
 <h2>Sources</h2>
 <ul class="note">
 <li><a href="https://www.hakubavalley.com/en/weather_en/" rel="noopener">Hakuba Valley: lift and weather status</a></li>
 <li><a href="https://www.hakubaescal.com/winter-en/" rel="noopener">Hakuba Goryu</a> · <a href="https://iwatake-mountain-resort.com/" rel="noopener">Iwatake</a> · <a href="https://www.hakunori.com/" rel="noopener">Hakuba Norikura</a> · <a href="https://www.hgp.co.jp/cortina/ski/index.html" rel="noopener">Hakuba Cortina</a> · <a href="https://www.kashimayari.net/snow/" rel="noopener">Kashimayari</a> official sites</li>
-<li>Postponement notices: <a href="https://jiigatake.com/news/26-27_open/" rel="noopener">Jiigatake (8 Dec, Japanese)</a> · <a href="https://www.hgp.co.jp/assets/pdf/hakubanosuno.pdf" rel="noopener">Cortina (Japanese, PDF)</a> · <a href="https://info-otari.jp/2026/12/10/19225/" rel="noopener">Cortina and Norikura, Otari village (10 Dec, Japanese)</a></li>
+<li>Postponement notices: <a href="https://jiigatake.com/news/26-27_open/" rel="noopener">Jiigatake (8 Dec, Japanese)</a> · <a href="https://www.hgp.co.jp/assets/pdf/hakubanosuno.pdf" rel="noopener">Cortina (Japanese, PDF)</a> · <a href="https://www.hakunori.com/news/2887/" rel="noopener">Norikura (15 Dec, Japanese)</a> · <a href="https://info-otari.jp/2026/12/10/19225/" rel="noopener">Cortina and Norikura, Otari village (10 Dec, Japanese)</a></li>
 </ul>
 
 <footer><p>More guides: <a href="/guides/hakuba-with-kids">Hakuba with kids</a> · <a href="/guides/snow-monkey-day-trip-from-hakuba">Snow monkey day trip</a> · <a href="/guides/hakuba-lift-pass-prices">Lift pass prices 2026-27</a> · <a href="/guides/best-hakuba-resort-by-conditions">Best resort by conditions</a> · <a href="/guides/tokyo-to-hakuba">Tokyo to Hakuba</a> · <a href="/guides/hakuba-shuttle-bus">Shuttle buses</a> · <a href="/guides/hakuba-rest-day">Rest day</a></p>

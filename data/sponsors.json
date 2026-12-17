@@ -35,6 +35,22 @@
         "Cash only",
         "Japanese menu only"
       ]
+    },
+    {
+      "slug": "ginpachi-omachi",
+      "name": "Tori to Highball Ginpachi 鶏とハイボール銀八 大町店",
+      "type": "food",
+      "category": "Yakitori izakaya",
+      "blurb": "Retro Showa-style izakaya in Omachi serving charcoal-grilled yakitori, signature \"Yame Teba\" wings, and takoyaki made by a Kansai-born owner. Super-fizzy highballs, English menu and multilingual mobile ordering.",
+      "url": "https://www.instagram.com/ginpachi_oomachi/",
+      "icon": "🍢",
+      "until": "2027-12-31",
+      "image": "/img/partners/ginpachi.jpg",
+      "tags": [
+        "Walk-ins OK",
+        "Cards accepted",
+        "English menu"
+      ]
     }
   ]
 }

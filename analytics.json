@@ -1,0 +1,273 @@
+{
+ "fetched_at": "2026-12-19T19:51:33+00:00",
+ "source": "cloudflare-web-analytics",
+ "host": "hakubacompass.com",
+ "window_days": 7,
+ "totals": {
+  "views": 88,
+  "visits": 76,
+  "offer_clicks": 6
+ },
+ "by_day": [
+  {
+   "key": "2026-12-13",
+   "views": 7,
+   "visits": 6
+  },
+  {
+   "key": "2026-12-14",
+   "views": 38,
+   "visits": 36
+  },
+  {
+   "key": "2026-12-15",
+   "views": 6,
+   "visits": 6
+  },
+  {
+   "key": "2026-12-16",
+   "views": 7,
+   "visits": 7
+  },
+  {
+   "key": "2026-12-17",
+   "views": 16,
+   "visits": 10
+  },
+  {
+   "key": "2026-12-18",
+   "views": 6,
+   "visits": 4
+  },
+  {
+   "key": "2026-12-19",
+   "views": 8,
+   "visits": 7
+  }
+ ],
+ "top_paths": [
+  {
+   "key": "/",
+   "views": 37,
+   "visits": 31
+  },
+  {
+   "key": "/guides/hakuba-opening-dates",
+   "views": 11,
+   "visits": 11
+  },
+  {
+   "key": "/guides/where-to-eat-in-hakuba",
+   "views": 10,
+   "visits": 8
+  },
+  {
+   "key": "/guides/hakuba-shuttle-bus",
+   "views": 3,
+   "visits": 3
+  },
+  {
+   "key": "/guides/hakuba-in-december",
+   "views": 3,
+   "visits": 3
+  },
+  {
+   "key": "/summer/",
+   "views": 2,
+   "visits": 2
+  },
+  {
+   "key": "/guides/getting-to-hakuba-and-staying-connected",
+   "views": 2,
+   "visits": 2
+  },
+  {
+   "key": "/guides/hakuba-with-kids",
+   "views": 2,
+   "visits": 2
+  },
+  {
+   "key": "/guides/what-to-eat-in-hakuba-and-nagano",
+   "views": 1,
+   "visits": 1
+  },
+  {
+   "key": "/guides/best-hakuba-resort-by-conditions",
+   "views": 1,
+   "visits": 1
+  },
+  {
+   "key": "/guides/hakuba-lift-pass-prices",
+   "views": 1,
+   "visits": 1
+  },
+  {
+   "key": "/advertise",
+   "views": 1,
+   "visits": 1
+  },
+  {
+   "key": "/guides/where-to-stay-in-hakuba",
+   "views": 1,
+   "visits": 1
+  },
+  {
+   "key": "/guides/where-does-hakuba-get-the-most-snow",
+   "views": 1,
+   "visits": 1
+  },
+  {
+   "key": "/privacy",
+   "views": 1,
+   "visits": 1
+  },
+  {
+   "key": "/guides/hakuba-rest-day",
+   "views": 1,
+   "visits": 1
+  },
+  {
+   "key": "/contact",
+   "views": 1,
+   "visits": 1
+  },
+  {
+   "key": "/guides/hakuba-onsen-guide",
+   "views": 1,
+   "visits": 1
+  },
+  {
+   "key": "/guides/tokyo-to-hakuba",
+   "views": 1,
+   "visits": 1
+  },
+  {
+   "key": "/about",
+   "views": 1,
+   "visits": 1
+  }
+ ],
+ "top_referrers": [
+  {
+   "key": "(none)",
+   "views": 50,
+   "visits": 50
+  },
+  {
+   "key": "www.google.com",
+   "views": 19,
+   "visits": 19
+  },
+  {
+   "key": "hakubacompass.com",
+   "views": 12,
+   "visits": 0
+  },
+  {
+   "key": "www.facebook.com",
+   "views": 3,
+   "visits": 3
+  },
+  {
+   "key": "l.threads.com",
+   "views": 2,
+   "visits": 2
+  },
+  {
+   "key": "l.instagram.com",
+   "views": 2,
+   "visits": 2
+  }
+ ],
+ "top_countries": [
+  {
+   "key": "JP",
+   "views": 36,
+   "visits": 28
+  },
+  {
+   "key": "CN",
+   "views": 21,
+   "visits": 21
+  },
+  {
+   "key": "US",
+   "views": 10,
+   "visits": 10
+  },
+  {
+   "key": "AU",
+   "views": 9,
+   "visits": 7
+  },
+  {
+   "key": "HK",
+   "views": 3,
+   "visits": 2
+  },
+  {
+   "key": "IL",
+   "views": 3,
+   "visits": 3
+  },
+  {
+   "key": "PL",
+   "views": 2,
+   "visits": 2
+  },
+  {
+   "key": "PH",
+   "views": 2,
+   "visits": 1
+  },
+  {
+   "key": "TH",
+   "views": 1,
+   "visits": 1
+  },
+  {
+   "key": "SG",
+   "views": 1,
+   "visits": 1
+  }
+ ],
+ "devices": [
+  {
+   "key": "desktop",
+   "views": 53,
+   "visits": 49
+  },
+  {
+   "key": "mobile",
+   "views": 35,
+   "visits": 27
+  }
+ ],
+ "offer_clicks": {
+  "stays": 1,
+  "sponsor": 4,
+  "guide": 1
+ },
+ "offer_clicks_by_day": [
+  {
+   "date": "2026-12-13",
+   "offer": "stays",
+   "clicks": 1
+  },
+  {
+   "date": "2026-12-14",
+   "offer": "sponsor",
+   "clicks": 2
+  },
+  {
+   "date": "2026-12-17",
+   "offer": "sponsor",
+   "clicks": 2
+  },
+  {
+   "date": "2026-12-19",
+   "offer": "guide",
+   "clicks": 1
+  }
+ ]
+}

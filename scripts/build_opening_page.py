@@ -155,6 +155,7 @@ footer{{color:#6f8ca5;font-size:13px;margin-top:40px;border-top:1px solid var(--
 <h2>Opening dates people ask about</h2>
 {"".join(f"<p><strong>{html.escape(q)}</strong><br>{html.escape(a)}</p>" for q, a in RESORT_QA)}
 
+<p>Worried about thin cover? <a href="/guides/hakuba-no-snow">What to do when Hakuba is short of snow</a>: keep or cancel, where else to ski, and days out.</p>
 <h2>Where to ski in early season</h2>
 <ul>
 <li><strong>Late November:</strong> Happo-one, Goryu and Hakuba47 open first because they reach the highest. Expect a limited number of runs, mostly up high. On some days you may need to ride the gondola back down.</li>

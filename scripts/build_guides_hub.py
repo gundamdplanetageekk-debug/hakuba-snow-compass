@@ -59,7 +59,7 @@ def related_p(slug):
     other = [s for s, _, c, _ in CATALOG if c != cat and s != slug]
     picks = (same + other)[:6]
     links = " · ".join(f'<a href="/guides/{s}">{html.escape(TITLES[s])}</a>' for s in picks)
-    return f'<p>More guides: {links} · <a href="/guides/"><b>All guides</b></a></p>'
+    return f'<p>More guides: <a href="/snow-report"><b>Snow report today</b></a> · {links} · <a href="/guides/"><b>All guides</b></a></p>'
 
 
 def patch_guide(path):

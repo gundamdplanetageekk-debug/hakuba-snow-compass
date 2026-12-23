@@ -1,0 +1,34 @@
+name: snow-report
+# Rebuild /snow-report from the hourly data twice a day during lift hours (10:25 and 13:25 Japan time), December to early May.
+on:
+  schedule:
+    - cron: "25 1,4 * 12 *"
+    - cron: "25 1,4 * 1-4 *"
+    - cron: "25 1,4 1-6 5 *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: snow-report
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: Build and publish
+        run: |
+          mkdir -p /tmp/data
+          for f in lifts forecast7; do
+            git fetch -q --depth 1 origin data && git show FETCH_HEAD:$f.json > /tmp/data/$f.json || rm -f /tmp/data/$f.json
+          done
+          python3 scripts/build_snow_report.py /tmp/data
+          git add snow-report.html sitemap.xml
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git config user.name "hakuba-data-bot"; git config user.email "actions@users.noreply.github.com"
+          git commit -q -m "Snow report $(TZ=Asia/Tokyo date +'%Y-%m-%d %H:%M')"
+          git pull -q --rebase origin main && git push -q origin HEAD:main
+          sleep 120   # let Cloudflare deploy, then tell IndexNow search engines
+          echo snow-report.html | python3 scripts/indexnow.py https://hakubacompass.com . || true

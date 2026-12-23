@@ -39,6 +39,14 @@ OFFERS = [
 GUIDE = go("guide", "https://hakubasnow.gumroad.com/l/hakuba-guide")
 
 
+# Questions people search for by resort name (shown on the page and in the FAQ data). Update with data/resorts.json.
+RESORT_QA = [
+    ("When does Hakuba Iwatake open in 2026-27?", "Iwatake planned to open on 18 December 2026. The gondola started that day for sightseeing only, because there was not enough snow for any ski run. No ski lifts were running on 23 December and we have found no new date. The season is planned to end on 28 March 2027."),
+    ("When did Hakuba47 open?", "Hakuba47 opened on Saturday 21 November 2026, the same day as Hakuba Goryu, which it connects to. It plans to run until 5 May 2027."),
+    ("When does Hakuba Cortina open?", "Cortina postponed its 12 December opening and says it will stay closed through 25 December 2026 because of the lack of snow. The season is planned to end on 29 March 2027."),
+]
+
+
 def fmt(d):
     if not d:
         return "TBA"
@@ -84,8 +92,8 @@ def main():
             f'<td class="st {cls}">{label}</td></tr>'
         )
     title = "Is Hakuba Open? 2026-27 Opening Dates for All 10 Ski Resorts"
-    desc = ("Opening and closing dates for all 10 Hakuba Valley ski resorts in the 2026-27 season, "
-            "with which resorts are open now and where to ski in early season.")
+    desc = ("See which of Hakuba's 10 ski resorts are open now, with lift status, 2026-27 opening and closing dates, "
+            "and the latest on Iwatake, Cortina and Norikura.")
     ld = {
         "@context": "https://schema.org", "@type": "Article", "headline": title, "description": desc,
         "dateModified": checked, "author": {"@type": "Organization", "name": "Hakuba Snow Compass"},
@@ -96,6 +104,7 @@ def main():
         "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": "When does the Hakuba ski season start in 2026-27?",
              "acceptedAnswer": {"@type": "Answer", "text": "Happo-one, Hakuba Goryu and Hakuba47 opened on 21 November 2026, and Tsugaike has been running since early December. As of 23 December, thin snow has delayed the lower resorts: Jiigatake and Sanosaka each had one lift running, while Kashimayari, Iwatake, Norikura and Cortina had no ski lifts running. Cortina says it will stay closed through 25 December."}},
+            *({"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in RESORT_QA),
             {"@type": "Question", "name": "Which Hakuba resorts stay open the longest?",
              "acceptedAnswer": {"@type": "Answer", "text": "Happo-one, Goryu, Hakuba47 and Tsugaike plan to run until early May 2027 (Golden Week). Smaller resorts usually close in late March or early April."}},
         ]}
@@ -142,6 +151,9 @@ footer{{color:#6f8ca5;font-size:13px;margin-top:40px;border-top:1px solid var(--
 {chr(10).join(body)}
 </tbody></table>
 <p class="note">Dates are each resort's published plan for 2026-27, last updated <span id="checked">{checked}</span>. "Planned" dates depend on snow and can move. Early in the season only part of the mountain may be running, often just the upper slopes. Check the <a href="https://www.hakubavalley.com/en/weather_en/" rel="noopener">official Hakuba Valley lift status</a> on the day.</p>
+
+<h2>Opening dates people ask about</h2>
+{"".join(f"<p><strong>{html.escape(q)}</strong><br>{html.escape(a)}</p>" for q, a in RESORT_QA)}
 
 <h2>Where to ski in early season</h2>
 <ul>

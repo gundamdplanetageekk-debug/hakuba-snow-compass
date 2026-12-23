@@ -170,19 +170,23 @@
   function seasonState(r, date, live) {
     const s = r.season;
     if (!s || (live && live.open > 0)) return null;
+    // Lifts seen running in the last 3 days (last_open in lifts.json): still open at night or on a wind-hold day.
+    if (live && live.last_open && (new Date(date) - new Date(live.last_open)) / 864e5 <= 3 && !(s.close && date > s.close)) return null;
     // Opening delayed with no new date yet: keep it unranked until lifts actually run.
     if (s.status === 'postponed' && !s.open) return { state: 'preseason', date: null, planned: true, postponed: true };
+    // A planned date that has passed is not proof of opening: wait for a confirmed opening or running lifts.
+    if (s.status === 'planned' && s.open && date >= s.open) return { state: 'preseason', date: null, planned: true, postponed: true };
     if (s.open && date < s.open) return { state: 'preseason', date: s.open, planned: s.status !== 'opened' };
     if (s.close && date > s.close) return { state: 'closed', date: s.close };
     return null;
   }
 
-  function rankResorts(norm, resorts, lifts, now) {
+  function rankResorts(norm, resorts, lifts, now, lastReport) {
     const day = targetDay(now);
     // Live lift status only describes *right now*: use it for today's picks, and only once the valley is running
     // (at night or before opening every lift reads closed, which would wrongly sink every resort).
     const valleyRunning = lifts && Object.keys(lifts).some(k => lifts[k] && lifts[k].open > 0);
-    const liveAll = lifts;
+    const liveAll = lifts || lastReport;  // lastReport: up to 24 h old, only used to tell open resorts from unopened ones
     if (day.isTomorrow || !valleyRunning) lifts = null;
     const ranked = [], closed = [];
     resorts.forEach(r => {

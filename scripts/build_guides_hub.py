@@ -18,6 +18,7 @@ SITE = "https://hakubacompass.com"
 CATALOG = [
     ("hakuba-opening-dates", "When do Hakuba resorts open? 2026-27 dates", "Plan your season", "Opening and closing dates for all 10 resorts, with live open/closed status."),
     ("hakuba-in-december", "Hakuba in December", "Plan your season", "What early-season skiing is like: openings, snow, crowds."),
+    ("hakuba-in-january-and-february", "Hakuba in January and February", "Plan your season", "Average snow and temperatures, busy weeks, fireworks and festival dates."),
     ("hakuba-lift-pass-prices", "Lift pass prices 2026-27", "Plan your season", "Valley Ticket vs single-resort tickets, from the official sites."),
     ("hakuba-wind-lift-closures", "Wind closures and your ticket", "Plan your season", "What happens when lifts close in the wind and where to check."),
     ("hakuba-night-skiing", "Night skiing", "Plan your season", "Which resorts run evening skiing and when."),

@@ -11,7 +11,7 @@ parses every table row and counts OPEN vs total. Unknown layouts are skipped, ne
 Usage: python scripts/update_lifts.py --out _data/lifts.json
 """
 import argparse, json, os, re, sys, time, urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
 
 INDEX = "https://www.hakubavalley.com/en/weather_en/"
@@ -116,6 +116,15 @@ def main():
             }
             r = out["resorts"][rid]
             print(f"{rid}: {r['open']}/{r['total']} open, snow {r['snow']}")
+
+    # Remember when each resort last had a lift running, so pages can tell "closed tonight" from "not open yet".
+    today = datetime.now(timezone(timedelta(hours=9))).date().isoformat()
+    try:
+        seen = {k: v.get("last_open") for k, v in json.load(open(a.out, encoding="utf-8")).get("resorts", {}).items()}
+    except (OSError, ValueError):
+        seen = {}
+    for rid, r in out["resorts"].items():
+        r["last_open"] = today if r["open"] > 0 else seen.get(rid)
 
     # A resort page that timed out keeps its previous reading for up to 3 h (marked stale) instead of vanishing.
     try:

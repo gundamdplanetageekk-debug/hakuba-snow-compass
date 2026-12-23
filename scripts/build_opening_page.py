@@ -28,7 +28,7 @@ def go(slug, url):
 
 OFFERS = [
     ("lift-goryu", klook(1601219, "https://www.klook.com/activity/82217-able-hakuba-goryu-hakuba47-ski-nagano"),
-     "Goryu &amp; Hakuba47 lift ticket →", "Both open from late November. Skip the ticket window queue"),
+     "Goryu &amp; Hakuba47 lift ticket →", "Both have been open since 21 November. Skip the ticket window queue"),
     ("gear", klook(1599735, "https://www.klook.com/activity/103260-spicy-ski-set-snowboard-set-rental-nagano-hakuba/"),
      "Ski &amp; board rental in Hakuba →", "Reserve gear before the Christmas and New Year rush"),
     ("stays", klook(1601220, "https://www.klook.com/destination/p50304245-hakuba"),
@@ -50,8 +50,8 @@ def status(season, today):
     o, c = season.get("open"), season.get("close")
     if c and today > c:
         return "Season ended", "end"
-    if o and today >= o:
-        return "Open", "open"
+    if o and today >= o:  # a planned date passing is not proof that lifts are running
+        return ("Open", "open") if season.get("status") == "opened" else ("Check status", "soon")
     if season.get("status") == "postponed" and not o:
         return "Postponed", "soon"
     if o:
@@ -95,7 +95,7 @@ def main():
     faq = {
         "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": "When does the Hakuba ski season start in 2026-27?",
-             "acceptedAnswer": {"@type": "Answer", "text": "Happo-one, Hakuba Goryu and Hakuba47 opened on 21 November 2026. Tsugaike has been running since early December. Iwatake and Sanosaka plan to open on 18 December and Kashimayari on 19 December, snow permitting. Jiigatake, Cortina and Norikura have postponed their openings because of the snow situation."}},
+             "acceptedAnswer": {"@type": "Answer", "text": "Happo-one, Hakuba Goryu and Hakuba47 opened on 21 November 2026, and Tsugaike has been running since early December. As of 23 December, thin snow has delayed the lower resorts: Jiigatake and Sanosaka each had one lift running, while Kashimayari, Iwatake, Norikura and Cortina had no ski lifts running. Cortina says it will stay closed through 25 December."}},
             {"@type": "Question", "name": "Which Hakuba resorts stay open the longest?",
              "acceptedAnswer": {"@type": "Answer", "text": "Happo-one, Goryu, Hakuba47 and Tsugaike plan to run until early May 2027 (Golden Week). Smaller resorts usually close in late March or early April."}},
         ]}
@@ -108,7 +108,7 @@ def main():
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5430601809748856"
      crossorigin="anonymous"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title} · Hakuba Snow Compass</title>
+<title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{SITE}/{SLUG}">
 <meta property="og:type" content="article"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{SITE}/{SLUG}"><meta property="og:image" content="{SITE}/og.png">
@@ -134,7 +134,7 @@ footer{{color:#6f8ca5;font-size:13px;margin-top:40px;border-top:1px solid var(--
 </style></head><body><div class="wrap">
 <header><a href="/">❄ Hakuba Snow Compass</a></header>
 <h1>When do Hakuba ski resorts open? 2026-27 dates</h1>
-<p class="lead">Four resorts are already running: Happo-one, Hakuba Goryu and Hakuba47 opened on 21 November 2026, and Tsugaike in early December. Jiigatake, Hakuba Cortina and Hakuba Norikura have <strong>postponed</strong> their 11–12 December openings and will open once there is enough snow. Iwatake and Sanosaka plan to open on Friday 18 December, and Kashimayari on Saturday 19 December (moved from the 12th), snow permitting. Snow is still thin lower down, so check the official status on the morning you travel.</p>
+<p class="lead">Thin snow has delayed much of the valley. As of 23 December 2026, the four big resorts are your main options: Happo-one, Hakuba Goryu, Hakuba47 and Tsugaike, each with only some lifts running. Jiigatake and Sanosaka each had one lift running. Kashimayari, Iwatake, Norikura and Cortina had no ski lifts running, and <strong>Cortina says it will stay closed through 25 December</strong>. The Status column below follows the official lift feed, and conditions change daily, so check again on the morning you ski.</p>
 <a class="cta" href="/"><b>Which open resort is best today? →</b><span>The free Hakuba Snow Compass app ranks only the resorts that are running, every hour, on fresh snow, wind and lift status.</span></a>
 <h2>Opening and closing dates, all 10 resorts</h2>
 <table id="dates"><thead><tr><th>Resort</th><th>Opens</th><th>Closes</th><th>Status</th></tr></thead>
@@ -147,7 +147,7 @@ footer{{color:#6f8ca5;font-size:13px;margin-top:40px;border-top:1px solid var(--
 <ul>
 <li><strong>Late November:</strong> Happo-one, Goryu and Hakuba47 open first because they reach the highest. Expect a limited number of runs, mostly up high. On some days you may need to ride the gondola back down.</li>
 <li><strong>From 1 December:</strong> Tsugaike adds the valley's widest beginner slopes, a good pick for early-season lessons.</li>
-<li><strong>Mid-December:</strong> the lower resorts open as their slopes fill in. This season Jiigatake, Cortina and Norikura are waiting for more snow, so check them before you travel. Cortina has said it will post its next update on Friday 18 December at noon Japan time.</li>
+<li><strong>Christmas week:</strong> do not book a day around one of the lower resorts yet. If you are staying near Cortina, Norikura, Iwatake or Kashimayari, plan to travel to one of the four big resorts until lifts there are confirmed. Iwatake opened its gondola on 18 December for sightseeing only, with no ski runs.</li>
 <li><strong>Spring:</strong> Happo-one, Goryu, Hakuba47 and Tsugaike plan to run into Golden Week (early May), so they are the safe bet for an April trip.</li>
 </ul>
 <p>Early season is quieter and cheaper than peak weeks, but snow cover is thin off the groomed runs. Stay on open trails and treat rocks and bushes under new snow as a real risk.</p>
@@ -161,7 +161,7 @@ footer{{color:#6f8ca5;font-size:13px;margin-top:40px;border-top:1px solid var(--
 <ul class="note">
 <li><a href="https://www.hakubavalley.com/en/weather_en/" rel="noopener">Hakuba Valley: lift and weather status</a></li>
 <li><a href="https://www.hakubaescal.com/winter-en/" rel="noopener">Hakuba Goryu</a> · <a href="https://iwatake-mountain-resort.com/" rel="noopener">Iwatake</a> · <a href="https://www.hakunori.com/" rel="noopener">Hakuba Norikura</a> · <a href="https://www.hgp.co.jp/cortina/ski/index.html" rel="noopener">Hakuba Cortina</a> · <a href="https://www.kashimayari.net/snow/" rel="noopener">Kashimayari</a> official sites</li>
-<li>Postponement notices: <a href="https://jiigatake.com/news/26-27_open/" rel="noopener">Jiigatake (8 Dec, Japanese)</a> · <a href="https://www.hgp.co.jp/assets/pdf/hakubanosuno.pdf" rel="noopener">Cortina (Japanese, PDF)</a> · <a href="https://www.hakunori.com/news/2887/" rel="noopener">Norikura (15 Dec, Japanese)</a> · <a href="https://info-otari.jp/2026/12/10/19225/" rel="noopener">Cortina and Norikura, Otari village (10 Dec, Japanese)</a></li>
+<li>Postponement notices: <a href="https://jiigatake.com/news/26-27_open/" rel="noopener">Jiigatake (8 Dec, Japanese)</a> · <a href="https://www.hgp.co.jp/cortina/ski/" rel="noopener">Cortina (closed 12–25 Dec, Japanese)</a> · <a href="https://sanosaka.jp/" rel="noopener">Sanosaka (18 Dec, Japanese)</a> · <a href="https://www.snownavi.com/topics/news_26121802" rel="noopener">Iwatake opening day report (18 Dec, Japanese)</a> · <a href="https://www.hakunori.com/news/2887/" rel="noopener">Norikura (15 Dec, Japanese)</a> · <a href="https://info-otari.jp/2026/12/10/19225/" rel="noopener">Cortina and Norikura, Otari village (10 Dec, Japanese)</a></li>
 </ul>
 
 <footer><p>More guides: <a href="/guides/hakuba-with-kids">Hakuba with kids</a> · <a href="/guides/snow-monkey-day-trip-from-hakuba">Snow monkey day trip</a> · <a href="/guides/hakuba-lift-pass-prices">Lift pass prices 2026-27</a> · <a href="/guides/best-hakuba-resort-by-conditions">Best resort by conditions</a> · <a href="/guides/tokyo-to-hakuba">Tokyo to Hakuba</a> · <a href="/guides/hakuba-shuttle-bus">Shuttle buses</a> · <a href="/guides/hakuba-rest-day">Rest day</a></p>
@@ -179,8 +179,9 @@ footer{{color:#6f8ca5;font-size:13px;margin-top:40px;border-top:1px solid var(--
       var td = document.querySelector('tr[data-id="' + r.id + '"] td.st'); if (!td) return;
       var s = r.season || {{}}, t, c, live = lifts && lifts[r.id];
       if (s.close && today > s.close) {{ t = 'Season ended'; c = 'end'; }}
-      else if ((s.open && today >= s.open) || (live && live.open > 0)) {{ t = live && live.open > 0 ? 'Open · ' + live.open + '/' + live.total + ' lifts' : 'Open'; c = 'open'; }}
+      else if ((s.open && today >= s.open && s.status === 'opened') || (live && (live.open > 0 || (live.last_open && (new Date(today) - new Date(live.last_open)) / 864e5 <= 3)))) {{ t = live && live.open > 0 ? 'Open · ' + live.open + '/' + live.total + ' lifts' : 'Open'; c = 'open'; }}
       else if (s.status === 'postponed' && !s.open) {{ t = 'Postponed'; c = 'soon'; }}
+      else if (s.open && today >= s.open) {{ t = 'Check status'; c = 'soon'; }}
       else if (s.open) {{ var d = Math.round((new Date(s.open + 'T00:00:00+09:00') - new Date(today + 'T00:00:00+09:00')) / 864e5); t = 'Opens in ' + d + (d === 1 ? ' day' : ' days'); c = 'soon'; }}
       else {{ t = 'TBA'; c = 'soon'; }}
       td.textContent = t; td.className = 'st ' + c;

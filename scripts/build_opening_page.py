@@ -161,7 +161,7 @@ footer{{color:#6f8ca5;font-size:13px;margin-top:40px;border-top:1px solid var(--
 <li><strong>Late November:</strong> Happo-one, Goryu and Hakuba47 open first because they reach the highest. Expect a limited number of runs, mostly up high. On some days you may need to ride the gondola back down.</li>
 <li><strong>From 1 December:</strong> Tsugaike adds the valley's widest beginner slopes, a good pick for early-season lessons.</li>
 <li><strong>Christmas week:</strong> do not book a day around one of the lower resorts yet. If you are staying near Cortina, Norikura, Iwatake or Kashimayari, plan to travel to one of the four big resorts until lifts there are confirmed. Iwatake opened its gondola on 18 December for sightseeing only, with no ski runs.</li>
-<li><strong>Spring:</strong> Happo-one, Goryu, Hakuba47 and Tsugaike plan to run into Golden Week (early May), so they are the safe bet for an April trip.</li>
+<li><strong>Spring:</strong> Happo-one, Goryu, Hakuba47 and Tsugaike plan to run into Golden Week (early May), so they are the best bet for an April trip. Last spring some closed early, though: see <a href="/guides/hakuba-ski-season-end">when the season really ends</a>.</li>
 </ul>
 <p>Early season is quieter and cheaper than peak weeks, but snow cover is thin off the groomed runs. Stay on open trails and treat rocks and bushes under new snow as a real risk.</p>
 {offers}

@@ -133,6 +133,9 @@ def main():
 <li><strong>Bad day for skiing?</strong> Try a <a href="/guides/hakuba-onsen-guide">hot spring</a> or one of our <a href="/guides/hakuba-rest-day">rest day ideas</a>.</li>
 </ul>
 
+<a class="cta" href="/go/gear.html?u=https%3A%2F%2Faffiliate.klook.com%2Fredirect%3Faid%3D145406%26aff_adid%3D1599735%26k_site%3Dhttps%253A%252F%252Fwww.klook.com%252Factivity%252F103260-spicy-ski-set-snowboard-set-rental-nagano-hakuba%252F" rel="sponsored"><b>Ski and board rental in Hakuba →</b><span>Reserve before you arrive · affiliate link</span></a>
+<a class="cta" href="/go/agoda-hotels.html?u=https%3A%2F%2Fwww.dpbolvw.net%2Fclick-101944765-17374359%3Furl%3Dhttps%253A%252F%252Fwww.agoda.com%252Fcity%252Fhakuba-jp.html" rel="sponsored"><b>Compare Hakuba hotel prices on Agoda →</b><span>Stays across the valley · affiliate link</span></a>
+
 <h2>Questions</h2>
 {"".join(f"<p><strong>{e(q)}</strong><br>{e(a)}</p>" for q, a in faq)}
 <p class="note">Sources: <a href="https://www.hakubavalley.com/en/weather_en/" rel="noopener">official Hakuba Valley lift and snow status</a> and <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a>. This page is generated automatically and is not a safety report. Check the official status before you travel.</p>

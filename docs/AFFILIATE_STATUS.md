@@ -47,6 +47,7 @@
 - [ ] 白馬：GetYourGuide の登録（現状は計測されない検索リンク。中身は未確認）
 
 ## 変更履歴
+- 2026-12-23: 積雪レポート（/snow-report）とシーズン終了日ガイドに、既存のKlook（レンタル、五竜・47リフト券）とAgoda（白馬の宿）のリンクを設置。新しいIDはなし。
 - 2026-12-23: Viator の計測リンク3本を設置。誤った内容が出ていた Viator の検索リンクを削除。
 - 2026-12-08: Agoda宿泊ディープリンク（白馬の宿一覧）を設置。アプリの「Sort your day」に「Compare hotel prices on Agoda」、「Where to stay」記事にCTAを追加。/go/agoda-hotels.html を新設、許可ホストに dpbolvw.net を追加（CJの別ドメイン）。
 - 2026-12-03: CJ × Agoda APAC が正式承認（4〜5%、1日クッキー、ブランド入札禁止）。リンクID 17374359 は Activities 用と判明。Airalo は見送り（Declined）。飲食店の無料掲載の営業を開始（詳細は非公開の管理Docsで管理。このリポジトリには店名・連絡先を書かない）。

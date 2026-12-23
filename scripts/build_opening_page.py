@@ -190,7 +190,13 @@ footer{{color:#6f8ca5;font-size:13px;margin-top:40px;border-top:1px solid var(--
 </script>
 </body></html>
 """
-    (ROOT / (SLUG + ".html")).write_text(page, encoding="utf-8")
+    out = ROOT / (SLUG + ".html")
+    out.write_text(page, encoding="utf-8")
+    # keep breadcrumb data and the "More guides" footer in sync with the other guides
+    import sys
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    import build_guides_hub
+    build_guides_hub.patch_guide(out)
     print("wrote", SLUG)
 
 

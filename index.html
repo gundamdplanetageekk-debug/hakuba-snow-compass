@@ -417,7 +417,8 @@ const CONFIG = {
     VIATOR_MATSUMOTO: 'https://www.viator.com/tours/Nagano/1-Day-Tour-from-Hakuba-Matsumoto-Castle-Soba-Making-Art-and-Sake/d23523-9582P256?pid=P00334603&mcid=42383&medium=link&campaign=hsc-matsumoto',
     VIATOR_SNOWMONKEY: 'https://www.viator.com/tours/Nagano/Departure-from-Hakuba-Snow-Monkey-Tour-and-Zenkoji-Temple/d23523-5656783P2?pid=P00334603&mcid=42383&medium=link&campaign=hsc-snowmonkey',
     VIATOR_SUMO: 'https://www.viator.com/tours/Nagano/Nagano-The-Sumo-Show-HIRAKUZA-in-HAKUBA/d23523-293458P115?pid=P00334603&mcid=42383&medium=link&campaign=hsc-sumo',
-    BC_TOUR_GYG:     'https://www.getyourguide.com/s/?q=hakuba%20backcountry',
+    // GetYourGuide (tracked, 2026-12-23). Replaced an untracked 'hakuba backcountry' search link.
+    GYG_KANJIKI:     'https://www.getyourguide.com/nagano-l5079/hakuba-alps-snowshoe-adventure-with-traditional-kanjiki-t1123720/?partner_id=YFZGV55&utm_medium=online_publisher&cmp=hsc-kanjiki',
     GEAR_RENTAL:     'https://affiliate.klook.com/redirect?aid=145406&aff_adid=1599735&k_site=https%3A%2F%2Fwww.klook.com%2Factivity%2F103260-spicy-ski-set-snowboard-set-rental-nagano-hakuba%2F',  // Klook · SPICY rental · label app-resort-rental
     AIRPORT_TRANSFER:'https://affiliate.klook.com/redirect?aid=145406&aff_adid=1599737&k_site=https%3A%2F%2Fwww.klook.com%2Factivity%2F97862-hakuba-ski-resorts-shuttle-bus%2F',  // Klook · airport shuttle · label app-resort-transfer
     GUMROAD_GUIDE:   'https://hakubasnow.gumroad.com/l/hakuba-guide',
@@ -529,7 +530,7 @@ function renderSOS(sel) {
   $(sel).innerHTML = state.safety.emergency.map(e => `<a href="tel:${e.number.replace(/[^0-9+]/g, '')}"><span>${esc(e.label)}</span><b>${esc(e.number)}</b></a>`).join('');
 }
 // Outbound links go through /go/<name>.html so Cloudflare Web Analytics can count clicks per offer.
-const GO_SLUG = { GEAR_RENTAL: 'gear', AIRPORT_TRANSFER: 'transfer', VIATOR_MATSUMOTO: 'matsumoto', VIATOR_SNOWMONKEY: 'snowmonkey-viator', VIATOR_SUMO: 'sumo', BC_TOUR_GYG: 'bc-gyg', GUMROAD_GUIDE: 'guide', SNOW_MONKEY: 'snowmonkey', SKI_LESSON: 'lesson', LIFT_GORYU47: 'lift-goryu', HAKUBA_STAYS: 'stays', AGODA_HAKUBA: 'agoda', AGODA_HOTELS: 'agoda-hotels' };
+const GO_SLUG = { GEAR_RENTAL: 'gear', AIRPORT_TRANSFER: 'transfer', VIATOR_MATSUMOTO: 'matsumoto', VIATOR_SNOWMONKEY: 'snowmonkey-viator', VIATOR_SUMO: 'sumo', GYG_KANJIKI: 'kanjiki', GUMROAD_GUIDE: 'guide', SNOW_MONKEY: 'snowmonkey', SKI_LESSON: 'lesson', LIFT_GORYU47: 'lift-goryu', HAKUBA_STAYS: 'stays', AGODA_HAKUBA: 'agoda', AGODA_HOTELS: 'agoda-hotels' };
 const goHref = (href) => { const k = Object.keys(CONFIG.LINKS).find(n => CONFIG.LINKS[n] === href); return k && GO_SLUG[k] ? `/go/${GO_SLUG[k]}.html?u=${encodeURIComponent(href)}` : href; };
 const cta = (href, icon, title, sub, go, cls) => `<a class="card cta ${cls || ''}" href="${esc(goHref(href))}" target="_blank" rel="sponsored noopener"><div class="ic" aria-hidden="true">${icon}</div><div><b>${esc(title)}</b><span>${esc(sub)}</span></div><div class="go">${esc(go)} →</div></a>`;
 
@@ -746,8 +747,8 @@ function renderBC() {
   const icons = { gate: '⛩️', pole: '🚧', doc: '📝', beacon: '📡', guide: '🧭', sos: '🆘' };
   $('#rules').innerHTML = s.rules.map(r => `<div class="rule"><div aria-hidden="true">${icons[r.icon] || '•'}</div><div><b>${esc(r.title)}</b><span>${esc(r.body)}</span></div></div>`).join('');
   $('#bcLinks').innerHTML = s.links.filter(l => !l.primary).map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener"><span>${esc(l.label)}</span><span>↗</span></a>`).join('');
-  $('#bcCtas').innerHTML = `<h2>Go with a guide</h2><div class="sponsor">Partner links</div>` +
-    cta(CONFIG.LINKS.BC_TOUR_GYG, '🏔️', 'Search guided tours', 'Check the guide\'s certification and what safety gear is included', 'Search');
+  $('#bcCtas').innerHTML = `<h2>Staying off the big slopes today?</h2><div class="sponsor">Partner link</div>` +
+    cta(CONFIG.LINKS.GYG_KANJIKI, '🥾', 'Private kanjiki snowshoe walk', 'Gentle walk with a local guide · not a backcountry ski tour', 'See tour');
   renderSOS('#sosBC');
 }
 

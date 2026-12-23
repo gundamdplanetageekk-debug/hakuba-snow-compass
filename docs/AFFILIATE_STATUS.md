@@ -26,6 +26,7 @@
 | **Awin**（Publisher ID: 3174650） | ネットワーク登録完了。4サイトとも Promotional Spaces に追加登録済み | **まだ一切リンクを入れない**（下記ルール参照） |
 | Awin × Trip.com（North America / EU / UK） | **提携申請済み・審査待ち（Pending）** | **リンクを入れない** |
 | **Viator** | **承認済み**（2026-11-27）。PID: P00334603 / mcid 42383（公開されるID） | 管理画面のリンク作成ツールで発行したものだけを使う（2026-12-23、オーナーの許可で設置）: 松本城＋そば打ち（9582P256, hsc-matsumoto）、スノーモンキー（5656783P2, hsc-snowmonkey）、相撲ショー（293458P115, hsc-sumo）。**検索結果ページへのリンクは使わない**（「hakuba backcountry」はアメリカのツアーが出る） |
+| **GetYourGuide** | **登録済み**（2026-12-23）。Partner ID: YFZGV55（公開されるID） | オーナーが管理画面で発行したリンクだけを使う: かんじき体験（t1123720, hsc-kanjiki）。検索結果ページへのリンクは使わない |
 | Amazon（US） | 未登録 | 入れない（タグは空のまま） |
 | Google AdSense | 未申請 | `ADS.ENABLED` は false のまま（Gachapon Finderのみ該当） |
 
@@ -44,9 +45,10 @@
 - [ ] Klookの管理画面で、各サイトの登録URLを新ドメインに更新
 - [ ] AdSenseの申請（サイトが育ってから）
 - [x] 白馬：Viator の計測リンクを設置（2026-12-23）
-- [ ] 白馬：GetYourGuide の登録（現状は計測されない検索リンク。中身は未確認）
+- [x] 白馬：GetYourGuide に登録し、計測リンクを設置（2026-12-23）
 
 ## 変更履歴
+- 2026-12-23: GetYourGuide のかんじき体験リンクを設置（休養日ガイド、アプリのBC画面）。計測されない検索リンクを削除。
 - 2026-12-23: 積雪レポート（/snow-report）とシーズン終了日ガイドに、既存のKlook（レンタル、五竜・47リフト券）とAgoda（白馬の宿）のリンクを設置。新しいIDはなし。
 - 2026-12-23: Viator の計測リンク3本を設置。誤った内容が出ていた Viator の検索リンクを削除。
 - 2026-12-08: Agoda宿泊ディープリンク（白馬の宿一覧）を設置。アプリの「Sort your day」に「Compare hotel prices on Agoda」、「Where to stay」記事にCTAを追加。/go/agoda-hotels.html を新設、許可ホストに dpbolvw.net を追加（CJの別ドメイン）。

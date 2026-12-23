@@ -83,12 +83,12 @@ def main():
             f'<td>{opens}</td><td>{fmt(s.get("close"))}</td>'
             f'<td class="st {cls}">{label}</td></tr>'
         )
-    title = "When Do Hakuba Ski Resorts Open? 2026-27 Opening Dates"
+    title = "Is Hakuba Open? 2026-27 Opening Dates for All 10 Ski Resorts"
     desc = ("Opening and closing dates for all 10 Hakuba Valley ski resorts in the 2026-27 season, "
             "with which resorts are open now and where to ski in early season.")
     ld = {
         "@context": "https://schema.org", "@type": "Article", "headline": title, "description": desc,
-        "dateModified": checked, "author": {"@type": "Person", "name": "Kota Kubota"},
+        "dateModified": checked, "author": {"@type": "Organization", "name": "Hakuba Snow Compass"},
         "publisher": {"@type": "Organization", "name": "Hakuba Snow Compass"},
         "mainEntityOfPage": f"{SITE}/{SLUG}",
     }
@@ -133,8 +133,8 @@ footer{{color:#6f8ca5;font-size:13px;margin-top:40px;border-top:1px solid var(--
 @media (max-width:520px){{table{{font-size:13px}} td,th{{padding:6px 4px}}}}
 </style></head><body><div class="wrap">
 <header><a href="/">❄ Hakuba Snow Compass</a></header>
-<h1>When do Hakuba ski resorts open? 2026-27 dates</h1>
-<p class="lead">Thin snow has delayed much of the valley. As of 23 December 2026, the four big resorts are your main options: Happo-one, Hakuba Goryu, Hakuba47 and Tsugaike, each with only some lifts running. Jiigatake and Sanosaka each had one lift running. Kashimayari, Iwatake, Norikura and Cortina had no ski lifts running, and <strong>Cortina says it will stay closed through 25 December</strong>. The Status column below follows the official lift feed, and conditions change daily, so check again on the morning you ski.</p>
+<h1>Is Hakuba open? 2026-27 dates for all 10 ski resorts</h1>
+<p class="lead">Thin snow has delayed much of the valley. As of 23 December 2026, the four big resorts are your main options: Happo-one, Hakuba Goryu, Hakuba47 and Tsugaike, each with only some lifts running. Jiigatake and Sanosaka each had one lift running. Kashimayari plans to open part of its slopes on 24 December. Iwatake (gondola for sightseeing only), Norikura and Cortina had no ski lifts running, and <strong>Cortina says it will stay closed through 25 December</strong>. The Status column below follows the official lift feed, and conditions change daily, so check again on the morning you ski.</p>
 <a class="cta" href="/"><b>Which open resort is best today? →</b><span>The free Hakuba Snow Compass app ranks only the resorts that are running, every hour, on fresh snow, wind and lift status.</span></a>
 <h2>Opening and closing dates, all 10 resorts</h2>
 <table id="dates"><thead><tr><th>Resort</th><th>Opens</th><th>Closes</th><th>Status</th></tr></thead>

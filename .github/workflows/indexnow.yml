@@ -1,0 +1,29 @@
+name: indexnow
+# After each push, tell Bing and other IndexNow search engines which pages changed. No account or secret needed.
+on:
+  push:
+    branches: [main]
+    paths: ['**.html']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: indexnow
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Submit changed pages (a manual run submits every page)
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          sleep 120   # let Cloudflare finish the deploy
+          if [ "${{ github.event_name }}" = "push" ] && git cat-file -e "$BEFORE" 2>/dev/null; then
+            git diff --name-only "$BEFORE" HEAD | python3 scripts/indexnow.py https://hakubacompass.com .
+          else
+            python3 scripts/indexnow.py https://hakubacompass.com - < /dev/null
+          fi

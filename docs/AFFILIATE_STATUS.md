@@ -25,6 +25,7 @@
 | CJ × Booking.com APAC | **審査待ち（Pending）** | Ad ID が空の間は Booking.com 専用ボタンを出さず、Agoda に振り替える。承認されるまで現状維持 |
 | **Awin**（Publisher ID: 3174650） | ネットワーク登録完了。4サイトとも Promotional Spaces に追加登録済み | **まだ一切リンクを入れない**（下記ルール参照） |
 | Awin × Trip.com（North America / EU / UK） | **提携申請済み・審査待ち（Pending）** | **リンクを入れない** |
+| **Viator** | **承認済み**（2026-11-27）。PID: P00334603 / mcid 42383（公開されるID） | 管理画面のリンク作成ツールで発行したものだけを使う（2026-12-23、オーナーの許可で設置）: 松本城＋そば打ち（9582P256, hsc-matsumoto）、スノーモンキー（5656783P2, hsc-snowmonkey）、相撲ショー（293458P115, hsc-sumo）。**検索結果ページへのリンクは使わない**（「hakuba backcountry」はアメリカのツアーが出る） |
 | Amazon（US） | 未登録 | 入れない（タグは空のまま） |
 | Google AdSense | 未申請 | `ADS.ENABLED` は false のまま（Gachapon Finderのみ該当） |
 
@@ -42,9 +43,11 @@
 - [ ] Search Console：3つの新ドメインの確認とサイトマップ送信（白馬は済み）
 - [ ] Klookの管理画面で、各サイトの登録URLを新ドメインに更新
 - [ ] AdSenseの申請（サイトが育ってから）
-- [ ] 白馬：Viator / GetYourGuide の登録（現状は計測されないリンク）
+- [x] 白馬：Viator の計測リンクを設置（2026-12-23）
+- [ ] 白馬：GetYourGuide の登録（現状は計測されない検索リンク。中身は未確認）
 
 ## 変更履歴
+- 2026-12-23: Viator の計測リンク3本を設置。誤った内容が出ていた Viator の検索リンクを削除。
 - 2026-12-08: Agoda宿泊ディープリンク（白馬の宿一覧）を設置。アプリの「Sort your day」に「Compare hotel prices on Agoda」、「Where to stay」記事にCTAを追加。/go/agoda-hotels.html を新設、許可ホストに dpbolvw.net を追加（CJの別ドメイン）。
 - 2026-12-03: CJ × Agoda APAC が正式承認（4〜5%、1日クッキー、ブランド入札禁止）。リンクID 17374359 は Activities 用と判明。Airalo は見送り（Declined）。飲食店の無料掲載の営業を開始（詳細は非公開の管理Docsで管理。このリポジトリには店名・連絡先を書かない）。
 - 2026-12-02: Awin（Publisher ID 3174650）の登録完了、4サイトをPromotional Spacesに追加。Trip.com（NA/EU/UK）は申請済み・審査待ち。CJ × Booking.com は審査待ちのまま。

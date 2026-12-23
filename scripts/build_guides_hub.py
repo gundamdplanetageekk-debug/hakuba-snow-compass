@@ -36,7 +36,7 @@ CATALOG = [
     ("what-to-eat-in-hakuba-and-nagano", "What to eat in Hakuba and Nagano", "Food", "Soba, oyaki, local sake and how to order at an izakaya."),
     ("dietary-restrictions-in-hakuba-japan", "Vegetarian, halal, gluten-free and allergies", "Food", "Hidden ingredients and phrases to show staff."),
     ("hakuba-onsen-guide", "Hakuba onsen guide", "Off the slopes", "Public and private baths in Happo, with winter rules."),
-    ("hakuba-rest-day", "Rest day ideas", "Off the slopes", "Seven things to do when you need a break from skiing."),
+    ("hakuba-rest-day", "Rest day ideas", "Off the slopes", "Eight things to do when you need a break from skiing."),
     ("snow-monkey-day-trip-from-hakuba", "Snow monkey day trip", "Off the slopes", "Tours vs DIY by bus, travel times and tips."),
 ]
 TITLES = {s: t for s, t, _, _ in CATALOG}

@@ -19,6 +19,7 @@ CATALOG = [
     ("hakuba-opening-dates", "When do Hakuba resorts open? 2026-27 dates", "Plan your season", "Opening and closing dates for all 10 resorts, with live open/closed status."),
     ("hakuba-no-snow", "When Hakuba is short of snow", "Plan your season", "Which resorts still run, keep or cancel, and where else to go."),
     ("hakuba-in-december", "Hakuba in December", "Plan your season", "What early-season skiing is like: openings, snow, crowds."),
+    ("hakuba-new-year", "New Year's Eve in Hakuba: fireworks times", "Plan your season", "Where the countdown is, who has early fireworks, and how to get home."),
     ("hakuba-in-january-and-february", "Hakuba in January and February", "Plan your season", "Average snow and temperatures, busy weeks, fireworks and festival dates."),
     ("hakuba-ski-season-end", "When the ski season ends: 2027 dates", "Plan your season", "Closing dates, how early resorts closed last spring, and skiing in March, at Easter and in April."),
     ("hakuba-lift-pass-prices", "Lift pass prices 2026-27", "Plan your season", "Valley Ticket vs single-resort tickets, from the official sites."),

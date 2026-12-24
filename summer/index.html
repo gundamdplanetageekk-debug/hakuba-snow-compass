@@ -118,6 +118,24 @@
   .guide h3 { margin: 0 0 6px; font-size: 16.5px; } .guide p { margin: 0 0 8px; } .guide ul { margin: 0 0 8px; padding-left: 18px; }
   .guide table { width: 100%; border-collapse: collapse; } .guide th, .guide td { text-align: left; padding: 7px 4px; border-top: 1px solid var(--line); vertical-align: top; }
   .guide a { color: var(--green-dk); }
+
+  /* Free local listings (same data as the winter page: /data/sponsors.json) */
+  .lp-label { font-size: 10px; color: var(--ink-3); text-transform: uppercase; letter-spacing: .08em; margin: 0 2px 6px; }
+  .lp { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); min-height: 64px; }
+  .lp .ic { width: 42px; height: 42px; border-radius: 12px; background: var(--panel-2); display: grid; place-items: center; flex: none; font-size: 22px; }
+  .lp b { display: block; font-size: 15px; }
+  .lp span { font-size: 13px; color: var(--ink-2); }
+  .lp .go { margin-left: auto; color: var(--green); font-weight: 800; white-space: nowrap; }
+  .lp.photo { flex-direction: column; align-items: stretch; gap: 0; padding: 0; overflow: hidden; }
+  .lp.photo .ph { aspect-ratio: 16 / 9; background: var(--panel-2); }
+  .lp.photo .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .lp.photo .pb { display: flex; align-items: center; gap: 12px; padding: 12px 16px 14px; }
+  .lp .tags { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 6px; }
+  .lp .tags i { font-style: normal; font-size: 11px; font-weight: 600; line-height: 1.5; padding: 1px 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel-2); color: var(--ink-2); white-space: nowrap; }
+  .lp-note { margin: 8px 2px 0; font-size: 12px; color: var(--ink-3); }
+  .lp-note a { color: var(--ink-2); }
+  .eatlinks a { display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); text-decoration: none; color: var(--ink); font-size: 14px; }
+  .eatlinks a:first-child { border-top: 0; }
 </style>
 </head>
 <body>
@@ -157,6 +175,8 @@
   <h2 class="sec">Stay in Hakuba</h2>
   <div id="stays"></div>
   <div class="ad-slot" id="adSlot"></div>
+  <div id="listings"></div>
+  <div id="eatGuides"></div>
 
   <!-- guide:start (scripts/build_summer_static.py) -->
   <section class="guide">
@@ -401,12 +421,43 @@ function loadAds() {
   (window.adsbygoogle = window.adsbygoogle || []).push({});
 }
 
+
+// Free local listings: the same data/sponsors.json as the winter page, up to 3 per group, random order on each load,
+// hidden after `until`. Labelled as free listings, never mixed into the activity ranking.
+const SAFE_IMG = /^\/img\/(partners|sample)\/[a-z0-9._-]{1,60}\.(jpe?g|png|webp|svg)$/i;
+const FOOD_RE = /restaurant|caf[eé]|bar|izakaya|ramen|soba|sushi|bakery|pizza|food|dining|pub|brewery/i;
+const isFood = s => s.type ? s.type === 'food' : FOOD_RE.test(s.category || '');
+const lpTags = s => Array.isArray(s.tags) ? s.tags.filter(t => typeof t === 'string' && t.trim()).slice(0, 4).map(t => t.trim().slice(0, 28)) : [];
+function lpCard(s) {
+  const tg = lpTags(s), hasImg = SAFE_IMG.test(s.image || '');
+  const href = `/go/sponsor.html?s=${encodeURIComponent(s.slug)}`;
+  const txt = `<div><b>${esc(s.name)}</b><span>${esc(s.category ? s.category + ' · ' : '')}${esc(s.blurb)}</span>${tg.length ? `<div class="tags">${tg.map(t => `<i>${esc(t)}</i>`).join('')}</div>` : ''}</div><div class="go">Visit →</div>`;
+  return hasImg
+    ? `<a class="card lp photo" href="${href}" target="_blank" rel="sponsored noopener"><div class="ph"><img src="${esc(s.image)}" alt="" width="640" height="360" loading="lazy" decoding="async"></div><div class="pb">${txt}</div></a>`
+    : `<a class="card lp" href="${href}" target="_blank" rel="sponsored noopener"><div class="ic" aria-hidden="true">${esc(s.icon || '📍')}</div>${txt}</a>`;
+}
+async function loadListings() {
+  const box = $('#listings'); if (!box) return;
+  try {
+    const d = await fetch('/data/sponsors.json').then(r => r.json());
+    const today = new Date().toISOString().slice(0, 10);
+    const ok = (d.sponsors || []).filter(s => /^[a-z0-9-]{1,40}$/.test(s.slug || '') && /^https:\/\//.test(s.url || '') && (!s.until || s.until >= today)).sort(() => Math.random() - .5);
+    const group = (title, list, id) => list.length ? `<div${id ? ` id="${id}"` : ''}><h2 class="sec">${title} <span>local partners · free listings, not ads</span></h2>` + list.slice(0, 3).map(lpCard).join('') + '</div>' : '';
+    const food = ok.filter(isFood), other = ok.filter(s => !isFood(s));
+    box.innerHTML = group('Where to eat', food, 'where-to-eat') + group('Local partners', other) +
+      (ok.length ? `<p class="lp-note">Run a business in Hakuba? <a href="/advertise">Get listed free</a> · <span lang="ja">白馬のお店・宿の方へ：<a href="/advertise#ja">無料掲載のご案内</a></span></p>` : '');
+    if (food.length) {
+      $('#eatGuides').innerHTML = `<div class="card eatlinks"><a href="/guides/where-to-eat-in-hakuba"><span>🍜 Where to eat in Hakuba, area by area</span><span>→</span></a><a href="/guides/what-to-eat-in-hakuba-and-nagano"><span>🍢 What to eat in Hakuba &amp; Nagano</span><span>→</span></a><a href="/guides/dietary-restrictions-in-hakuba-japan"><span>🥗 Vegetarian, halal, gluten-free &amp; allergies</span><span>→</span></a></div>`;
+    }
+  } catch (e) { box.innerHTML = ''; }
+}
+
 async function boot() {
   $('#winterLink').href = CONFIG.WINTER_SITE_URL; $('#winterFoot').href = CONFIG.WINTER_SITE_URL;
   $('#disclosure').textContent = CONFIG.AFFILIATE_DISCLOSURE;
   $('#unitsBtn').textContent = US_UNITS ? '°F · mph' : '°C · km/h';
   $('#unitsBtn').onclick = () => { try { localStorage.setItem('hgs-units', US_UNITS ? 'metric' : 'us'); } catch (e) {} location.reload(); };
-  renderPromo(); loadAds();
+  renderPromo(); loadAds(); loadListings();
   try {
     const [data, W] = await Promise.all([fetch('data/activities.json').then(r => r.json()), loadWeather()]);
     state.data = data; state.W = W;

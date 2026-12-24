@@ -10,6 +10,8 @@ import datetime as dt
 import html
 import json
 import pathlib
+import subprocess
+import sys
 import urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -39,12 +41,69 @@ OFFERS = [
 GUIDE = go("guide", "https://hakubasnow.gumroad.com/l/hakuba-guide")
 
 
-# Questions people search for by resort name (shown on the page and in the FAQ data). Update with data/resorts.json.
-RESORT_QA = [
-    ("When does Hakuba Iwatake open in 2026-27?", "Iwatake planned to open on 18 December 2026. The gondola started that day for sightseeing only, because there was not enough snow for any ski run. No ski lifts were running on 23 December and we have found no new date. The season is planned to end on 28 March 2027."),
-    ("When did Hakuba47 open?", "Hakuba47 opened on Saturday 21 November 2026, the same day as Hakuba Goryu, which it connects to. It plans to run until 5 May 2027."),
-    ("When does Hakuba Cortina open?", "Cortina postponed its 12 December opening and says it will stay closed through 25 December 2026 because of the lack of snow. The season is planned to end on 29 March 2027."),
-]
+SHORT = {"happo": "Happo-one", "goryu": "Hakuba Goryu", "hakuba47": "Hakuba47", "iwatake": "Iwatake", "tsugaike": "Tsugaike",
+         "norikura": "Norikura", "cortina": "Cortina", "kashimayari": "Kashimayari", "jigatake": "Jiigatake", "sanosaka": "Sanosaka"}
+
+
+WORDS = ["None", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"]
+
+
+def load_lifts():
+    """Latest lift feed: a file path as the first argument, else the data branch. None if neither is available."""
+    try:
+        if len(sys.argv) > 1:
+            raw = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8")
+        else:
+            raw = subprocess.run(["git", "show", "origin/data:lifts.json"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+        d = json.loads(raw)
+        d["at"] = dt.datetime.fromisoformat(d["fetched_at"]).astimezone(dt.timezone(dt.timedelta(hours=9)))
+        return d if dt.datetime.now(dt.timezone.utc) - d["at"] < dt.timedelta(hours=36) else None
+    except (OSError, ValueError, KeyError, subprocess.CalledProcessError):
+        return None
+
+
+def join(names):
+    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+
+
+def day(d):
+    x = dt.date.fromisoformat(d) if isinstance(d, str) else d
+    return f"{x.day} {x:%B}"
+
+
+def has_run(r, lifts):
+    """Opened this season: confirmed in resorts.json, or seen running in the lift feed."""
+    return r["season"].get("status") == "opened" or bool(lifts and (lifts["resorts"].get(r["id"]) or {}).get("last_open"))
+
+
+def situation(resorts, lifts):
+    """The paragraph that says who is open. Written from data, so it does not go stale."""
+    opened = [SHORT[r["id"]] for r in resorts if has_run(r, lifts)]
+    waiting = [SHORT[r["id"]] for r in resorts if not has_run(r, lifts)]
+    t = ("All 10 Hakuba Valley resorts have opened for the 2026-27 season." if not waiting else
+         f"{WORDS[len(opened)]} of Hakuba Valley's 10 resorts have opened for the 2026-27 season: {join(opened)}. Still to be confirmed open: {join(waiting)}. Thin December snow delayed several of the lower resorts.")
+    if lifts and 9 <= lifts["at"].hour <= 15:
+        n = sum(1 for v in lifts["resorts"].values() if v["open"] > 0)
+        t += f" At the {lifts['at']:%H:%M} check on {day(lifts['at'].date())}, lifts were running at {n} of the 10."
+    return t
+
+
+def resort_qa(resorts, lifts):
+    """Questions people search for by resort name (shown on the page and in the FAQ data).
+    "noticeText" in data/resorts.json holds the resort's latest own announcement."""
+    by = {r["id"]: r for r in resorts}
+    out = []
+    for i in ("iwatake", "cortina", "norikura", "kashimayari"):
+        s, name = by[i]["season"], SHORT[i]
+        end = f" The season is planned to end on {day(s['close'])} {s['close'][:4]}." if s.get("close") else ""
+        if has_run(by[i], lifts):
+            a = f"{name} is open for the season."
+        else:
+            was = s.get("postponedFrom")
+            a = (f"{name} planned to open on {day(was)} {was[:4]}, but a lack of snow delayed it. " if was else "") + (s.get("noticeText") or "No new date has been confirmed.")
+        out.append((f"When does {name if i == 'kashimayari' else 'Hakuba ' + name} open in 2026-27?", a + end))
+    out.insert(1, ("When did Hakuba47 open?", "Hakuba47 opened on Saturday 21 November 2026, the same day as Hakuba Goryu, which it connects to. It plans to run until 5 May 2027."))
+    return out
 
 
 def fmt(d):
@@ -54,10 +113,12 @@ def fmt(d):
     return x.strftime("%a %-d %b %Y")
 
 
-def status(season, today):
+def status(season, today, ran=False):
     o, c = season.get("open"), season.get("close")
     if c and today > c:
         return "Season ended", "end"
+    if ran:
+        return "Open", "open"
     if o and today >= o:  # a planned date passing is not proof that lifts are running
         return ("Open", "open") if season.get("status") == "opened" else ("Check status", "soon")
     if season.get("status") == "postponed" and not o:
@@ -72,12 +133,14 @@ def main():
     data = json.loads((ROOT / "data/resorts.json").read_text(encoding="utf-8"))
     resorts = data["resorts"]
     checked = data["_meta"]["season"].split("Checked ")[-1].strip(". ")
-    today = dt.date.today().isoformat()
+    lifts = load_lifts()
+    today = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date().isoformat()
+    now_text, qa = situation(resorts, lifts), resort_qa(resorts, lifts)
     rows = sorted(resorts, key=lambda r: (r["season"].get("open") or "9999", r["name"]))
     body = []
     for r in rows:
         s = r["season"]
-        label, cls = status(s, today)
+        label, cls = status(s, today, has_run(r, lifts))
         name = html.escape(r["name"])
         if r.get("officialUrl"):
             name = f'<a href="{html.escape(r["officialUrl"])}" rel="noopener">{name}</a>'
@@ -103,8 +166,8 @@ def main():
     faq = {
         "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": "When does the Hakuba ski season start in 2026-27?",
-             "acceptedAnswer": {"@type": "Answer", "text": "Happo-one, Hakuba Goryu and Hakuba47 opened on 21 November 2026, and Tsugaike has been running since early December. As of 23 December, thin snow has delayed the lower resorts: Jiigatake and Sanosaka each had one lift running, while Kashimayari, Iwatake, Norikura and Cortina had no ski lifts running. Cortina says it will stay closed through 25 December."}},
-            *({"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in RESORT_QA),
+             "acceptedAnswer": {"@type": "Answer", "text": "The first resorts, Happo-one, Hakuba Goryu and Hakuba47, opened on 21 November 2026, followed by Tsugaike in early December. " + now_text}},
+            *({"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa),
             {"@type": "Question", "name": "Which Hakuba resorts stay open the longest?",
              "acceptedAnswer": {"@type": "Answer", "text": "Happo-one, Goryu, Hakuba47 and Tsugaike plan to run until early May 2027 (Golden Week). Smaller resorts usually close in late March or early April."}},
         ]}
@@ -143,7 +206,7 @@ footer{{color:#6f8ca5;font-size:13px;margin-top:40px;border-top:1px solid var(--
 </style></head><body><div class="wrap">
 <header><a href="/">❄ Hakuba Snow Compass</a></header>
 <h1>Is Hakuba open? 2026-27 dates for all 10 ski resorts</h1>
-<p class="lead">Thin snow has delayed much of the valley. As of 23 December 2026, the four big resorts are your main options: Happo-one, Hakuba Goryu, Hakuba47 and Tsugaike, each with only some lifts running. Jiigatake and Sanosaka each had one lift running. Kashimayari plans to open part of its slopes on 24 December. Iwatake (gondola for sightseeing only), Norikura and Cortina had no ski lifts running, and <strong>Cortina says it will stay closed through 25 December</strong>. The Status column below follows the official lift feed, and conditions change daily, so check again on the morning you ski.</p>
+<p class="lead">{html.escape(now_text)} Conditions change daily, so check again on the morning you ski.</p>
 <a class="cta" href="/"><b>Which open resort is best today? →</b><span>The free Hakuba Snow Compass app ranks only the resorts that are running, every hour, on fresh snow, wind and lift status.</span></a>
 <h2>Opening and closing dates, all 10 resorts</h2>
 <table id="dates"><thead><tr><th>Resort</th><th>Opens</th><th>Closes</th><th>Status</th></tr></thead>
@@ -153,14 +216,14 @@ footer{{color:#6f8ca5;font-size:13px;margin-top:40px;border-top:1px solid var(--
 <p class="note">Dates are each resort's published plan for 2026-27, last updated <span id="checked">{checked}</span>. "Planned" dates depend on snow and can move. Early in the season only part of the mountain may be running, often just the upper slopes. Check the <a href="https://www.hakubavalley.com/en/weather_en/" rel="noopener">official Hakuba Valley lift status</a> on the day.</p>
 
 <h2>Opening dates people ask about</h2>
-{"".join(f"<p><strong>{html.escape(q)}</strong><br>{html.escape(a)}</p>" for q, a in RESORT_QA)}
+{"".join(f"<p><strong>{html.escape(q)}</strong><br>{html.escape(a)}</p>" for q, a in qa)}
 
 <p>Worried about thin cover? <a href="/guides/hakuba-no-snow">What to do when Hakuba is short of snow</a>: keep or cancel, where else to ski, and days out.</p>
 <h2>Where to ski in early season</h2>
 <ul>
 <li><strong>Late November:</strong> Happo-one, Goryu and Hakuba47 open first because they reach the highest. Expect a limited number of runs, mostly up high. On some days you may need to ride the gondola back down.</li>
 <li><strong>From 1 December:</strong> Tsugaike adds the valley's widest beginner slopes, a good pick for early-season lessons.</li>
-<li><strong>Christmas week:</strong> do not book a day around one of the lower resorts yet. If you are staying near Cortina, Norikura, Iwatake or Kashimayari, plan to travel to one of the four big resorts until lifts there are confirmed. Iwatake opened its gondola on 18 December for sightseeing only, with no ski runs.</li>
+<li><strong>Late December:</strong> the lower resorts open as their slopes fill in, and dates can slip by weeks in a thin year like this one. Until your nearest resort is confirmed open, plan to travel to Happo-one, Goryu, Hakuba47 or Tsugaike.</li>
 <li><strong>Spring:</strong> Happo-one, Goryu, Hakuba47 and Tsugaike plan to run into Golden Week (early May), so they are the best bet for an April trip. Last spring some closed early, though: see <a href="/guides/hakuba-ski-season-end">when the season really ends</a>.</li>
 </ul>
 <p>Early season is quieter and cheaper than peak weeks, but snow cover is thin off the groomed runs. Stay on open trails and treat rocks and bushes under new snow as a real risk.</p>

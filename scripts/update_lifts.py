@@ -124,7 +124,10 @@ def main():
     except (OSError, ValueError):
         seen = {}
     for rid, r in out["resorts"].items():
-        r["last_open"] = today if r["open"] > 0 else seen.get(rid)
+        # A lone gondola can be sightseeing only (Iwatake before its ski runs open), so it does not count as skiing.
+        running = [l for l in r["lifts"] if l["status"] == "open"]
+        skiing = len(running) > 1 or any("gondola" not in l["name"].lower() and "ゴンドラ" not in l["name"] for l in running)
+        r["last_open"] = today if skiing else seen.get(rid)
 
     # A resort page that timed out keeps its previous reading for up to 3 h (marked stale) instead of vanishing.
     try:

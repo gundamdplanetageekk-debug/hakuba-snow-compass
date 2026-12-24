@@ -25,10 +25,12 @@ jobs:
             git fetch -q --depth 1 origin data && git show FETCH_HEAD:$f.json > /tmp/data/$f.json || rm -f /tmp/data/$f.json
           done
           python3 scripts/build_snow_report.py /tmp/data
-          git add snow-report.html sitemap.xml
+          python3 scripts/build_opening_page.py /tmp/data/lifts.json
+          sed -i -E "s#(guides/hakuba-opening-dates</loc><lastmod>)[^<]*#\1$(TZ=Asia/Tokyo date +%F)#" sitemap.xml
+          git add snow-report.html sitemap.xml guides/hakuba-opening-dates.html
           if git diff --cached --quiet; then echo "No change"; exit 0; fi
           git config user.name "hakuba-data-bot"; git config user.email "actions@users.noreply.github.com"
           git commit -q -m "Snow report $(TZ=Asia/Tokyo date +'%Y-%m-%d %H:%M')"
           git pull -q --rebase origin main && git push -q origin HEAD:main
           sleep 120   # let Cloudflare deploy, then tell IndexNow search engines
-          echo snow-report.html | python3 scripts/indexnow.py https://hakubacompass.com . || true
+          printf 'snow-report.html\nguides/hakuba-opening-dates.html\n' | python3 scripts/indexnow.py https://hakubacompass.com . || true

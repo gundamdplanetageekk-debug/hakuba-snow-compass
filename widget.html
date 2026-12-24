@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hakuba Ski Widget: Today's Best Resorts on Your Website</title>
+<meta name="description" content="Free widget for Hakuba lodges, rental shops and ski schools. Paste a few lines of HTML to show guests today's three best resorts, updated through the day.">
+<link rel="canonical" href="https://hakubacompass.com/widget">
+<meta property="og:type" content="website"><meta property="og:title" content="Hakuba Ski Widget: Today's Best Resorts on Your Website"><meta property="og:description" content="Free widget for Hakuba lodges, rental shops and ski schools. Paste a few lines of HTML to show guests today's three best resorts, updated through the day."><meta property="og:url" content="https://hakubacompass.com/widget"><meta property="og:image" content="https://hakubacompass.com/og.png">
+<meta name="theme-color" content="#0b1622">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 26 12 9l5 8 3-4 10 13z' fill='%237dd3fc'/%3E%3C/svg%3E">
+<style>
+  :root { --bg:#0b1622; --panel:#122233; --panel-2:#1a2f45; --line:#24425f; --ink:#f1f7fc; --ink-2:#a9c1d6; --ink-3:#6f8ca5; --ice:#7dd3fc; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.65 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  .wrap { max-width:680px; margin:0 auto; padding:24px 18px 56px; }
+  a { color:var(--ice); }
+  .back { display:inline-flex; align-items:center; gap:6px; min-height:44px; text-decoration:none; font-weight:600; }
+  h1 { font-size:28px; letter-spacing:-.01em; margin:12px 0 4px; }
+  .sub { color:var(--ink-3); font-size:14px; margin:0 0 24px; }
+  h2 { font-size:18px; margin:28px 0 8px; }
+  p, li { color:var(--ink-2); }
+  ul { padding-left:20px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:16px 18px; margin:16px 0; }
+  .price { font-size:26px; font-weight:800; color:var(--ink); margin:0; }
+  .price small { font-size:14px; font-weight:400; color:var(--ink-3); }
+  .label { font-size:10px; color:var(--ink-3); text-transform:uppercase; letter-spacing:.08em; margin:0 2px 6px; }
+  .demo { display:flex; align-items:center; gap:12px; min-height:64px; padding:12px 14px; margin:0; }
+  .demo .ic { width:42px; height:42px; border-radius:12px; background:var(--panel-2); display:grid; place-items:center; flex:none; }
+  .demo b { display:block; font-size:15px; color:var(--ink); }
+  .demo span { font-size:13px; color:var(--ink-2); }
+  .demo .go { margin-left:auto; color:var(--ice); font-weight:700; white-space:nowrap; }
+  .mail { font-size:18px; font-weight:700; word-break:break-all; }
+  footer { border-top:1px solid var(--line); margin-top:40px; padding-top:16px; font-size:13px; color:var(--ink-3); }
+  footer a { color:var(--ink-2); margin-right:14px; }
+  .code { display:block; width:100%; background:#081019; color:var(--ink); border:1px solid var(--line); border-radius:12px; padding:12px; font:13px/1.5 ui-monospace, Menlo, Consolas, monospace; resize:vertical; }
+  .btn { min-height:44px; margin:10px 0 0; padding:0 18px; border:0; border-radius:12px; background:var(--ice); color:#06202e; font:inherit; font-weight:700; cursor:pointer; }
+  .light { background:#eef3f7; border-radius:16px; padding:18px; margin:12px 0; }
+  .dark { background:#050b12; border:1px solid var(--line); border-radius:16px; padding:18px; margin:12px 0; }
+  iframe { display:block; margin:0 auto; }
+</style>
+</head>
+<body>
+<main class="wrap">
+<a class="back" href="/">← Back to Hakuba Snow Compass</a>
+<h1>Show today's best resorts on your website</h1>
+<p class="sub">Free, for lodges, rental shops, ski schools and restaurants in Hakuba · <a href="#ja" lang="ja">日本語はこちら</a></p>
+
+<p>"Where should we ski today?" This small panel answers it on your own website. It shows the three Hakuba Valley resorts that look best on snow, wind and lift status, and it updates by itself. From 2 PM it switches to tomorrow, so guests can plan the night before.</p>
+
+<h2>What it looks like</h2>
+<div class="light"><iframe src="/embed" title="Preview of the widget" width="100%" height="380" style="border:0;max-width:440px" loading="lazy"></iframe></div>
+
+<h2>Add it to your site</h2>
+<ol style="padding-left:20px"><li>Copy the code below.</li><li>Paste it where you want the panel, using your editor's "HTML", "Embed" or "Custom code" block.</li><li>Save the page. There is nothing to update after that.</li></ol>
+<textarea class="code" id="c1" rows="7" readonly spellcheck="false" aria-label="Widget code, light version">&lt;iframe src=&quot;https://hakubacompass.com/embed&quot; title=&quot;Where to ski in Hakuba today&quot; width=&quot;100%&quot; height=&quot;380&quot; style=&quot;border:0;max-width:440px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font-size:13px&quot;&gt;&lt;a href=&quot;https://hakubacompass.com/&quot; target=&quot;_blank&quot; rel=&quot;nofollow noopener&quot;&gt;Hakuba Snow Compass&lt;/a&gt;&lt;/p&gt;</textarea>
+<button class="btn" type="button" data-copy="c1">Copy the code</button>
+<p>Wix, Jimdo, WordPress and Squarespace all have a block for this, but some free or cheaper plans don't include it. If someone else looks after your site, send them the link to this page.</p>
+
+<h2>For dark websites</h2>
+<div class="dark"><iframe src="/embed?theme=dark" title="Preview of the widget" width="100%" height="380" style="border:0;max-width:440px" loading="lazy"></iframe></div>
+<textarea class="code" id="c2" rows="7" readonly spellcheck="false" aria-label="Widget code, dark version">&lt;iframe src=&quot;https://hakubacompass.com/embed?theme=dark&quot; title=&quot;Where to ski in Hakuba today&quot; width=&quot;100%&quot; height=&quot;380&quot; style=&quot;border:0;max-width:440px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font-size:13px&quot;&gt;&lt;a href=&quot;https://hakubacompass.com/&quot; target=&quot;_blank&quot; rel=&quot;nofollow noopener&quot;&gt;Hakuba Snow Compass&lt;/a&gt;&lt;/p&gt;</textarea>
+<button class="btn" type="button" data-copy="c2">Copy the dark version</button>
+
+<h2>Good to know</h2>
+<ul>
+<li>It is free, with no sign-up. The panel has no ads, no booking links and no cookies.</li>
+<li>Tapping the bottom line opens Hakuba Snow Compass in a new tab, so your own page stays open.</li>
+<li>The ranking is an automated estimate from weather forecasts and lift status. No resort pays for its position. Guests should check the resort's official lift status before they leave.</li>
+<li>If the forecast can't be loaded, the panel says so instead of showing old results. In summer it links to summer activities.</li>
+<li>To remove it, delete the code from your page.</li>
+</ul>
+
+<h2>Need help?</h2>
+<p>Tell us which website builder you use and we'll help you add it. English or Japanese is fine.</p>
+<p class="mail"><a data-mail data-subject="Hakuba Snow Compass widget" href="contact">contact page</a></p>
+<p>Your business can also have a <a href="advertise">free listing</a> in the app.</p>
+
+<section id="ja" lang="ja" style="border-top:1px solid var(--line);margin-top:36px;padding-top:8px">
+<h1 style="font-size:24px">「今日のおすすめスキー場」をホームページに表示できます</h1>
+<p class="sub">白馬の宿・レンタルショップ・スキースクール・飲食店の皆さまへ（無料）</p>
+<p>海外のお客様からよく聞かれる「今日はどこで滑ればいい？」に、皆さまのホームページ上で答える小さな表示です。白馬バレーの中から、雪・風・リフトの運行状況をもとに選んだ上位3スキー場を英語で表示し、内容は自動で更新されます。午後2時からは翌日のおすすめに切り替わります。</p>
+
+<h2>貼り付け方</h2>
+<ol style="padding-left:20px"><li>下のコードをコピーします。</li><li>ホームページの編集画面で「HTML」「埋め込み」「カスタムコード」などのブロックを追加し、貼り付けます。</li><li>保存すれば完了です。その後の更新作業はありません。</li></ol>
+<textarea class="code" id="c3" rows="7" readonly spellcheck="false" aria-label="貼り付け用コード">&lt;iframe src=&quot;https://hakubacompass.com/embed&quot; title=&quot;Where to ski in Hakuba today&quot; width=&quot;100%&quot; height=&quot;380&quot; style=&quot;border:0;max-width:440px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font-size:13px&quot;&gt;&lt;a href=&quot;https://hakubacompass.com/&quot; target=&quot;_blank&quot; rel=&quot;nofollow noopener&quot;&gt;Hakuba Snow Compass&lt;/a&gt;&lt;/p&gt;</textarea>
+<button class="btn" type="button" data-copy="c3">コードをコピー</button>
+<p>背景が暗いホームページには、上にある黒い背景用のコード（Copy the dark version）をお使いください。Wix、Jimdo、WordPress などで使えますが、プランによってはHTMLを貼り付けられない場合があります。ホームページの管理を業者に任せている場合は、このページのアドレスをお伝えください。</p>
+
+<h2>ご利用にあたって</h2>
+<ul>
+<li>無料で、登録も必要ありません。広告、予約サイトへのリンク、Cookieは入っていません。</li>
+<li>順位は、天気予報とリフトの運行状況から自動で計算した目安です。スキー場から料金をもらって順位を変えることはありません。お出かけ前に、各スキー場の公式情報をご確認ください。</li>
+<li>予報を読み込めないときは、古い順位を出さずに、その旨を表示します。夏は、夏の遊びの案内に切り替わります。</li>
+<li>やめるときは、貼り付けたコードを消すだけです。</li>
+</ul>
+<p>貼り付け方が分からないときは、お使いのホームページ作成サービスの名前を添えて、お気軽にご連絡ください。</p>
+<p class="mail"><a data-mail data-subject="Hakuba Snow Compass 埋め込み表示について" href="contact">お問い合わせページ</a></p>
+<p><a href="advertise#ja">アプリへの無料掲載のご案内はこちら</a></p>
+</section>
+
+<footer>
+  <a href="about">About</a><a href="privacy">Privacy</a><a href="contact">Contact</a>
+  <p>© 2026 Hakuba Snow Compass. Independent and not affiliated with Hakuba Valley, the resorts, or the Japan Avalanche Network.</p>
+</footer>
+</main>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function (b) {
+  var label = b.textContent, ja = !!b.closest('[lang="ja"]');
+  b.addEventListener('click', async function () {
+    var t = document.getElementById(b.dataset.copy);
+    try { await navigator.clipboard.writeText(t.value); } catch (e) { t.select(); document.execCommand('copy'); }
+    b.textContent = ja ? 'コピーしました' : 'Copied'; setTimeout(function () { b.textContent = label; }, 2500);
+  });
+});
+</script>
+<script>
+// Assemble the address in the browser so simple scrapers don't harvest it from the HTML.
+document.querySelectorAll('[data-mail]').forEach(function (el) {
+  var a = ['contact.hakubasnow', 'gmail.com'].join('@');
+  el.textContent = a; if (el.tagName === 'A') el.href = 'mai' + 'lto:' + a + (el.dataset.subject ? '?subject=' + encodeURIComponent(el.dataset.subject) : '');
+});
+</script>
+</body>
+</html>

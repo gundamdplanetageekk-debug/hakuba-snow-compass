@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Where to ski in Hakuba — Hakuba Snow Compass widget</title>
+<!-- Shown inside an iframe on other websites (see /widget). Keep it free of ads, affiliate links and tracking.
+     The ranking must match the home page: same data files, same engine.js. ?theme=dark for dark sites. -->
+<style>
+  :root { --bg:#fff; --line:#d5e0ea; --ink:#0f2233; --ink-2:#41586c; --accent:#0b6394; --badge:#e6f2f9; }
+  .dark { --bg:#0b1622; --line:#24425f; --ink:#f1f7fc; --ink-2:#a9c1d6; --accent:#7dd3fc; --badge:#1a2f45; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; background:transparent; }
+  body { font:14px/1.4 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  .box { background:var(--bg); color:var(--ink); border:1px solid var(--line); border-radius:14px; padding:14px 16px 12px; min-height:100vh; display:flex; flex-direction:column; }
+  h1 { font-size:16px; margin:0; }
+  .day { margin:2px 0 6px; font-size:13px; color:var(--ink-2); }
+  ol { list-style:none; margin:0; padding:0; flex:1; display:flex; flex-direction:column; }
+  li { flex:1; display:flex; gap:12px; align-items:center; padding:9px 0; border-top:1px solid var(--line); }
+  .n { flex:none; width:28px; height:28px; border-radius:50%; background:var(--badge); color:var(--accent); font-weight:700; display:grid; place-items:center; }
+  .t { min-width:0; flex:1; } .t b { display:block; } .t span { font-size:12.5px; color:var(--ink-2); }
+  .s { flex:none; text-align:right; font-weight:700; font-size:18px; line-height:1.1; } .s small { display:block; font-weight:400; font-size:11px; color:var(--ink-2); }
+  .go { display:block; margin-top:auto; padding:11px 0 7px; border-top:1px solid var(--line); color:var(--accent); font-weight:700; text-decoration:none; }
+  .go:hover { text-decoration:underline; }
+  .src { font-size:11px; color:var(--ink-2); margin:0; } .src a { color:inherit; }
+  @media (max-width:380px) { .box { padding:12px 12px 10px; } li { gap:9px; padding:7px 0; } .t b { font-size:13px; } .t span { font-size:12px; } .n { width:24px; height:24px; } .s { font-size:16px; } .go { font-size:13px; } }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>Where to ski in Hakuba</h1>
+  <p class="day" id="day">Loading the forecast…</p>
+  <ol id="list"></ol>
+  <a class="go" id="go" href="https://hakubacompass.com/?src=embed" target="_blank" rel="noopener">All 10 resorts on Hakuba Snow Compass →</a>
+  <p class="src"><span id="upd"></span>Automated estimate: check official lift status. Weather data: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></p>
+</div>
+<script src="/engine.js"></script>
+<script>
+if (/[?&]theme=dark\b/.test(location.search)) document.documentElement.className = 'dark';
+var LIVE = 'https://raw.githubusercontent.com/gundamdplanetageekk-debug/hakuba-snow-compass/data/';
+var $ = function (id) { return document.getElementById(id); };
+var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+async function get(u) { var r = await fetch(u, { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status + ' ' + u); return r.json(); }
+var ageMin = function (d) { return (Date.now() - new Date(d.fetched_at)) / 60000; };
+function message(text, href, label) { $('day').textContent = text; $('list').innerHTML = ''; $('upd').textContent = ''; $('go').href = href; $('go').textContent = label; }
+async function draw() {
+  try {
+    var res = await Promise.all([get('/data/resorts.json'), get(LIVE + 'weather.json'), get(LIVE + 'lifts.json').catch(function () { return null; })]);
+    var resorts = res[0].resorts, wx = res[1], l = res[2];
+    if (!wx.data || !(ageMin(wx) <= 720)) throw new Error('Forecast is too old to show');
+    var out = Engine.rankResorts(Engine.normalize(wx.data, resorts), resorts, l && ageMin(l) < 90 ? l.resorts : null, undefined, l && ageMin(l) < 1440 ? l.resorts : null);
+    if (out.offSeason) return message('The lifts are closed until winter.', 'https://hakubacompass.com/summer/?src=embed', 'See what to do in Hakuba today →');
+    if (!out.ranked.length) throw new Error('No forecast for the ski hours');
+    var date = new Date(out.day.date + 'T00:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+    $('day').textContent = 'Best picks for ' + (out.day.isTomorrow ? 'tomorrow' : 'today') + ', ' + date;
+    $('list').innerHTML = out.ranked.slice(0, 3).map(function (x, i) {
+      return '<li><div class="n">' + (i + 1) + '</div><div class="t"><b>' + esc(x.resort.name) + '</b><span>' + esc((x.reasons[0] || { t: 'Steady conditions' }).t) + '</span></div><div class="s">' + x.score + '<small>/ 100</small></div></li>';
+    }).join('');
+    $('upd').textContent = 'Updated ' + new Date(wx.fetched_at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Tokyo' }) + ' JST. ';
+    $('go').href = 'https://hakubacompass.com/?src=embed'; $('go').textContent = 'All 10 resorts on Hakuba Snow Compass →';
+  } catch (e) {
+    console.warn(e);
+    message('The forecast is not available right now.', 'https://hakubacompass.com/?src=embed', 'Open Hakuba Snow Compass →');
+  }
+}
+draw();
+setInterval(draw, 30 * 60000);  // keeps a lobby screen or a tab left open up to date
+</script>
+</body>
+</html>

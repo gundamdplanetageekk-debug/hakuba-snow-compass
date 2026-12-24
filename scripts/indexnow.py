@@ -5,7 +5,7 @@ Google does not use IndexNow. It re-reads sitemap.xml by itself, helped by accur
 Run by .github/workflows/indexnow.yml after each push. The key is public by design: it is served from the site root.
 Usage: indexnow.py <site-url> <web-root-in-repo, "recent" or "-" for all> [changed files on stdin]
 """
-import json, re, sys, time, urllib.request
+import json, re, sys, time, urllib.error, urllib.request
 
 KEY = "7f3c9a41d2e84b6fa05c1be87d60f392"
 
@@ -37,9 +37,19 @@ def main():
     if not urls:
         print("No changed pages in the sitemap."); return
     body = json.dumps({"host": site.split("//")[1], "key": KEY, "keyLocation": f"{site}/{KEY}.txt", "urlList": urls[:10000]}).encode()
-    req = urllib.request.Request("https://api.indexnow.org/indexnow", body, {"Content-Type": "application/json; charset=utf-8"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        print("submitted", len(urls), "URLs, HTTP", r.status)
+    # The shared endpoint sometimes answers 403 although the key file is fine, so retry, then ask Bing directly.
+    # A refused notice never affects the site itself: leave a warning in the log instead of failing the run.
+    for n, api in enumerate(("https://api.indexnow.org/indexnow", "https://www.bing.com/indexnow", "https://api.indexnow.org/indexnow")):
+        if n: time.sleep(45)
+        req = urllib.request.Request(api, body, {"Content-Type": "application/json; charset=utf-8"})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                print("submitted", len(urls), "URLs to", api, "HTTP", r.status); return
+        except urllib.error.HTTPError as ex:
+            print(api, "HTTP", ex.code, ex.read().decode("utf-8", "replace")[:300])
+        except OSError as ex:
+            print(api, ex)
+    print("::warning::IndexNow did not accept the notice. The site is fine; the next push tries again.")
 
 
 if __name__ == "__main__":

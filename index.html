@@ -163,6 +163,15 @@
   .dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 5px; flex: none; }
   .dot.high { background: var(--bad); } .dot.mid { background: var(--warn); } .dot.low { background: var(--good); }
 
+  .avy { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+  .avy h3 { margin: 0 0 2px; font-size: 16px; }
+  .avy .sub { font-size: 12px; color: var(--ink-2); margin: 0 0 10px; }
+  .avy .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px; }
+  .avy .chip { display: inline-block; min-width: 108px; text-align: center; padding: 4px 10px; border-radius: 8px; font-weight: 700; font-size: 13px; }
+  .avy .chip.none { background: transparent; border: 1px dashed var(--ink-3); color: var(--ink-2); font-weight: 600; }
+  .avy .note { font-size: 12px; color: var(--ink-2); margin: 10px 0 0; line-height: 1.5; }
+  .avy .src { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12px; color: var(--ink-2); }
+  .avy .src a { color: var(--ink); font-weight: 600; }
   .jan { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; border-radius: 14px; background: var(--warn); color: #1a1204; font-weight: 800; text-decoration: none; font-size: 16px; }
   .gates { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .gates h4 { margin: 0 0 6px; font-size: 13px; }
@@ -330,6 +339,7 @@
   <!-- BACKCOUNTRY MODE -->
   <section id="bcView" class="hidden">
     <h2>Avalanche bulletin first</h2>
+    <div id="avy"></div>
     <a class="jan" id="janLink" target="_blank" rel="noopener">Open today's JAN bulletin ↗</a>
     <p class="notice" style="margin-top:10px">Everything below is <b>weather data, not an avalanche forecast</b>. The Japan Avalanche Network bulletin is the reference for snowpack and danger ratings.</p>
 
@@ -724,8 +734,42 @@ function renderDepartures(systemId) {
   }).join('');
 }
 
+/* ---------- Avalanche danger rating (Japan Avalanche Network API, see scripts/fetch_avalanche.py) ---------- */
+// JAN must approve the display before it goes public. Until AVY_PUBLIC is true the card shows only at /?preview=avalanche.
+const AVY_PUBLIC = false;
+const AVY_PREVIEW = new URLSearchParams(location.search).get('preview') === 'avalanche';
+const AVY_LEVEL = { 1: 'Low', 2: 'Moderate', 3: 'Considerable', 4: 'High', 5: 'Extreme' };
+const AVY_MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const avyTime = iso => { const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(iso || ''); return m ? `${AVY_MONTHS[+m[2] - 1]} ${+m[3]}, ${m[4]}:${m[5]} JST` : ''; };
+const avyInk = hex => { const m = /^#?([0-9a-f]{6})$/i.exec(hex || ''); if (!m) return '#fff'; const n = parseInt(m[1], 16); const l = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)); return l > 150 ? '#111' : '#fff'; };
+function renderAvalanche() {
+  const el = $('#avy'); if (!el) return;
+  el.innerHTML = '';
+  if (!AVY_PUBLIC && !AVY_PREVIEW) return;
+  const info = state.avy && state.avy.info;
+  // Never show an expired rating (valid until 22:00 JST on the issue day) or a bulletin that was not issued.
+  if (!info || !info.expires_at || !(Date.now() < Date.parse(info.expires_at))) {
+    if (AVY_PREVIEW) el.innerHTML = '<div class="notice">Preview: no valid bulletin right now (none issued today, or it has expired), so the card is hidden for visitors.</div>';
+    return;
+  }
+  const url = /^https:\/\/data\.nadare\.jp\//.test(info.url_en || '') ? info.url_en : 'https://nadare.jp/';
+  const row = (label, b) => {
+    const lv = b && b.level;
+    const chip = lv ? `<span class="chip" style="background:${/^#[0-9a-f]{6}$/i.test(b.color || '') ? b.color : '#888'};color:${avyInk(b.color)}">${lv} · ${AVY_LEVEL[lv]}</span>` : `<span class="chip none">No rating · 評価なし</span>`;
+    return `<div class="row"><span>${label}</span>${chip}</div>`;
+  };
+  el.innerHTML = `<div class="avy">${AVY_PREVIEW && !AVY_PUBLIC ? '<div class="notice" style="margin-bottom:10px"><b>Preview.</b> Not visible to visitors yet.</div>' : ''}
+    <h3>Avalanche danger · Hakuba</h3>
+    <p class="sub">Backcountry terrain only. This is not the danger level inside ski resorts.</p>
+    <div class="sub" style="margin-bottom:6px">Issued ${esc(avyTime(info.announced_at))} · valid until 22:00 JST today</div>
+    ${row('Alpine', info.alpine)}${row('Treeline', info.treeline)}${row('Below treeline', info.below_treeline)}
+    <p class="note">This danger rating is part of the avalanche bulletin. Please read the full bulletin from the Japan Avalanche Network for details.<br><span lang="ja">この雪崩危険度は雪崩情報の一部です。詳細な情報は日本雪崩ネットワークの雪崩情報をご確認ください。</span></p>
+    <div class="src"><span>Source: <span lang="ja">日本雪崩ネットワーク（JAN）</span> · Japan Avalanche Network</span><a href="${esc(url)}" target="_blank" rel="noopener">Full bulletin on JAN ↗</a></div></div>`;
+}
+
 /* ---------- Render: Backcountry Mode ---------- */
 function renderBC() {
+  renderAvalanche();
   const bc = Engine.backcountry(state.norm, state.resorts);
   const s = state.safety;
   $('#janLink').href = s.links.find(l => l.primary).url;
@@ -791,6 +835,7 @@ async function boot() {
     try { state.sponsors = (await getJSON(CONFIG.LOCAL_DATA_URL + 'sponsors.json')).sponsors || []; } catch (e) { state.sponsors = []; }
     try { const l = await getData('lifts.json'); const age = (Date.now() - new Date(l.fetched_at)) / 60000; if (age < 90) state.lifts = l.resorts; if (age < 24 * 60) state.report = l.resorts; } catch (e) {}
     try { const f = await getData('forecast7.json'); const age = (Date.now() - new Date(f.fetched_at)) / 60000; if (age < 36 * 60 && Array.isArray(f.days) && f.resorts) state.forecast7 = f; } catch (e) { /* section stays hidden */ }
+    try { const a = await getData('avalanche.json'); if (a && a.info !== undefined) state.avy = a; } catch (e) { state.avy = null; }
     renderResortCtas(); renderShuttle(); renderSOS('#sosResort');
 
     const wx = await loadWeather();
@@ -801,6 +846,7 @@ async function boot() {
     renderStatus(day); renderStrip(ranked.concat(closed || [])); renderPicks(ranked, closed || []); renderReport(ranked, closed || []); renderOutlook();
     renderSummerPromo(day, offSeason);
     if (store.get().mode === 'bc' && store.get().bcAccepted === safety.disclaimerVersion) setMode('bc');
+    if (AVY_PREVIEW) setMode('bc');
   } catch (err) {
     console.error(err);
     $('#statusDay').textContent = 'Forecast unavailable';

@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       task:
-        description: "weather | lifts | shuttle | analytics | all"
+        description: "weather | lifts | shuttle | analytics | avalanche | all"
         default: "all"
 
 permissions:
@@ -38,8 +38,9 @@ jobs:
         run: |
           TASK="${{ github.event.inputs.task || 'auto' }}"
           HOUR_JST=$(TZ=Asia/Tokyo date +%H)
-          W=false; L=false; S=false; A=false
-          if [ "$TASK" = "all" ]; then W=true; L=true; S=true; A=true
+          W=false; L=false; S=false; A=false; V=false
+          if [ "$TASK" = "all" ]; then W=true; L=true; S=true; A=true; V=true
+          elif [ "$TASK" = "avalanche" ]; then V=true
           elif [ "$TASK" = "weather" ]; then W=true
           elif [ "$TASK" = "lifts" ]; then L=true
           elif [ "$TASK" = "shuttle" ]; then S=true
@@ -47,10 +48,10 @@ jobs:
           elif [ "${{ github.event.schedule }}" = "40 18 * * *" ]; then S=true
           elif [ "${{ github.event.schedule }}" = "23 19 * * *" ]; then A=true
           else
-            W=true
+            W=true; V=true
             if [ "$HOUR_JST" -ge 6 ] && [ "$HOUR_JST" -le 17 ]; then L=true; fi
           fi
-          echo "weather=$W" >> "$GITHUB_OUTPUT"; echo "lifts=$L" >> "$GITHUB_OUTPUT"; echo "shuttle=$S" >> "$GITHUB_OUTPUT"; echo "analytics=$A" >> "$GITHUB_OUTPUT"
+          echo "weather=$W" >> "$GITHUB_OUTPUT"; echo "lifts=$L" >> "$GITHUB_OUTPUT"; echo "shuttle=$S" >> "$GITHUB_OUTPUT"; echo "analytics=$A" >> "$GITHUB_OUTPUT"; echo "avalanche=$V" >> "$GITHUB_OUTPUT"
 
       - name: Check out (or create) the data branch
         run: |
@@ -77,6 +78,11 @@ jobs:
         env:
           OPEN_METEO_API_KEY: ${{ secrets.OPEN_METEO_API_KEY }}
         run: python scripts/fetch_forecast7.py --resorts data/resorts.json --out _data/forecast7.json
+
+      - name: Avalanche danger rating (Japan Avalanche Network API)
+        if: steps.t.outputs.avalanche == 'true'
+        continue-on-error: true   # keeps the previous file; the site hides a rating after its expiry time anyway
+        run: python scripts/fetch_avalanche.py --out _data/avalanche.json
 
       - name: Lift status (hakubavalley.com)
         if: steps.t.outputs.lifts == 'true'

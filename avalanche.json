@@ -1,0 +1,22 @@
+{
+ "fetched_at": "2026-12-26T18:53:41+00:00",
+ "source": "Japan Avalanche Network (JAN)",
+ "info": {
+  "announced_at": "2026-12-26T06:00:00+09:00",
+  "expires_at": "2026-12-26T22:00:00+09:00",
+  "url_en": "https://data.nadare.jp/avalanche_informations/11695?locale=en",
+  "url_ja": "https://data.nadare.jp/avalanche_informations/11695?locale=ja",
+  "alpine": {
+   "level": 3,
+   "color": "#f7941e"
+  },
+  "treeline": {
+   "level": 3,
+   "color": "#f7941e"
+  },
+  "below_treeline": {
+   "level": null,
+   "color": "#ffffff"
+  }
+ }
+}

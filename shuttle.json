@@ -1,0 +1,131 @@
+{
+ "_meta": {
+  "version": "2026-11-27",
+  "season": "2026-27",
+  "status": "structure-only",
+  "note": "Route structure and fares are from the 2025-26 season. 2026-27 timetables are picked up automatically by scripts/update_shuttle.py; until then the app shows routes and links to the official timetable.",
+  "needsReview": true,
+  "sources": [
+   {
+    "system": "hv-shuttle",
+    "url": "https://www.hakubavalley.com/cms/wp-content/uploads/2026/12/26-27-New-Route-Map_v2.pdf",
+    "sha256": "0762b3224a3f9adf63f40aa26e9ca0bf52e5d4c231ea78216fb08324c0c31dfe"
+   },
+   {
+    "system": "hv-shuttle",
+    "url": "https://www.hakubavalley.com/cms/wp-content/uploads/2026/12/26-27-New-Timetable_v2.pdf",
+    "sha256": "0808cdb1726cc82171d9420f2b43389927bd59fe28457c3e88e996333cf09cae"
+   },
+   {
+    "system": "goryu-47",
+    "url": "https://www.hakubagoryu.jp/wp/wp-content/uploads/2026/08/Goryu-carparking-map.pdf",
+    "sha256": "dda009137821f878c9570bbb27f580b27d256b9d18c87dbafe8bd43f9c56ef4c"
+   },
+   {
+    "system": "goryu-47",
+    "url": "https://www.hakubagoryu.jp/wp/wp-content/uploads/2026/11/8eb82039d6691f06a9c582642d645ec4.pdf",
+    "sha256": "70cd8412845291b503249177a5eef9d4aa0f47f6e542532e9504716003a3308a"
+   }
+  ],
+  "updated_at": "2026-12-01T20:46:07+00:00",
+  "changed": [
+   "https://www.hakubavalley.com/cms/wp-content/uploads/2026/12/26-27-New-Route-Map_v2.pdf",
+   "https://www.hakubavalley.com/cms/wp-content/uploads/2026/12/26-27-New-Timetable_v2.pdf"
+  ]
+ },
+ "passNote": "A Hakuba Valley All-Mountain pass (season or day) lets you ride the Hakuba Valley Shuttle free on the day you ski.",
+ "systems": [
+  {
+   "id": "hv-shuttle",
+   "name": "Hakuba Valley Shuttle",
+   "kind": "inter-resort",
+   "connects": [
+    "cortina",
+    "norikura",
+    "tsugaike",
+    "iwatake",
+    "happo",
+    "hakuba47",
+    "goryu",
+    "sanosaka",
+    "kashimayari",
+    "jigatake"
+   ],
+   "fare": "¥1,000 adult / ¥500 child · pay online or tap, no cash",
+   "freeWithPass": true,
+   "lastSeasonPeriod": "2026-27: operating dates differ by line, from mid or late Dec to Mar",
+   "tips": [
+    "Buses fill up on powder days — once full they skip stops.",
+    "Mornings mostly run toward the resorts, afternoons back from them."
+   ],
+   "url": "https://www.hakubavalley.com/en/access_en/shuttlebus_en/"
+  },
+  {
+   "id": "night-bus",
+   "name": "Evening shuttles (Après-ski & Night Bus)",
+   "kind": "evening",
+   "connects": [],
+   "fare": "¥500 adult",
+   "freeWithPass": false,
+   "lastSeasonPeriod": "2026-27: Après-ski Shuttle 18 Dec – 28 Feb, 16:00–23:00 (scheduled)",
+   "tips": [
+    "The Après-ski Shuttle links Hakuba Happo and Echoland.",
+    "A separate Night Bus links Otari and Happo (19 Dec – 21 Feb)."
+   ],
+   "url": "https://www.hakubavalley.com/en/access_en/shuttlebus_en/"
+  },
+  {
+   "id": "gurutto",
+   "name": "Gurutto Bus (Omachi ⇄ Hakuba)",
+   "kind": "regional",
+   "connects": [
+    "jigatake",
+    "kashimayari",
+    "goryu",
+    "happo",
+    "iwatake"
+   ],
+   "fare": "Free for everyone · no reservation",
+   "freeWithPass": false,
+   "lastSeasonPeriod": "2025-26: 27 Dec – 23 Feb",
+   "tips": [
+    "About 30 min from Omachi Onsenkyo to the Hakuba ski area."
+   ],
+   "url": "https://kanko-omachi.gr.jp/en/gurutto-bus"
+  },
+  {
+   "id": "goryu-47",
+   "name": "Goryu & Hakuba47 Free Shuttle + Triangle Bus",
+   "kind": "resort",
+   "connects": [
+    "goryu",
+    "hakuba47"
+   ],
+   "fare": "Free for everyone",
+   "freeWithPass": false,
+   "lastSeasonPeriod": "2025-26: 13 Dec – 31 Mar",
+   "tips": [
+    "Triangle Bus links Goryu, Iimori and Hakuba47 bases."
+   ],
+   "url": "https://hakubaescal.com/winter-en/access/"
+  },
+  {
+   "id": "happo-iwatake-tsugaike",
+   "name": "Happo · Iwatake · Tsugaike Free Shuttle",
+   "kind": "resort",
+   "connects": [
+    "happo",
+    "iwatake",
+    "tsugaike"
+   ],
+   "fare": "Free for everyone",
+   "freeWithPass": false,
+   "lastSeasonPeriod": "Winter season",
+   "tips": [
+    "Hub: Hakuba Happo Bus Terminal."
+   ],
+   "url": "https://www.hakubavalley.com/en/access_en/shuttlebus_en/"
+  }
+ ],
+ "timetable": []
+}

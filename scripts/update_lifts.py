@@ -100,7 +100,11 @@ def main():
             if mode == "weather":
                 if snow is None: snow = parse_snow(head, row)
                 continue
-            lifts.append({"name": row[0], "status": classify(row[1]), "raw": row[1], "remarks": row[2] if len(row) > 2 else ""})
+            remarks = row[2] if len(row) > 2 else ""
+            st = classify(row[1])
+            # Lifts that run for sightseeing only (e.g. a gondola before the ski season opens) are not skiing.
+            if st == "open" and re.search(r"sightseeing|観光", remarks, re.I): st = "closed"
+            lifts.append({"name": row[0], "status": st, "raw": row[1], "remarks": remarks})
         if snow is not None:
             m = re.search(r"(\d{4}/\d{2}/\d{2} \d{2}:\d{2})\s*Update", page)
             if m: snow["updated"] = m.group(1)

@@ -735,8 +735,8 @@ function renderDepartures(systemId) {
 }
 
 /* ---------- Avalanche danger rating (Japan Avalanche Network API, see scripts/fetch_avalanche.py) ---------- */
-// JAN must approve the display before it goes public. Until AVY_PUBLIC is true the card shows only at /?preview=avalanche.
-const AVY_PUBLIC = false;
+// Public since 2026-12-29 (owner confirmed JAN agreed). Set AVY_PUBLIC to false to show the card only at /?preview=avalanche.
+const AVY_PUBLIC = true;
 const AVY_PREVIEW = new URLSearchParams(location.search).get('preview') === 'avalanche';
 const AVY_LEVEL = { 1: 'Low', 2: 'Moderate', 3: 'Considerable', 4: 'High', 5: 'Extreme' };
 const AVY_MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];

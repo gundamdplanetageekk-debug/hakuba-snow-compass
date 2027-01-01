@@ -59,7 +59,7 @@
       "id": "iwatake", "name": "Hakuba Iwatake Mountain Resort", "nameJa": "白馬岩岳", "area": "central",
       "livecam": "https://iwatake.panomax.com/",
       "lunch": { "text": "Hakuba Mountain Harbor at the summit: The City Bakery bread and coffee on a terrace facing the Alps.", "url": "https://iwatake-mountain-resort.com/hmh", "checked": "2026-12-01" },
-      "season": { "open": null, "close": "2027-03-28", "status": "postponed", "postponedFrom": "2026-12-18", "notice": "https://iwatake-mountain-resort.com/", "noticeText": "The gondola has run for sightseeing since 18 December, but no ski runs were open that day. No date for skiing is confirmed." },
+      "season": { "open": "2026-12-27", "close": "2027-03-28", "status": "opened" },
       "top": 1289, "base": 750, "fallbackTop": 1289,
       "coords": { "top": [36.7130, 137.8700], "base": [36.7170, 137.8580] },
       "aspect": "W", "treeLevel": 2, "windExposure": 2, "upperHoldGust": 65, "fullHoldGust": 85, "snowBias": 0.95,
@@ -86,7 +86,7 @@
     },
     {
       "id": "norikura", "name": "Hakuba Norikura", "nameJa": "白馬乗鞍", "area": "north",
-      "season": { "open": null, "close": "2027-04-04", "status": "postponed", "postponedFrom": "2026-12-12", "notice": "https://www.hakunori.com/" },
+      "season": { "open": "2026-12-26", "close": "2027-04-04", "status": "opened" },
       "top": 1598, "base": 800, "fallbackTop": 1300,
       "coords": { "top": [36.8080, 137.8450], "base": [36.8020, 137.8580] },
       "aspect": "NE", "treeLevel": 2, "windExposure": 2, "upperHoldGust": 65, "fullHoldGust": 90, "snowBias": 1.25,

@@ -1,0 +1,438 @@
+{
+ "fetched_at": "2027-01-02T00:49:30+00:00",
+ "source": "cloudflare-web-analytics",
+ "host": "hakubacompass.com",
+ "window_days": 7,
+ "totals": {
+  "views": 368,
+  "visits": 328,
+  "offer_clicks": 9
+ },
+ "by_day": [
+  {
+   "key": "2026-12-26",
+   "views": 20,
+   "visits": 17
+  },
+  {
+   "key": "2026-12-27",
+   "views": 22,
+   "visits": 20
+  },
+  {
+   "key": "2026-12-28",
+   "views": 45,
+   "visits": 43
+  },
+  {
+   "key": "2026-12-29",
+   "views": 19,
+   "visits": 17
+  },
+  {
+   "key": "2026-12-30",
+   "views": 71,
+   "visits": 59
+  },
+  {
+   "key": "2026-12-31",
+   "views": 145,
+   "visits": 130
+  },
+  {
+   "key": "2027-01-01",
+   "views": 45,
+   "visits": 41
+  },
+  {
+   "key": "2027-01-02",
+   "views": 1,
+   "visits": 1
+  }
+ ],
+ "top_paths": [
+  {
+   "key": "/guides/hakuba-new-year",
+   "views": 128,
+   "visits": 112
+  },
+  {
+   "key": "/snow-report",
+   "views": 46,
+   "visits": 46
+  },
+  {
+   "key": "/",
+   "views": 45,
+   "visits": 37
+  },
+  {
+   "key": "/guides/hakuba-ski-season-end",
+   "views": 13,
+   "visits": 13
+  },
+  {
+   "key": "/guides/where-to-eat-in-hakuba",
+   "views": 12,
+   "visits": 10
+  },
+  {
+   "key": "/guides/hakuba-ski-snowboard-rental",
+   "views": 11,
+   "visits": 10
+  },
+  {
+   "key": "/guides/hakuba-with-kids",
+   "views": 11,
+   "visits": 10
+  },
+  {
+   "key": "/guides/hakuba-in-january-and-february",
+   "views": 10,
+   "visits": 10
+  },
+  {
+   "key": "/guides/best-hakuba-resort-by-conditions",
+   "views": 6,
+   "visits": 6
+  },
+  {
+   "key": "/guides/hakuba-opening-dates",
+   "views": 6,
+   "visits": 6
+  },
+  {
+   "key": "/summer/",
+   "views": 5,
+   "visits": 5
+  },
+  {
+   "key": "/guides/hakuba-lift-pass-prices",
+   "views": 5,
+   "visits": 5
+  },
+  {
+   "key": "/guides/hakuba-wind-lift-closures",
+   "views": 5,
+   "visits": 3
+  },
+  {
+   "key": "/guides/hakuba-night-skiing",
+   "views": 4,
+   "visits": 4
+  },
+  {
+   "key": "/summer/guides/hakuba-summer-rainy-day",
+   "views": 4,
+   "visits": 4
+  },
+  {
+   "key": "/guides/tokyo-and-hakuba-itinerary",
+   "views": 4,
+   "visits": 4
+  },
+  {
+   "key": "/guides/hakuba-no-snow",
+   "views": 4,
+   "visits": 4
+  },
+  {
+   "key": "/summer/guides/hakuba-in-summer-month-by-month",
+   "views": 4,
+   "visits": 4
+  },
+  {
+   "key": "/guides/tokyo-to-hakuba",
+   "views": 3,
+   "visits": 3
+  },
+  {
+   "key": "/guides/hakuba-shuttle-bus",
+   "views": 3,
+   "visits": 3
+  },
+  {
+   "key": "/guides/dietary-restrictions-in-hakuba-japan",
+   "views": 3,
+   "visits": 3
+  },
+  {
+   "key": "/summer/guides/hakuba-summer-with-kids",
+   "views": 2,
+   "visits": 2
+  },
+  {
+   "key": "/guides/hakuba-in-december",
+   "views": 2,
+   "visits": 2
+  },
+  {
+   "key": "/guides/snow-monkey-day-trip-from-hakuba",
+   "views": 2,
+   "visits": 2
+  },
+  {
+   "key": "/embed",
+   "views": 2,
+   "visits": 0
+  },
+  {
+   "key": "/guides/where-does-hakuba-get-the-most-snow",
+   "views": 2,
+   "visits": 2
+  },
+  {
+   "key": "/guides/getting-to-hakuba-and-staying-connected",
+   "views": 2,
+   "visits": 2
+  },
+  {
+   "key": "/guides/hakuba-rest-day",
+   "views": 2,
+   "visits": 2
+  },
+  {
+   "key": "/guides/where-to-stay-in-hakuba",
+   "views": 2,
+   "visits": 2
+  },
+  {
+   "key": "/advertise",
+   "views": 2,
+   "visits": 2
+  },
+  {
+   "key": "/guides/",
+   "views": 2,
+   "visits": 2
+  },
+  {
+   "key": "/privacy",
+   "views": 1,
+   "visits": 1
+  },
+  {
+   "key": "/contact",
+   "views": 1,
+   "visits": 1
+  },
+  {
+   "key": "/guides/hakuba-onsen-guide",
+   "views": 1,
+   "visits": 1
+  },
+  {
+   "key": "/widget",
+   "views": 1,
+   "visits": 1
+  },
+  {
+   "key": "/guides/lift-pass-prices-2026-27",
+   "views": 1,
+   "visits": 1
+  },
+  {
+   "key": "/guides/what-to-eat-in-hakuba-and-nagano",
+   "views": 1,
+   "visits": 1
+  },
+  {
+   "key": "/about",
+   "views": 1,
+   "visits": 1
+  }
+ ],
+ "top_referrers": [
+  {
+   "key": "(none)",
+   "views": 213,
+   "visits": 213
+  },
+  {
+   "key": "www.google.com",
+   "views": 108,
+   "visits": 108
+  },
+  {
+   "key": "hakubacompass.com",
+   "views": 40,
+   "visits": 0
+  },
+  {
+   "key": "chatgpt.com",
+   "views": 3,
+   "visits": 3
+  },
+  {
+   "key": "ca.search.yahoo.com",
+   "views": 2,
+   "visits": 2
+  },
+  {
+   "key": "www.bing.com",
+   "views": 1,
+   "visits": 1
+  },
+  {
+   "key": "ui.awin.com",
+   "views": 1,
+   "visits": 1
+  }
+ ],
+ "top_countries": [
+  {
+   "key": "JP",
+   "views": 176,
+   "visits": 154
+  },
+  {
+   "key": "US",
+   "views": 76,
+   "visits": 73
+  },
+  {
+   "key": "HK",
+   "views": 29,
+   "visits": 28
+  },
+  {
+   "key": "AU",
+   "views": 24,
+   "visits": 20
+  },
+  {
+   "key": "SG",
+   "views": 23,
+   "visits": 21
+  },
+  {
+   "key": "TH",
+   "views": 7,
+   "visits": 7
+  },
+  {
+   "key": "TW",
+   "views": 6,
+   "visits": 3
+  },
+  {
+   "key": "MY",
+   "views": 4,
+   "visits": 4
+  },
+  {
+   "key": "CH",
+   "views": 4,
+   "visits": 0
+  },
+  {
+   "key": "CN",
+   "views": 4,
+   "visits": 4
+  },
+  {
+   "key": "ID",
+   "views": 2,
+   "visits": 1
+  },
+  {
+   "key": "RE",
+   "views": 2,
+   "visits": 2
+  },
+  {
+   "key": "CA",
+   "views": 2,
+   "visits": 2
+  },
+  {
+   "key": "NZ",
+   "views": 2,
+   "visits": 2
+  },
+  {
+   "key": "NL",
+   "views": 1,
+   "visits": 1
+  },
+  {
+   "key": "PH",
+   "views": 1,
+   "visits": 1
+  },
+  {
+   "key": "KR",
+   "views": 1,
+   "visits": 1
+  },
+  {
+   "key": "DE",
+   "views": 1,
+   "visits": 1
+  },
+  {
+   "key": "MX",
+   "views": 1,
+   "visits": 1
+  },
+  {
+   "key": "IL",
+   "views": 1,
+   "visits": 1
+  },
+  {
+   "key": "GB",
+   "views": 1,
+   "visits": 1
+  }
+ ],
+ "devices": [
+  {
+   "key": "mobile",
+   "views": 226,
+   "visits": 199
+  },
+  {
+   "key": "desktop",
+   "views": 141,
+   "visits": 128
+  },
+  {
+   "key": "tablet",
+   "views": 1,
+   "visits": 1
+  }
+ ],
+ "offer_clicks": {
+  "gear": 6,
+  "transfer": 1,
+  "lesson": 2
+ },
+ "offer_clicks_by_day": [
+  {
+   "date": "2026-12-26",
+   "offer": "gear",
+   "clicks": 2
+  },
+  {
+   "date": "2026-12-29",
+   "offer": "gear",
+   "clicks": 1
+  },
+  {
+   "date": "2026-12-30",
+   "offer": "transfer",
+   "clicks": 1
+  },
+  {
+   "date": "2026-12-30",
+   "offer": "lesson",
+   "clicks": 2
+  },
+  {
+   "date": "2026-12-30",
+   "offer": "gear",
+   "clicks": 3
+  }
+ ]
+}
